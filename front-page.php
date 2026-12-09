@@ -122,7 +122,7 @@
                 <div class="text-ms"><?php echo get_the_date('j F Y'); ?></div>
                 <div class="text news-home__item-title"><?php the_title(); ?></div>
                 <div class="news-home__item-arrow">
-                  <img src="<?php echo get_template_directory_uri(); ?>/assets/img/icons/news-arrow.svg" alt="">
+                  <img src="<?php echo get_template_directory_uri(); ?>/assets/img/icons/news-arrow-head.svg" alt="">
                 </div>
               </a>
           <?php endwhile;

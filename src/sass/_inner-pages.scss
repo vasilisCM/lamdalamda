@@ -227,17 +227,38 @@
     }
   }
 
+  // Previous (left) / Next (right)
+  &__nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: cross-media(32px, $box, 61px);
+  }
+
+  &__prev,
   &__next {
-    align-self: flex-end;
     gap: 12px;
     min-width: cross-media(160px, $box, 202px);
-    margin-top: cross-media(32px, $box, 61px);
 
     & img {
       width: 32px;
+    }
+  }
+
+  &__next {
+    margin-left: auto; // Stays on the right when there is no "previous"
+
+    & img {
       margin-right: -8px;
     }
   }
+
+  &__prev img {
+    margin-left: -8px;
+    transform: rotate(180deg);
+  }
+
 }
 
 // Default pages (Privacy Policy, Terms of Use): article layout, no image or date

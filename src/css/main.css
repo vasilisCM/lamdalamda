@@ -1938,15 +1938,29 @@ h4 {
   max-width: 100%;
   height: auto;
 }
-.post-article__next {
-  align-self: flex-end;
-  gap: 12px;
-  min-width: clamp(160px, 13.0154639175vw, 202px);
+.post-article__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
   margin-top: clamp(32px, 3.9304123711vw, 61px);
 }
-.post-article__next img {
+.post-article__prev, .post-article__next {
+  gap: 12px;
+  min-width: clamp(160px, 13.0154639175vw, 202px);
+}
+.post-article__prev img, .post-article__next img {
   width: 32px;
+}
+.post-article__next {
+  margin-left: auto;
+}
+.post-article__next img {
   margin-right: -8px;
+}
+.post-article__prev img {
+  margin-left: -8px;
+  transform: rotate(180deg);
 }
 
 .legal-page__content {

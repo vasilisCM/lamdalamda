@@ -2,7 +2,9 @@
 
 <main class="page-main">
   <?php while (have_posts()) : the_post();
+    // Posts are listed newest first: "next" is the older one, "previous" the newer one
     $next_post = get_previous_post();
+    $prev_post = get_next_post();
   ?>
     <section class="first-section last-section post-article primary-bg white">
       <div class="boxed centered post-article__container">
@@ -19,11 +21,21 @@
           <div class="text text-container post-article__content"><?php the_content(); ?></div>
         </div>
 
-        <?php if ($next_post) : ?>
-          <a class="button button--white post-article__next" href="<?php echo get_permalink($next_post); ?>">
-            <?php esc_html_e('ΕΠΟΜΕΝΟ', 'lamdalamda'); ?>
-            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/icons/arrow-right.svg" alt="">
-          </a>
+        <?php if ($prev_post || $next_post) : ?>
+          <div class="post-article__nav">
+            <?php if ($prev_post) : ?>
+              <a class="button button--white post-article__prev" href="<?php echo get_permalink($prev_post); ?>">
+                <img src="<?php echo get_template_directory_uri(); ?>/assets/img/icons/arrow-right.svg" alt="">
+                <?php esc_html_e('ΠΡΟΗΓΟΥΜΕΝΟ', 'lamdalamda'); ?>
+              </a>
+            <?php endif; ?>
+            <?php if ($next_post) : ?>
+              <a class="button button--white post-article__next" href="<?php echo get_permalink($next_post); ?>">
+                <?php esc_html_e('ΕΠΟΜΕΝΟ', 'lamdalamda'); ?>
+                <img src="<?php echo get_template_directory_uri(); ?>/assets/img/icons/arrow-right.svg" alt="">
+              </a>
+            <?php endif; ?>
+          </div>
         <?php endif; ?>
       </div>
     </section>

@@ -58,6 +58,18 @@ function create_custom_post_types()
 }
 add_action('init', 'create_custom_post_types');
 
+// ACF Options Page (Global settings)
+if (function_exists('acf_add_options_page')) {
+  acf_add_options_page(array(
+    'page_title' => 'Global',
+    'menu_title' => 'Global',
+    'menu_slug'  => 'global',
+    'capability' => 'edit_posts',
+    'redirect'   => false,
+    'icon_url'   => 'dashicons-admin-site',
+  ));
+}
+
 // Body class for Pages
 function custom_body_classes($classes)
 {

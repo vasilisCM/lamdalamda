@@ -31,48 +31,6 @@ function theme_menus()
 add_action('init', 'theme_menus');
 
 
-// Custom Post Types
-function create_custom_post_types()
-{
-
-  // Name
-  register_post_type(
-    'example',
-    array(
-      'labels'      => array(
-        'name'          => __('Example'),
-        'singular_name' => __('Example'),
-      ),
-      'public'      => true,
-      'has_archive' => true,
-      'rewrite'     => array('slug' => 'example-archive'),
-      'supports'    => array('title', 'editor', 'thumbnail', 'excerpt', 'revisions'),
-      'menu_icon'   => 'dashicons-art',
-    )
-  );
-
-  // Taxonomy
-  register_taxonomy('example_categories', 'example', array(
-    'labels' => array(
-      'name'          => __('Example Categories'),
-      'singular_name' => __('Example Category'),
-      'search_items'  => __('Search Example Categories'),
-      'all_items'     => __('All Example Categories'),
-      'edit_item'     => __('Edit Example Category'),
-      'update_item'   => __('Update Example Category'),
-      'add_new_item'  => __('Add New Example Category'),
-      'new_item_name' => __('New Example Category Name'),
-      'menu_name'     => __('Categories'),
-    ),
-    'show_ui'           => true,
-    'show_admin_column' => true,
-    'query_var'         => true,
-    'rewrite'           => array('slug' => 'example-category'),
-    'hierarchical'      => true,
-  ));
-}
-add_action('init', 'create_custom_post_types');
-
 // ACF Options Page (Global settings)
 if (function_exists('acf_add_options_page')) {
   acf_add_options_page(array(

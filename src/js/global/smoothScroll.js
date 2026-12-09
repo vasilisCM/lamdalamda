@@ -17,4 +17,7 @@ const raf = (time) => {
 
 requestAnimationFrame(raf);
 
+// Shared with the page bundles (they must not create a second Lenis)
+window.lenis = lenis;
+
 export default lenis;

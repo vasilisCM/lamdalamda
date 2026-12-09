@@ -39,7 +39,7 @@ $products-green: #1ada81;
     font: inherit;
     text-align: left;
     cursor: pointer;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out;
 
     @media (hover: hover) {
       &:hover {
@@ -56,13 +56,12 @@ $products-green: #1ada81;
     flex: none;
     width: cross-media(36px, $box, 48px);
     height: auto;
-    transition: transform 0.3s ease, filter 0.3s ease;
+    transition: transform 0.6s ease-in-out, filter 0.5s ease-in-out;
   }
 
   &__panel {
-    max-height: 0;
+    height: 0; // Opened / closed by GSAP (src/js/pages/products.js)
     overflow: hidden;
-    transition: max-height 0.5s ease;
   }
 
   &__item.is-open &__toggle {

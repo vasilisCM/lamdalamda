@@ -29,6 +29,7 @@ function lls_seed_steps()
     'contact'    => 'lls_seed_contact',
     'ninja_form' => 'lls_seed_ninja_form',
     'hero_images_2x' => 'lls_seed_hero_images_2x',
+    'legal'      => 'lls_seed_legal',
   );
 }
 
@@ -933,3 +934,28 @@ function lls_seed_hero_images_2x()
   }
 }
 
+// Privacy Policy + Terms of Use pages and the Legal menu (footer, bottom right)
+function lls_seed_legal()
+{
+  $placeholder = '<p>Το κείμενο θα προστεθεί σύντομα.</p>';
+
+  $privacy = lls_seed_page('Πολιτική Απορρήτου', 'politiki-aporritou');
+  $terms = lls_seed_page('Όροι Χρήσης', 'oroi-xrisis');
+
+  foreach (array($privacy, $terms) as $id) {
+    if ($id && trim(get_post_field('post_content', $id)) === '') {
+      wp_update_post(array('ID' => $id, 'post_content' => $placeholder));
+    }
+  }
+
+  // WordPress' own Privacy Policy setting (used by plugins, cookie banners)
+  $current = (int) get_option('wp_page_for_privacy_policy');
+  if ($privacy && (!$current || get_post_status($current) !== 'publish')) {
+    update_option('wp_page_for_privacy_policy', $privacy);
+  }
+
+  lls_seed_menu('Legal', 'legal', array(
+    'Πολιτική Απορρήτου' => 'politiki-aporritou',
+    'Όροι Χρήσης'        => 'oroi-xrisis',
+  ));
+}

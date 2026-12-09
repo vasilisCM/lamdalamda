@@ -177,18 +177,22 @@ add_action('admin_head', 'lls_favicon');
 // Login screen: client logo instead of the WordPress logo
 function lls_login_logo() {
   $logo = get_template_directory_uri() . '/assets/img/logo.svg';
-  echo '<style>
-    .login h1 a {
-      background-image: url("' . esc_url($logo) . '");
-      background-size: contain;
-      background-position: center;
-      width: 264px;
-      height: 58px;
-      margin-bottom: 32px;
+  // Strong selectors + !important: plugins (login customizers) often set their own logo here
+  echo '<style id="lls-login-logo">
+    body.login #login h1 a,
+    body.login #login h1.wp-login-logo a {
+      background-image: url("' . esc_url($logo) . '") !important;
+      background-size: contain !important;
+      background-position: center !important;
+      background-repeat: no-repeat !important;
+      width: 264px !important;
+      height: 57.5px !important;
+      max-width: 100% !important;
+      margin: 0 auto 32px !important;
     }
   </style>';
 }
-add_action('login_enqueue_scripts', 'lls_login_logo');
+add_action('login_head', 'lls_login_logo', 999);
 
 add_filter('login_headerurl', function () {
   return home_url('/');

@@ -23,6 +23,7 @@ function lls_seed_steps()
     'posts'      => 'lls_seed_posts',
     'company'    => 'lls_seed_company',
     'products'   => 'lls_seed_products',
+    'product_posts' => 'lls_seed_product_posts',
     'sectors'    => 'lls_seed_sectors',
     'responsibility' => 'lls_seed_responsibility',
     'contact'    => 'lls_seed_contact',
@@ -593,6 +594,71 @@ function lls_seed_products()
     'heading' => 'Προϊόντα:',
     'list'    => lls_seed_products_list(),
   ), $id);
+}
+
+// Move the product list of the Products page into "Προϊόντα" entries (one per category), once.
+function lls_seed_product_posts()
+{
+  if (!post_type_exists('lls_product')) {
+    return false;
+  }
+
+  $existing = get_posts(array(
+    'post_type'        => 'lls_product',
+    'post_status'      => 'any',
+    'posts_per_page'   => 1,
+    'fields'           => 'ids',
+    'suppress_filters' => true,
+  ));
+  if ($existing) {
+    return;
+  }
+
+  // Take what is on the Products page now (it may have been edited), else the Figma content
+  $list = array();
+  $page_id = lls_seed_page_id('proionta');
+  if ($page_id) {
+    $products = get_field('list__products', $page_id);
+    if (is_array($products) && !empty($products['list'])) {
+      $list = $products['list'];
+    }
+  }
+  if (!$list) {
+    $list = lls_seed_products_list();
+  }
+
+  foreach ($list as $index => $category) {
+    $post_id = wp_insert_post(array(
+      'post_type'   => 'lls_product',
+      'post_status' => 'publish',
+      'post_title'  => $category['title'],
+      'post_name'   => sanitize_title($category['anchor']),
+      'menu_order'  => $index,
+    ));
+    if (!$post_id || is_wp_error($post_id)) {
+      continue;
+    }
+
+    update_field('field_ccb908bf463f', $category['anchor'], $post_id);
+
+    $groups = array();
+    if (!empty($category['groups'])) {
+      $groups = $category['groups'];
+    }
+    foreach ($groups as $group_index => $group) {
+      foreach (array('tds', 'sds') as $file) {
+        if (empty($group[$file])) {
+          continue;
+        }
+        if (is_array($group[$file])) {
+          $groups[$group_index][$file] = $group[$file]['ID'];
+        } elseif (!is_numeric($group[$file])) {
+          $groups[$group_index][$file] = attachment_url_to_postid($group[$file]);
+        }
+      }
+    }
+    update_field('field_ee2319dce7f3', $groups, $post_id);
+  }
 }
 
 function lls_seed_sectors()

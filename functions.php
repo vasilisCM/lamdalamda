@@ -43,6 +43,51 @@ if (function_exists('acf_add_options_page')) {
   ));
 }
 
+// Products: each product category is its own entry in the dashboard and feeds the Products page.
+// Not public: no single page per product, they show only on the Products page.
+function lls_register_products()
+{
+  register_post_type('lls_product', array(
+    'labels' => array(
+      'name'               => 'Προϊόντα',
+      'singular_name'      => 'Προϊόν',
+      'menu_name'          => 'Προϊόντα',
+      'add_new'            => 'Νέο προϊόν',
+      'add_new_item'       => 'Νέο προϊόν',
+      'edit_item'          => 'Επεξεργασία προϊόντος',
+      'new_item'           => 'Νέο προϊόν',
+      'search_items'       => 'Αναζήτηση προϊόντων',
+      'not_found'          => 'Δεν βρέθηκαν προϊόντα',
+      'not_found_in_trash' => 'Δεν βρέθηκαν προϊόντα στα διαγραμμένα',
+      'all_items'          => 'Όλα τα προϊόντα',
+    ),
+    'public'              => false,
+    'show_ui'             => true,
+    'show_in_menu'        => true,
+    'show_in_nav_menus'   => false,
+    'exclude_from_search' => true,
+    'has_archive'         => false,
+    'rewrite'             => false,
+    'menu_position'       => 21,
+    'menu_icon'           => 'dashicons-products',
+    'supports'            => array('title', 'page-attributes'),
+  ));
+}
+add_action('init', 'lls_register_products');
+
+// Order products in the dashboard the same way as on the page (by "Order")
+function lls_products_admin_order($query)
+{
+  if (is_admin() && $query->is_main_query() && $query->get('post_type') === 'lls_product' && !$query->get('orderby')) {
+    $query->set('orderby', 'menu_order title');
+    $query->set('order', 'ASC');
+  }
+}
+add_action('pre_get_posts', 'lls_products_admin_order');
+
+// The old product list inside the Products page is replaced by the "Προϊόντα" entries: hide it in the editor
+add_filter('acf/prepare_field/key=field_bc6710cd1ff3d', '__return_false');
+
 // Body class for Pages
 function custom_body_classes($classes)
 {

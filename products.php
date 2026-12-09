@@ -13,7 +13,28 @@
     <?php
     $products = get_field('list__products');
     $heading = $products['heading'];
-    $list = $products['list'];
+
+    // Products come from the "Προϊόντα" entries in the dashboard, in their "Order"
+    $list = array();
+    $product_posts = get_posts(array(
+      'post_type'        => 'lls_product',
+      'post_status'      => 'publish',
+      'posts_per_page'   => -1,
+      'orderby'          => 'menu_order title',
+      'order'            => 'ASC',
+      'suppress_filters' => false,
+    ));
+    foreach ($product_posts as $product_post) {
+      $anchor = get_field('anchor', $product_post->ID);
+      if (!$anchor) {
+        $anchor = urldecode($product_post->post_name);
+      }
+      $list[] = array(
+        'title'  => get_the_title($product_post),
+        'anchor' => $anchor,
+        'groups' => get_field('groups', $product_post->ID),
+      );
+    }
     ?>
     <div class="boxed centered list-products__container">
       <h2 class="text-l black list-products__heading"><?php echo $heading; ?></h2>

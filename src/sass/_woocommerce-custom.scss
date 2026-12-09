@@ -1,0 +1,51 @@
+.woocommerce {
+  // Archive + Product CTAs
+  & a.woo-button,
+  & button.button.woo-button {
+    background-color: $accent;
+    border-radius: 0;
+    color: $white;
+    font-size: cross-media(12px, $box, 18px);
+    font-weight: 400;
+    transition: ease 300ms;
+
+    @include view(xxl) {
+      font-size: cross-media(18px, 3840px, calc(18px * $xxl-scale));
+    }
+
+    &:hover {
+      background-color: $black;
+      color: $white;
+    }
+
+    &.disabled {
+      background-color: gray;
+
+      &:hover {
+        background-color: gray;
+      }
+    }
+  }
+}
+
+// Quantity
+.quantity {
+  &__input {
+    -moz-appearance: textfield;
+
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+  }
+}
+
+// Filters
+.woo-filters {
+  &__container {
+    display: flex;
+    gap: cross-media(20px, $box, 40px);
+    padding-bottom: cross-media(20px, $box, 40px);
+  }
+}

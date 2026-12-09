@@ -1,0 +1,233 @@
+// Loader
+.loader {
+  display: grid;
+  place-content: center;
+  background-color: $secondary;
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+
+  &__spinner {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    display: inline-block;
+    position: relative;
+    border: 4px solid $primary;
+    box-sizing: border-box;
+    animation: rotation 1s linear infinite;
+
+    &::after {
+      content: "";
+      box-sizing: border-box;
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      border: 4px solid $primary;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+    }
+
+    @keyframes rotation {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+  }
+
+  &__percentage {
+    padding: 20px;
+    text-align: center;
+    color: $primary;
+  }
+}
+
+// Button {
+.button {
+  @include clear-styles;
+}
+
+.link {
+  color: $accent;
+}
+
+// Hamburger Menu
+.hamburger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 30px;
+  cursor: pointer;
+  z-index: 10;
+
+  @include view(lg-min) {
+    display: none;
+  }
+
+  &--pressed {
+    & .hamburger__button {
+      transform: translateX(-50px);
+      background: transparent;
+
+      &:before {
+        transform: rotate(45deg) translate(35px, -35px);
+      }
+
+      &:after {
+        transform: rotate(-45deg) translate(35px, 35px);
+      }
+    }
+  }
+
+  &__button {
+    display: flex;
+    position: relative;
+    z-index: 2;
+    width: 36px;
+    height: 3px;
+    background: $primary;
+    cursor: pointer;
+    transition: all 0.5s ease-in-out;
+
+    @include view(lg-min) {
+      display: none;
+    }
+
+    &:before,
+    &:after {
+      content: "";
+      position: absolute;
+      width: 36px;
+      height: 3px;
+      background: $primary;
+      transition: all 0.5s ease-in-out;
+    }
+
+    &:before {
+      transform: translateY(-10px);
+    }
+
+    &:after {
+      transform: translateY(10px);
+    }
+  }
+}
+
+// Search
+.search {
+  &__header {
+    inset-inline: 0;
+    top: 0;
+    transition: ease 300ms;
+    z-index: 10;
+  }
+
+  &--hidden {
+    visibility: hidden;
+    transform: translateY(-100%);
+  }
+
+  &__container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: cross-media(96px, $box, 158px);
+    gap: cross-media(10px, $box, 20px);
+
+    @include view(xxl) {
+      height: cross-media(158px, $xxl-breakpoint, calc(158px * $xxl-scale));
+    }
+  }
+
+  &__form {
+    display: flex;
+    gap: 8px;
+    width: 80%;
+    // max-width: 500px;
+
+    @include view(xxl) {
+      gap: cross-media(8px, $xxl-breakpoint, calc(8px * $xxl-scale));
+    }
+  }
+
+  &__submit-button {
+    @include clear-styles;
+    display: flex;
+    &:before {
+      @include icon("\e902");
+      color: $black;
+    }
+  }
+
+  &__close-button {
+    cursor: pointer;
+  }
+
+  &__input {
+    @include clear-styles;
+    width: 100%;
+    border-bottom: solid 1px $black;
+  }
+
+  &__results {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    @include view(xxl) {
+      gap: cross-media(20px, $xxl-breakpoint, calc(20px * $xxl-scale));
+    }
+
+    & a {
+      transition: 0.3s ease;
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+// Back to Top
+.back-to-top {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  margin: cross-media(24px, $box, 48px);
+  padding: cross-media(12px, $box, 24px);
+  background-color: $accent;
+  color: $white;
+  opacity: 0;
+  transform: rotate(-90deg);
+  transition: opacity ease 0.2s;
+  cursor: pointer;
+
+  &--visible {
+    visibility: visible;
+    opacity: 1;
+  }
+  &::after {
+    @include icon("\e901");
+  }
+}
+
+// Search
+.search-form {
+  &__button {
+    @include clear-styles;
+    &:before {
+      @include icon("\e902");
+    }
+  }
+  // &__input {
+  //   @include clear-styles;
+  // }
+}
+
+// Errors
+.error-message {
+  color: red;
+}

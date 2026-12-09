@@ -1,0 +1,324 @@
+// Positioning/ Spacing
+.boxed {
+  max-width: $box + $padding-inline;
+  padding-inline: cross-media($padding-inline-mob, $box, $padding-inline);
+
+  @include view(xxl) {
+    max-width: cross-media($box, $xxl-breakpoint, calc($box * $box-scale));
+  }
+}
+
+.boxed-desktop {
+  @include view(lg-min) {
+    max-width: $box + $padding-inline;
+    padding-inline: $padding-inline;
+  }
+}
+
+.boxed-sm {
+  max-width: $box-sm + $padding-inline;
+  padding-inline: cross-media($padding-inline-mob, $box-sm, $padding-inline);
+
+  @include view(xxl) {
+    max-width: cross-media(
+      $box-sm,
+      $xxl-breakpoint,
+      calc($box-sm * $box-scale)
+    );
+  }
+}
+
+.boxed-4k {
+  @include view(xxl) {
+    max-width: cross-media($box, $xxl-breakpoint, calc($box * $box-scale));
+    padding-inline: $padding-inline;
+  }
+}
+
+.centered {
+  margin-inline: auto;
+}
+
+.centered-4k {
+  @include view(xxl) {
+    margin-inline: auto;
+  }
+}
+
+.centered-desktop {
+  @include view(lg-min) {
+    margin-inline: auto;
+  }
+}
+
+.centered-mob {
+  @include view(md-max) {
+    margin-inline: auto;
+  }
+}
+
+.push-left {
+  @include view(box-min) {
+    margin-left: calc((100vw - #{$box}) / 2);
+  }
+
+  @include view(xxl) {
+    margin-left: calc((100vw - cross-media($box, 3840px, $box-4k)) / 2);
+  }
+}
+
+.push-right {
+  @include view(box-min) {
+    margin-right: calc((100vw - #{$box}) / 2);
+  }
+
+  @include view(xxl) {
+    margin-right: calc((100vw - cross-media($box, 3840px, $box-4k)) / 2);
+  }
+}
+
+.no-padding {
+  padding-inline: 0;
+}
+
+.inline-padding {
+  padding-inline: $padding-inline-mob;
+}
+
+.bottom-padding {
+  padding-bottom: cross-media(40px, $box, 80px);
+  @include view(xxl) {
+    padding-bottom: cross-media(80px, 3840px, calc(80px * $xxl-scale));
+  }
+}
+
+.first-section {
+  padding-block: cross-media(150px, $box, 200px) cross-media(75px, $box, 100px);
+  @include view(xxl) {
+    padding-block: cross-media(200px, 3840px, calc(200px * $xxl-scale))
+      cross-media(100px, 3840px, calc(100px * $xxl-scale));
+  }
+}
+
+.basic-section {
+  padding-block: cross-media(80px, $box, 160px);
+  @include view(xxl) {
+    padding-block: cross-media(
+      160px,
+      $xxl-breakpoint,
+      calc(160px * $xxl-scale)
+    );
+  }
+}
+
+.basic {
+  padding-block: cross-media(20px, $box, 40px);
+  @include view(xxl) {
+    padding-block: cross-media(40px, $xxl-breakpoint, calc(40px * $xxl-scale));
+  }
+}
+
+.last-section {
+  padding-bottom: cross-media(150px, $box, 200px);
+  @include view(xxl) {
+    padding-bottom: cross-media(200px, 3840px, calc(200px * $xxl-scale));
+  }
+}
+
+.radius-section {
+  border-radius: cross-media(35px, $box, 70px);
+
+  @include view(xxl) {
+    border-radius: cross-media(70px, $xxl-breakpoint, calc(70px * $xxl-scale));
+  }
+}
+
+.radius {
+  border-radius: cross-media(25px, $box, 40px);
+  overflow: hidden;
+
+  @include view(xxl) {
+    border-radius: cross-media(40px, $xxl-breakpoint, calc(40px * $xxl-scale));
+  }
+}
+
+.text-container {
+  display: flex;
+  flex-direction: column;
+  gap: cross-media(10px, $box, 20px);
+
+  @include view(xxl) {
+    gap: cross-media(20px, $xxl-breakpoint, calc(20px * $xxl-scale));
+  }
+}
+
+.fixed {
+  position: fixed;
+}
+
+.relative {
+  position: relative;
+}
+
+.absolute {
+  position: absolute;
+}
+
+// Typography
+.thin {
+  font-weight: 100;
+}
+
+.light {
+  font-weight: 300;
+}
+
+.regular {
+  font-weight: 400;
+}
+
+.medium {
+  font-weight: 500;
+}
+
+.semibold {
+  font-weight: 600;
+}
+
+.bold {
+  font-weight: 700;
+}
+
+.extrabold {
+  font-weight: 700;
+}
+
+.black-weight {
+  font-weight: 900;
+}
+
+.italic {
+  font-style: italic;
+}
+
+.underline {
+  text-decoration: underline;
+}
+
+.uppercase {
+  text-transform: uppercase;
+}
+
+.lowercase {
+  text-transform: lowercase;
+}
+
+.line-height-s {
+  line-height: 1.2;
+}
+
+.letter-spacing-wide {
+  letter-spacing: 0.4em;
+}
+
+.letter-spacing-s {
+  letter-spacing: -0.03em;
+}
+
+.text-center {
+  text-align: center;
+}
+
+// Visibility
+.hidden {
+  display: none !important;
+}
+
+.hidden-desktop {
+  @include view(lg-min) {
+    display: none !important;
+  }
+}
+
+.hidden-mobile {
+  @include view(md-max) {
+    display: none !important;
+  }
+}
+
+// Colors
+.black {
+  color: $black;
+}
+
+.black-bg {
+  background-color: $black;
+}
+
+.white {
+  color: $white;
+}
+
+.white-bg {
+  background-color: $white;
+}
+
+.primary {
+  color: $primary;
+}
+
+.primary-bg {
+  background-color: $primary;
+}
+
+.secondary {
+  color: $secondary;
+}
+
+.secondary-bg {
+  background-color: $secondary;
+}
+
+.accent {
+  color: $accent;
+}
+
+.accent-bg {
+  background-color: $accent;
+}
+
+.gradient-bg {
+  background-image: linear-gradient(to right, $primary, $secondary);
+}
+
+// Social
+
+.ic-fb {
+  &::after {
+    @include icon("\e906");
+  }
+}
+
+.ic-ig {
+  &::after {
+    @include icon("\e907");
+  }
+}
+
+.ic-ln {
+  &::after {
+    @include icon("\e908");
+  }
+}
+
+.ic-yt {
+  &::after {
+    @include icon("\e909");
+  }
+}
+
+.ic-x {
+  &::after {
+    @include icon("\e910");
+  }
+}

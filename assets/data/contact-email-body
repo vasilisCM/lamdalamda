@@ -1,0 +1,17 @@
+From: [your-name] [your-surname] <[your-email]>
+Subject: [_site_title] — New Contact Form Submission
+
+Name: [your-name]
+Surname: [your-surname]
+Position: [your-position]
+Phone: [your-phone]
+E-mail: [your-email]
+Address: [your-address]
+Company Name: [your-company]
+Industry: [your-industry]
+
+Request:
+[your-message]
+
+--
+This is a notification that a contact form was submitted on your website ([_site_title] [_site_url]).

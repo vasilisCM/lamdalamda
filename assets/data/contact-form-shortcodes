@@ -1,0 +1,40 @@
+<div class="contact-form__fields-group">
+  <div class="contact-form__field full-width">
+    [text* your-name placeholder "Name"] </div>
+
+  <div class="contact-form__field full-width">
+    [text* your-surname placeholder "Surname"] </div>
+</div>
+
+<div class="contact-form__fields-group">
+  <div class="contact-form__field full-width">
+    [text your-position placeholder "Position"] </div>
+
+  <div class="contact-form__field full-width">
+    [tel* your-phone autocomplete:tel placeholder "Phone"] </div>
+</div>
+
+<div class="contact-form__fields-group">
+  <div class="contact-form__field full-width">
+    [text your-address placeholder "Address (Street - City - Country)"] </div>
+
+  <div class="contact-form__field full-width">
+    [email* your-email autocomplete:email placeholder "e-mail"] </div>
+</div>
+
+<div class="contact-form__fields-group">
+  <div class="contact-form__field full-width">
+    [text your-company autocomplete:organization placeholder "Company Name"] </div>
+
+  <div class="contact-form__field full-width">
+    [text your-industry placeholder "Industry"] </div>
+</div>
+
+<div class="contact-form__field full-width">
+  [textarea* your-message placeholder "Request"] </div>
+
+<div class="contact-form__acceptance text regular">
+  [acceptance acceptance-365] I agree to the Privacy Policy. Read more. [/acceptance]
+</div>
+
+<div class="contact-form__button button">[submit "submit"]</div>

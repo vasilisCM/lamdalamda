@@ -22,6 +22,7 @@ function lls_seed_steps()
     'news_page'  => 'lls_seed_news_page',
     'posts'      => 'lls_seed_posts',
     'company'    => 'lls_seed_company',
+    'products'   => 'lls_seed_products',
   );
 }
 
@@ -188,9 +189,7 @@ function lls_seed_pages()
   }
 
   lls_seed_page('Η Εταιρεία', 'etaireia', 'company.php');
-  $products = lls_seed_page('Προϊόντα LLS', 'proionta', 'products.php');
-  lls_seed_page('LAUROKYD®', 'laurokyd', 'product.php', $products);
-  lls_seed_page('LAUROCRYL®', 'laurocryl', 'product.php', $products);
+  lls_seed_page('Προϊόντα LLS', 'proionta', 'products.php');
   lls_seed_page('Τομείς', 'tomeis', 'sectors.php');
   lls_seed_page('Εταιρική Υπευθυνότητα', 'etairiki-ypeythynotita', 'responsibility.php');
   $news = lls_seed_page('Νέα', 'nea');
@@ -424,5 +423,167 @@ function lls_seed_company()
     'heading_2' => 'Συνεργασίες',
     'text_2'    => 'Συνεργαζόμαστε με αξιόπιστους παραγωγούς και προμηθευτές, εξασφαλίζοντας υψηλή ποιότητα, συμμόρφωση και σταθερότητα.',
     'image'     => lls_seed_image('company/network.webp'),
+  ), $id);
+}
+
+// Table helpers for the Products page
+function lls_seed_labels($labels)
+{
+  $rows = array();
+  foreach ($labels as $label) {
+    $rows[] = array('label' => $label);
+  }
+  return $rows;
+}
+
+function lls_seed_values($values, $first)
+{
+  $row = array();
+  foreach ($values as $index => $value) {
+    $row['value_' . ($index + $first)] = $value;
+  }
+  return $row;
+}
+
+function lls_seed_products_list()
+{
+  return array(
+    array('title' => 'Αλκυδικές ρητίνες', 'anchor' => 'laurokyd', 'groups' => array(
+      array('subtitle' => 'ΑΛΚΥΔΙΚΕΣ ΡΗΤΙΝΕΣ ΜΕΓΑΛΟΥ ΜΗΚΟΥΣ ΛΑΔΙΟΥ', 'name' => 'LAUROKYD®',
+        'columns' => lls_seed_labels(array('Προϊόν', 'Μήκος λαδιού', 'Τύπος λαδιού', 'Μη πτητικά', 'Διαλύτης', 'Ιξώδες (25°C)', 'Οξύτητα', 'Χρ. Gardner')),
+        'rows' => array(
+          lls_seed_values(array('A-688D', '68%', 'SP', '80%', 'D40', '25–50 dPa.s', 'max 12', 'max 4'), 1),
+          lls_seed_values(array('A-777', '70%', 'F.A.', '100%', '–', '40–65 dPa.s', '2–10', 'max 6'), 1),
+          lls_seed_values(array('F-1700', '70%', 'F.A.', '100%', '–', '50–80 dPa.s', 'max 12', 'max 6'), 1),
+          lls_seed_values(array('S-620', '62%', 'S', '60%', 'W.S.', '75–120 dPa.s', 'max 9', 'max 4'), 1),
+          lls_seed_values(array('S-652', '65%', 'S', '70%', 'W.S.', '250–330 dPa.s', 'max 12', 'max 4'), 1),
+          lls_seed_values(array('S-653', '65%', 'S', '70%', 'W.S.', '40–70 dPa.s', 'max 12', 'max 4'), 1),
+          lls_seed_values(array('S-654', '65%', 'S', '70%', 'D40', '220–280 dPa.s', 'max 12', 'max 4'), 1),
+        ),
+        'applications_columns' => lls_seed_labels(array('Εφαρμογές', 'A-688D', 'A-777', 'F-1700', 'S-620', 'S-652', 'S-653', 'S-654')),
+        'applications' => array(
+          array('label' => 'Αστάρια ξύλου') + lls_seed_values(array('○', '-', '○', '●', '●', '●', '●'), 2),
+          array('label' => 'Αστάρια μετάλλου') + lls_seed_values(array('-', '-', '-', '●', '●', '●', '●'), 2),
+          array('label' => 'Οικοδομικά χρώματα στιλπνά') + lls_seed_values(array('●', '-', '●', '●', '●', '●', '●'), 2),
+          array('label' => 'Χρώματα χαμηλών VOC') + lls_seed_values(array('●', '-', '●', '-', '-', '○', '-'), 2),
+          array('label' => 'Χρώματα αντοχής στο κιτρίνισμα') + lls_seed_values(array('●', '-', '○', '-', '○', '○', '○'), 2),
+          array('label' => 'Ναυτιλιακά χρώματα') + lls_seed_values(array('-', '-', '-', '●', '●', '○', '●'), 2),
+          array('label' => 'Διαφανή βερνίκια') + lls_seed_values(array('●', '-', '●', '●', '●', '○', '●'), 2),
+          array('label' => 'Μελάνια') + lls_seed_values(array('-', '●', '-', '-', '-', '-', '-'), 2),
+        ),
+        'note' => 'F.A.: Λιπαρά Οξέα (Fatty Acids). S: Σογιέλαιο (Soybean Oil). SP: Ειδικά Έλαια / Λιπαρά Οξέα (Special Oils / Fatty Acids). W.S.: White Spirit. D40: Shellsol D40. T: Τολουόλη (Toluene). Χ: Ξυλόλη (Xylene).
+*Περιεκτικότης αρωματικών στο W.S. = 16 – 18%', 'tds' => '', 'sds' => ''),
+      array('subtitle' => 'ΑΛΚΥΔΙΚΕΣ ΡΗΤΙΝΕΣ ΜΕΣΟΥ ΜΗΚΟΥΣ ΛΑΔΙΟΥ', 'name' => 'LAUROKYD®',
+        'columns' => lls_seed_labels(array('Προϊόν', 'Μήκος λαδιού', 'Τύπος λαδιού', 'Μη πτητικά', 'Διαλύτης', 'Ιξώδες (25°C)', 'Οξύτητα', 'Χρ. Gardner')),
+        'rows' => array(
+          lls_seed_values(array('F-474', '48%', 'F.A.', '55%', 'D40/X', '50–90 dPa.s', 'max 12', 'max 6'), 1),
+          lls_seed_values(array('F-482', '48%', 'F.A.', '55%', 'W.S./X', '50–90 dPa.s', 'max 11', 'max 6'), 1),
+          lls_seed_values(array('F-484', '48%', 'F.A.', '55%', 'D40/X', '50–90 dPa.s', 'max 11', 'max 6'), 1),
+          lls_seed_values(array('F-1487', '48%', 'F.A.', '75%', 'X/MP', '30–50 dPa.s', 'max 12', 'max 6'), 1),
+          lls_seed_values(array('F-507', '50%', 'F.A.', '70%', 'Τ', '15–25 dPa.s', 'max 18', 'max 6'), 1),
+          lls_seed_values(array('S-504', '50%', 'S', '60%', 'W.S.', '70–100 dPa.s', 'max 12', 'max 5'), 1),
+        ),
+        'applications_columns' => lls_seed_labels(array('Εφαρμογές', 'F-474', 'F-482', 'F-484', 'F-1487', 'F-507', 'S-504')),
+        'applications' => array(
+          array('label' => 'Χρώματα επισκευής αυτοκινήτων') + lls_seed_values(array('●', '●', '●', '●', '-', '-'), 2),
+          array('label' => 'Χρώματα μηχανών') + lls_seed_values(array('●', '●', '●', '●', '-', '○'), 2),
+          array('label' => 'Αστάρια μετάλλου') + lls_seed_values(array('○', '○', '○', '○', '-', '●'), 2),
+          array('label' => 'Βιομηχανικά χρώματα') + lls_seed_values(array('●', '●', '●', '●', '●', '●'), 2),
+          array('label' => 'Βερνίκια θαλάσσης') + lls_seed_values(array('-', '-', '-', '-', '-', '○'), 2),
+          array('label' => 'Χρώματα καλοριφέρ') + lls_seed_values(array('●', '●', '●', '●', '-', '-'), 2),
+          array('label' => 'Στόκοι') + lls_seed_values(array('-', '-', '-', '-', '-', '○'), 2),
+          array('label' => 'Χρώματα διαγραμμίσεως') + lls_seed_values(array('-', '-', '-', '-', '●', '-'), 2),
+        ),
+        'note' => 'F.A.: Λιπαρά Οξέα (Fatty Acids). S: Σογιέλαιο (Soybean Oil). SP: Ειδικά Έλαια / Λιπαρά Οξέα. W.S.: White Spirit. X: Ξυλόλη (Xylene). D40: Shellsol D40 (Shell). T: Τολουόλη (Toluene). MP: Methoxy Propanol.
+*Περιεκτικότης αρωματικών στο W.S. = 16–18%', 'tds' => '', 'sds' => ''),
+      array('subtitle' => 'ΑΛΚΥΔΙΚΕΣ ΡΗΤΙΝΕΣ ΜΙΚΡΟΥ ΜΗΚΟΥΣ ΛΑΔΙΟΥ', 'name' => 'LAUROKYD®',
+        'columns' => lls_seed_labels(array('Προϊόν', 'Μήκος λαδιού', 'Τύπος λαδιού', 'Μη πτητικά', 'Διαλύτης', 'Ιξώδες (25°C)', 'Οξύτητα', 'Χρ. Gardner')),
+        'rows' => array(
+          lls_seed_values(array('A-306', '30%', 'SP', '60%', 'Χ', '40–60” D4/40%', 'max 15', 'max 6'), 1),
+          lls_seed_values(array('A-386', '38%', 'F.A./CASTOR', '60%', 'Χ', '25–50” D4/40%', '15–22', 'max 6'), 1),
+          lls_seed_values(array('A-408', '40%', 'DCO', '60%', 'Χ', '20–35 dPa.s', '16–22', 'max 6'), 1),
+          lls_seed_values(array('A-450', '45%', 'CASTOR OIL', '60%', 'Χ', '5–15 dPa.s', '15–25', 'max 4'), 1),
+          lls_seed_values(array('F-320', '32%', 'F.A.', '60%', 'Χ', '45–70 dPa.s', 'max 12', 'max 6'), 1),
+          lls_seed_values(array('F-396', '40%', 'SP', '60%', 'Χ', '50–80 dPa.s', 'max 12', 'max 6'), 1),
+        ),
+        'applications_columns' => lls_seed_labels(array('Εφαρμογές', 'A-306', 'A-386', 'A-408', 'A-450', 'F-320', 'F-396')),
+        'applications' => array(
+          array('label' => 'Ταχυστεγνωτά βιομηχανικά χρώματα αέρος') + lls_seed_values(array('-', '-', '○', '-', '●', '●'), 2),
+          array('label' => 'Χρώματα φούρνου') + lls_seed_values(array('-', '-', '●', '●', '○', '-'), 2),
+          array('label' => 'Αντισκωριακά χρώματα και αστάρια') + lls_seed_values(array('-', '-', '-', '-', '●', '●'), 2),
+          array('label' => 'Λάκκες και στόκοι νίτρου') + lls_seed_values(array('-', '-', '●', '●', '○', '-'), 2),
+          array('label' => 'Σήλερ – Σουρφασέρ 2 συστατικών πολυουρεθάνης') + lls_seed_values(array('●', '●', '○', '-', '-', '-'), 2),
+          array('label' => 'Τελικά 2 συστ. πολυουρεθάνης') + lls_seed_values(array('●', '●', '●', '●', '-', '-'), 2),
+          array('label' => 'Αστάρια αυτοκινήτου φούρνου') + lls_seed_values(array('-', '-', '●', '●', '-', '-'), 2),
+          array('label' => 'Χρώματα επισκ. αυτοκινήτων') + lls_seed_values(array('-', '-', '●', '-', '●', '●'), 2),
+          array('label' => 'Ξηραινόμενα με οξέα') + lls_seed_values(array('-', '-', '●', '●', '-', '-'), 2),
+        ),
+        'note' => 'F.A.: Λιπαρά Οξέα (Fatty Acids). S: Σογιέλαιο (Soybean Oil). SP: Ειδικά Έλαια / Λιπαρά Οξέα. W.S.: White Spirit. X: Ξυλόλη (Xylene). D40: Shellsol D40 (Shell). T: Τολουόλη (Toluene). MP: Methoxy Propanol.', 'tds' => '', 'sds' => ''),
+    )),
+    array('title' => 'Ακρυλικές ρητίνες', 'anchor' => 'laurocryl', 'groups' => array(
+      array('subtitle' => 'ΑΚΡΥΛΙΚΕΣ ΡΗΤΙΝΕΣ ΔΙΑΛΥΤΟΥ | ΘΕΡΜΟΠΛΑΣΤΙΚΕΣ', 'name' => 'LAUROCRYL®',
+        'columns' => lls_seed_labels(array('Προϊόν', 'Μη πτητικά', 'Διαλύτης', 'Ιξώδες (25°C)', 'Οξύτητα')),
+        'rows' => array(
+          lls_seed_values(array('B-505', '60%', 'Τολουόλη', '30–90 dPa.s', 'max 7'), 1),
+          lls_seed_values(array('B-516', '60%', 'Ξυλόλη', '30–90 dPa.s', 'max 7'), 1),
+          lls_seed_values(array('B-700', '60%', 'Τολουόλη', '20–50 dPa.s', 'max 18'), 1),
+          lls_seed_values(array('B-711', '60%', 'Ξυλόλη', '30–90 dPa.s', 'max 18'), 1),
+          lls_seed_values(array('B-731', '60%', 'Οξικός βουτυλεστέρας', '40–90 dPa.s', 'max 18'), 1),
+          lls_seed_values(array('B-800', '60%', 'White Spirit*', '80–120 dPa.s', 'max 5'), 1),
+          lls_seed_values(array('B-900', '60%', 'Shellsol D40', '45–85 dPa.s', 'max 5'), 1),
+        ),
+        'applications_columns' => lls_seed_labels(array('Εφαρμογές', 'B-505', 'B-516', 'B-700', 'B-711', 'B-731', 'B-800', 'B-900')),
+        'applications' => array(
+          array('label' => 'Αστάρια τοίχου') + lls_seed_values(array('●', '●', '-', '-', '-', '●', '●'), 2),
+          array('label' => 'Βερνίκι πέτρας') + lls_seed_values(array('●', '●', '-', '-', '-', '-', '-'), 2),
+          array('label' => 'Χρώματα σπρέι') + lls_seed_values(array('-', '●', '-', '●', '●', '-', '-'), 2),
+          array('label' => 'Χρώματα διαγραμμίσεως οδών') + lls_seed_values(array('-', '-', '●', '●', '●', '-', '-'), 2),
+          array('label' => 'Χρώματα τοίχου') + lls_seed_values(array('-', '-', '-', '-', '-', '●', '●'), 2),
+        ),
+        'note' => '* Περιεκτικότητα αρωματικών στο W.S. = 16–18%.', 'tds' => '', 'sds' => ''),
+    )),
+    array('title' => 'Γαλακτώματα', 'anchor' => 'galaktomata', 'groups' => array(
+    )),
+    array('title' => 'Διασπορές', 'anchor' => 'diaspores', 'groups' => array(
+    )),
+    array('title' => 'LABSA', 'anchor' => 'labsa', 'groups' => array(
+    )),
+    array('title' => 'SLES (70% & 27%)', 'anchor' => 'sles', 'groups' => array(
+    )),
+    array('title' => 'Θειικό οξύ 98%', 'anchor' => 'theiiko-oxy', 'groups' => array(
+    )),
+    array('title' => 'Υγρή αμμωνία 25%', 'anchor' => 'ygri-ammonia', 'groups' => array(
+    )),
+    array('title' => 'Νιτρικό οξύ 60%', 'anchor' => 'nitriko-oxy', 'groups' => array(
+    )),
+  );
+
+}
+
+function lls_seed_products()
+{
+  $id = lls_seed_page('Προϊόντα LLS', 'proionta', 'products.php');
+  if (!$id) {
+    return;
+  }
+
+  // LAUROKYD® / LAUROCRYL® now open inside the Products page (#laurokyd, #laurocryl),
+  // so the empty pages created by an earlier run are moved to the trash.
+  foreach (array('laurokyd', 'laurocryl') as $slug) {
+    $page = get_page_by_path('proionta/' . $slug);
+    if ($page && trim($page->post_content) === '') {
+      wp_trash_post($page->ID);
+    }
+  }
+
+  lls_seed_fill('hero__products', array(
+    'heading' => 'ΠΡΟΪΟΝΤΑ<br>LAMDA LAMDA SOLUTIONS',
+    'text'    => 'Τα ιδιόκτητα προϊόντα της LAMDA LAMDA SOLUTIONS αποτελούν τον πυρήνα της παραγωγικής μας δραστηριότητας.',
+    'image'   => lls_seed_image('products/hero.webp'),
+  ), $id);
+
+  lls_seed_fill('list__products', array(
+    'heading' => 'Προϊόντα:',
+    'list'    => lls_seed_products_list(),
   ), $id);
 }

@@ -136,6 +136,11 @@ function load_js()
     wp_enqueue_script('about', get_template_directory_uri() . '/dist/about.bundle.js', array(), null, true);
   }
 
+  // Products
+  elseif (is_page_template('products.php')) {
+    wp_enqueue_script('products', get_template_directory_uri() . '/dist/products.bundle.js', array(), null, true);
+  }
+
   // Contact
   elseif (is_page_template('contact.php')) {
     wp_enqueue_script('contact', get_template_directory_uri() . '/dist/contact.bundle.js', array(), null, true);

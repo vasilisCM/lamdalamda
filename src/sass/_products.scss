@@ -1,0 +1,347 @@
+// Products page (Προϊόντα LLS)
+
+$products-blue: #2f98eb;
+$products-green: #1ada81;
+
+// Hero text is a bit smaller than the other inner pages
+.hero-products {
+  & .page-hero__text {
+    @extend .text-ml;
+  }
+}
+
+// Products list (accordion)
+.list-products {
+  &__heading {
+    padding-left: cross-media(0px, $box, 42px);
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-top: cross-media(20px, $box, 38px);
+  }
+
+  &__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    min-height: cross-media(56px, $box, 80px);
+    padding: 8px cross-media(16px, $box, 20px) 8px cross-media(24px, $box, 50px);
+    border: 0;
+    border-radius: 999px;
+    background-color: $white;
+    box-shadow: -7px 17px 27px rgba(0, 130, 204, 0.07);
+    color: #121212;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+
+    @media (hover: hover) {
+      &:hover {
+        color: $accent;
+      }
+    }
+  }
+
+  &__item--empty &__toggle {
+    cursor: default;
+  }
+
+  &__icon {
+    flex: none;
+    width: cross-media(36px, $box, 48px);
+    height: auto;
+    transition: transform 0.3s ease, filter 0.3s ease;
+  }
+
+  &__panel {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease;
+  }
+
+  &__item.is-open &__toggle {
+    background-color: $accent;
+    color: $white;
+  }
+
+  &__item.is-open &__icon {
+    transform: rotate(180deg);
+    filter: invert(1);
+  }
+
+  @include view(xxl) {
+    &__heading {
+      padding-left: cross-media(42px, 3840px, calc(42px * $xxl-scale));
+    }
+
+    &__list {
+      gap: calc(11px * $xxl-scale);
+      margin-top: cross-media(38px, 3840px, calc(38px * $xxl-scale));
+    }
+
+    &__toggle {
+      min-height: cross-media(80px, 3840px, calc(80px * $xxl-scale));
+      padding-inline: cross-media(50px, 3840px, calc(50px * $xxl-scale))
+        cross-media(20px, 3840px, calc(20px * $xxl-scale));
+    }
+
+    &__icon {
+      width: cross-media(48px, 3840px, calc(48px * $xxl-scale));
+    }
+  }
+}
+
+// One product group inside a category
+.product-group {
+  padding-top: cross-media(32px, $box, 60px);
+
+  & + & {
+    padding-top: cross-media(48px, $box, 100px);
+  }
+
+  &:last-child {
+    padding-bottom: cross-media(32px, $box, 60px);
+  }
+
+  &__subtitle {
+    padding-left: cross-media(0px, $box, 53px);
+    color: #6f6f6f;
+    font-size: cross-media(16px, $box, 28px);
+    font-weight: 300;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  &__name {
+    margin-top: cross-media(8px, $box, 18px);
+    padding-left: cross-media(0px, $box, 53px);
+  }
+
+  &__scroll {
+    margin-top: cross-media(16px, $box, 12px);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+
+    & + & {
+      margin-top: cross-media(24px, $box, 20px);
+    }
+  }
+
+  &__note {
+    margin-top: cross-media(24px, $box, 55px);
+    padding: 11px cross-media(16px, $box, 51px);
+    background-color: #ebedef;
+    color: $black;
+    font-size: cross-media(11px, $box, 13px);
+    line-height: 1.4;
+
+    & p + p {
+      margin-top: 4px;
+    }
+  }
+
+  &__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px cross-media(16px, $box, 42px);
+    margin-top: cross-media(24px, $box, 30px);
+  }
+
+  @include view(xxl) {
+    padding-top: cross-media(60px, 3840px, calc(60px * $xxl-scale));
+
+    & + & {
+      padding-top: cross-media(100px, 3840px, calc(100px * $xxl-scale));
+    }
+
+    &__subtitle,
+    &__name {
+      padding-left: cross-media(53px, 3840px, calc(53px * $xxl-scale));
+    }
+
+    &__subtitle {
+      font-size: cross-media(28px, 3840px, calc(28px * $xxl-scale));
+    }
+
+    &__note {
+      margin-top: cross-media(55px, 3840px, calc(55px * $xxl-scale));
+      padding-inline: cross-media(51px, 3840px, calc(51px * $xxl-scale));
+    }
+
+    &__buttons {
+      column-gap: cross-media(42px, 3840px, calc(42px * $xxl-scale));
+      margin-top: cross-media(30px, 3840px, calc(30px * $xxl-scale));
+    }
+  }
+}
+
+// Product codes (first column) get a blue → green colour per row
+%product-step {
+  background-image: linear-gradient(
+    color-mix(
+      in srgb,
+      $products-green calc(var(--step) / var(--steps) * 100%),
+      $products-blue
+    ),
+    color-mix(
+      in srgb,
+      $products-green calc(var(--step) / var(--steps) * 100%),
+      $products-blue
+    )
+  );
+  background-repeat: no-repeat;
+  background-position: center;
+  color: $white;
+}
+
+// Technical tables
+.product-table {
+  width: 100%;
+  min-width: 900px;
+  border-collapse: collapse;
+  color: $black;
+  white-space: nowrap;
+
+  & th,
+  & td {
+    padding-inline: cross-media(10px, $box, 20px);
+    font-weight: 400;
+    letter-spacing: 0.008em;
+  }
+
+  & th {
+    height: cross-media(52px, $box, 65px);
+    color: $white;
+    font-size: cross-media(16px, $box, 22px);
+    text-align: left;
+  }
+
+  & td {
+    border-bottom: 1px solid rgba($black, 0.1);
+  }
+
+  &--specs {
+    & thead tr {
+      background-color: $primary;
+    }
+
+    & th:first-child,
+    & td:first-child {
+      width: cross-media(120px, $box, 183px);
+      padding-left: cross-media(16px, $box, 53px);
+    }
+
+    & td {
+      height: cross-media(52px, $box, 64px);
+      font-size: cross-media(13px, $box, 18px);
+    }
+
+    & td:first-child {
+      @extend %product-step;
+      background-size: 100% calc(100% - 6px);
+      font-size: cross-media(16px, $box, 22px);
+    }
+  }
+
+  &--applications {
+    & th {
+      @extend %product-step;
+      background-size: calc(100% - 5px) 100%;
+      text-align: center;
+    }
+
+    & th:first-child {
+      width: 37%;
+      padding-left: cross-media(16px, $box, 53px);
+      background-color: $primary;
+      background-image: none;
+      text-align: left;
+    }
+
+    & td {
+      height: cross-media(44px, $box, 53px);
+      font-size: cross-media(16px, $box, 22px);
+      text-align: center;
+    }
+
+    & td:first-child {
+      padding-left: cross-media(16px, $box, 53px);
+      border-right: 1px solid rgba($black, 0.1);
+      font-size: cross-media(16px, $box, 22px);
+      text-align: left;
+      white-space: normal;
+    }
+
+    & td:not(:first-child) {
+      font-size: cross-media(20px, $box, 28px);
+      line-height: 1;
+    }
+  }
+
+  // Mobile: keep the first column visible while the table scrolls sideways
+  @include view(md-max) {
+    & th:first-child,
+    & td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+    }
+
+    &--specs th:first-child {
+      background-color: $primary;
+    }
+
+    &--applications td:first-child {
+      min-width: 200px;
+      background-color: $card;
+    }
+  }
+
+  @include view(xxl) {
+    & th,
+    & td {
+      padding-inline: cross-media(20px, 3840px, calc(20px * $xxl-scale));
+    }
+
+    & th {
+      height: cross-media(65px, 3840px, calc(65px * $xxl-scale));
+      font-size: cross-media(22px, 3840px, calc(22px * $xxl-scale));
+    }
+
+    &--specs {
+      & th:first-child,
+      & td:first-child {
+        width: cross-media(183px, 3840px, calc(183px * $xxl-scale));
+        padding-left: cross-media(53px, 3840px, calc(53px * $xxl-scale));
+      }
+
+      & td {
+        height: cross-media(64px, 3840px, calc(64px * $xxl-scale));
+        font-size: cross-media(18px, 3840px, calc(18px * $xxl-scale));
+      }
+
+      & td:first-child {
+        font-size: cross-media(22px, 3840px, calc(22px * $xxl-scale));
+      }
+    }
+
+    &--applications {
+      & th:first-child,
+      & td:first-child {
+        padding-left: cross-media(53px, 3840px, calc(53px * $xxl-scale));
+      }
+
+      & td {
+        height: cross-media(53px, 3840px, calc(53px * $xxl-scale));
+        font-size: cross-media(22px, 3840px, calc(22px * $xxl-scale));
+      }
+    }
+  }
+}

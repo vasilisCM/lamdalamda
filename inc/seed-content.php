@@ -30,6 +30,7 @@ function lls_seed_steps()
     'ninja_form' => 'lls_seed_ninja_form',
     'hero_images_2x' => 'lls_seed_hero_images_2x',
     'legal'      => 'lls_seed_legal',
+    'csr_hero_smaller' => 'lls_seed_csr_hero_smaller',
   );
 }
 
@@ -958,4 +959,10 @@ function lls_seed_legal()
     'Πολιτική Απορρήτου' => 'politiki-aporritou',
     'Όροι Χρήσης'        => 'oroi-xrisis',
   ));
+}
+
+// CSR hero: the graphic was made smaller so it does not reach the menu
+function lls_seed_csr_hero_smaller()
+{
+  lls_seed_refresh_image('csr/hero.webp');
 }

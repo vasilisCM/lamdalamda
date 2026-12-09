@@ -746,7 +746,7 @@ h4 {
   }
 }
 .main-menu__languages li + li:before {
-  content: "/";
+  content: "|";
   padding-inline: 6px;
   opacity: 0.6;
 }

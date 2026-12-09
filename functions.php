@@ -128,3 +128,27 @@ function lls_favicon() {
 }
 add_action('wp_head', 'lls_favicon');
 add_action('admin_head', 'lls_favicon');
+
+// Login screen: client logo instead of the WordPress logo
+function lls_login_logo() {
+  $logo = get_template_directory_uri() . '/assets/img/logo.svg';
+  echo '<style>
+    .login h1 a {
+      background-image: url("' . esc_url($logo) . '");
+      background-size: contain;
+      background-position: center;
+      width: 264px;
+      height: 58px;
+      margin-bottom: 32px;
+    }
+  </style>';
+}
+add_action('login_enqueue_scripts', 'lls_login_logo');
+
+add_filter('login_headerurl', function () {
+  return home_url('/');
+});
+
+add_filter('login_headertext', function () {
+  return get_bloginfo('name');
+});

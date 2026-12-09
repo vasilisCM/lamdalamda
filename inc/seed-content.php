@@ -24,6 +24,7 @@ function lls_seed_steps()
     'company'    => 'lls_seed_company',
     'products'   => 'lls_seed_products',
     'sectors'    => 'lls_seed_sectors',
+    'responsibility' => 'lls_seed_responsibility',
   );
 }
 
@@ -646,6 +647,82 @@ function lls_seed_sectors()
         'text'     => 'Προσφέρουμε εξειδικευμένες πρώτες ύλες και πρόσθετα που υποστηρίζουν τη σύγχρονη παραγωγή τροφίμων, με έμφαση στην ποιότητα, την ασφάλεια και τη σταθερότητα.',
         'image'    => lls_seed_image('sectors/food.webp'),
         'products' => array(array('item' => 'Ανθρακικά άλατα'), array('item' => 'Αντιαφριστικά'), array('item' => 'Αντιοξειδωτικά'), array('item' => 'Διαυγαστικοί παράγοντες βοηθήματα φιλτραρίσματος'), array('item' => 'Αρώματα και ενισχυτικά γεύσης'), array('item' => 'Γαλακτικό οξύ'), array('item' => 'Γαλακτωματοποιητές, σταθεροποιητές, πυκνωτικά μέσα'), array('item' => 'Κιτρικά άλατα'), array('item' => 'Παράγοντες οξύνισης')),
+      ),
+    ),
+  ), $id);
+}
+
+function lls_seed_responsibility()
+{
+  $id = lls_seed_page('Εταιρική Υπευθυνότητα', 'etairiki-ypeythynotita', 'responsibility.php');
+  if (!$id) {
+    return;
+  }
+
+  lls_seed_fill('hero__responsibility', array(
+    'heading' => 'ΕΤΑΙΡΙΚΗ<br>ΥΠΕΥΘΥΝΟΤΗΤΑ',
+    'text'    => '',
+    'image'   => lls_seed_image('csr/hero.webp'),
+  ), $id);
+
+  lls_seed_fill('intro__responsibility', array(
+    'heading' => 'Η βιωσιμότητα αποτελεί βασικό άξονα της στρατηγικής της LAMDA LAMDA SOLUTIONS.',
+    'text'    => 'Λειτουργούμε με υπευθυνότητα, ενσωματώνοντας πρακτικές που διασφαλίζουν την προστασία του περιβάλλοντος, την ασφάλεια των εργαζομένων μας και τη συνεχή βελτίωση των διαδικασιών μας.',
+    'image'   => lls_seed_image('csr/intro-lab.webp'),
+  ), $id);
+
+  lls_seed_fill('blocks__responsibility', array(
+    'list' => array(
+      array(
+        'heading' => 'Υγεία & Ασφάλεια<br>στην Εργασία',
+        'text'    => "<strong>Προτεραιότητά μας η διατήρηση ενός ασφαλούς και σύγχρονου</strong> εργασιακού περιβάλλοντος.",
+        'image'   => lls_seed_image('csr/health.webp'),
+        'items'   => array(
+          array('icon' => lls_seed_image('csr/icon-health-1.webp'), 'text' => 'Η πρόληψη ατυχημάτων και επαγγελματικών κινδύνων'),
+          array('icon' => lls_seed_image('csr/icon-health-2.webp'), 'text' => 'Η διασφάλιση της υγείας και ευημερίας των εργαζομένων'),
+          array('icon' => lls_seed_image('csr/icon-health-3.webp'), 'text' => 'Η συνεχής βελτίωση των συνθηκών εργασίας'),
+        ),
+        'closing' => '',
+      ),
+      array(
+        'heading' => 'Περιβαλλοντική Υπευθυνότητα',
+        'text'    => "Λειτουργούμε με σεβασμό προς το περιβάλλον, υιοθετώντας πρακτικές που στοχεύουν:",
+        'image'   => lls_seed_image('csr/environment.webp'),
+        'items'   => array(
+          array('icon' => lls_seed_image('csr/icon-environment-1.webp'), 'text' => 'Στη μείωση του περιβαλλοντικού αποτυπώματος'),
+          array('icon' => lls_seed_image('csr/icon-environment-2.webp'), 'text' => 'Στην πρόληψη της ρύπανσης'),
+          array('icon' => lls_seed_image('csr/icon-environment-3.webp'), 'text' => 'Στη συνεχή βελτίωση των παραγωγικών διαδικασιών'),
+        ),
+        'closing' => '',
+      ),
+      array(
+        'heading' => 'Διαχείριση Ενέργειας',
+        'text'    => "Εστιάζουμε στη βελτιστοποίηση της ενεργειακής απόδοσης, εφαρμόζοντας λύσεις που συμβάλλουν:",
+        'image'   => lls_seed_image('csr/energy.webp'),
+        'items'   => array(
+          array('icon' => lls_seed_image('csr/icon-energy-1.webp'), 'text' => 'Στην εξοικονόμηση ενέργειας'),
+          array('icon' => lls_seed_image('csr/icon-energy-2.webp'), 'text' => 'Στη χρήση πιο αποδοτικών μεθόδων παραγωγής'),
+          array('icon' => lls_seed_image('csr/icon-energy-3.webp'), 'text' => 'Στη μείωση της κατανάλωσης πόρων'),
+        ),
+        'closing' => '',
+      ),
+      array(
+        'heading' => 'Ποιότητα & Συμμόρφωση',
+        'text'    => "Η ποιότητα αποτελεί αναπόσπαστο μέρος της λειτουργίας της LAMDA LAMDA SOLUTIONS.\n\nΔιασφαλίζουμε ότι οι διαδικασίες και τα προϊόντα μας ανταποκρίνονται στα ισχύοντα πρότυπα και κανονισμούς, με στόχο:",
+        'image'   => lls_seed_image('csr/quality.webp'),
+        'items'   => array(
+          array('icon' => lls_seed_image('csr/icon-quality-1.webp'), 'text' => 'Τη σταθερή ποιότητα'),
+          array('icon' => lls_seed_image('csr/icon-quality-2.webp'), 'text' => 'Τη διαφάνεια και ιχνηλασιμότητα'),
+          array('icon' => lls_seed_image('csr/icon-quality-3.webp'), 'text' => 'Τη συνεχή βελτίωση'),
+        ),
+        'closing' => 'Στόχος μας είναι η ανάπτυξη με σεβασμό προς το περιβάλλον, την κοινωνία και τους ανθρώπους.',
+      ),
+      array(
+        'heading' => 'Πιστεύουμε στην Αειφορία',
+        'text'    => "<strong>Δέσμευσή μας είναι να παρακολουθούμε στενά τις εξελίξεις στη</strong> βιωσιμότητα, να προσαρμοζόμαστε στις δυναμικές αλλαγές και τις προκλήσεις της εποχής μας και να συνδέουμε σταθερά την επωνυμία μας με την πρόοδο της Ευρωπαϊκής αγοράς στον κλάδο.",
+        'image'   => lls_seed_image('csr/sustainability.webp'),
+        'items'   => array(),
+        'closing' => '',
       ),
     ),
   ), $id);

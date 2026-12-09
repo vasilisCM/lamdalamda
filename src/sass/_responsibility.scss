@@ -1,0 +1,213 @@
+// Corporate responsibility page (Εταιρική Υπευθυνότητα)
+
+// Gradient bar on the left of a text block
+.responsibility-bar {
+  @extend %home-bar;
+  padding-left: cross-media(20px, $box, 35px);
+
+  @include view(xxl) {
+    padding-left: cross-media(35px, 3840px, calc(35px * $xxl-scale));
+  }
+
+  &:before {
+    width: 5px;
+    border-radius: 2.5px;
+  }
+
+  & strong {
+    font-weight: 700;
+  }
+}
+
+.hero-responsibility {
+  & .page-hero__heading {
+    opacity: 0.8;
+  }
+}
+
+// The photos of the last block touch the bottom of the panel
+.blocks-responsibility {
+  @include view(lg-min) {
+    padding-bottom: 0;
+  }
+}
+
+// 01 Intro: heading + text on the left, photo on the right
+.intro-responsibility {
+  display: grid;
+  grid-template-columns: minmax(0, 962fr) minmax(0, 550fr);
+  column-gap: cross-media(32px, $box, 60px);
+  align-items: start;
+  margin-bottom: cross-media(40px, $box, 61px);
+
+  @include view(md-max) {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 32px;
+  }
+
+  & h2 {
+    max-width: 830px;
+    line-height: 1.2;
+  }
+
+  &__text {
+    max-width: 615px;
+    margin-top: cross-media(24px, $box, 38px);
+  }
+
+  &__image {
+    @extend %home-image;
+    aspect-ratio: 550 / 338;
+  }
+
+  @include view(xxl) {
+    column-gap: cross-media(60px, 3840px, calc(60px * $xxl-scale));
+    margin-bottom: cross-media(61px, 3840px, calc(61px * $xxl-scale));
+
+    & h2 {
+      max-width: calc(830px * $xxl-scale);
+    }
+
+    &__text {
+      max-width: calc(615px * $xxl-scale);
+      margin-top: cross-media(38px, 3840px, calc(38px * $xxl-scale));
+    }
+  }
+}
+
+// Blocks: big photo on one side, text with icons on the other
+.block-responsibility {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+
+  &__image,
+  &__container {
+    grid-area: 1 / 1;
+  }
+
+  &__image {
+    width: 58%;
+
+    & img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  &--image-right &__image {
+    justify-self: end;
+  }
+
+  &__container {
+    position: relative;
+    width: 100%;
+    padding-block: 40px;
+  }
+
+  &--image-left &__content {
+    margin-left: 51%;
+  }
+
+  &--image-right &__content {
+    max-width: 54%;
+  }
+
+  &__heading {
+    line-height: 1.2;
+  }
+
+  &__text {
+    max-width: 660px;
+    margin-top: cross-media(20px, $box, 30px);
+  }
+
+  &__items {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: cross-media(16px, $box, 24px);
+    max-width: 760px;
+    margin: cross-media(32px, $box, 88px) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: cross-media(16px, $box, 28px);
+    text-align: center;
+  }
+
+  &__icon {
+    display: block;
+    width: auto;
+    height: cross-media(64px, $box, 97px);
+  }
+
+  &__closing {
+    max-width: 812px;
+    margin-top: cross-media(32px, $box, 62px);
+    line-height: 1.23;
+    letter-spacing: 0.01em;
+  }
+
+  @include view(md-max) {
+    &__image,
+    &--image-right &__image {
+      grid-area: 1 / 1;
+      justify-self: stretch;
+      width: 100%;
+    }
+
+    &__container {
+      grid-area: 2 / 1;
+      padding-block: 24px 56px;
+    }
+
+    &--image-left &__content,
+    &--image-right &__content {
+      max-width: none;
+      margin-left: 0;
+    }
+  }
+
+  @include view(sm-max) {
+    &__items {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 24px;
+    }
+  }
+
+  @include view(xxl) {
+    &__container {
+      padding-block: cross-media(40px, 3840px, calc(40px * $xxl-scale));
+    }
+
+    &__text {
+      max-width: calc(660px * $xxl-scale);
+      margin-top: cross-media(30px, 3840px, calc(30px * $xxl-scale));
+    }
+
+    &__items {
+      column-gap: cross-media(24px, 3840px, calc(24px * $xxl-scale));
+      max-width: calc(760px * $xxl-scale);
+      margin-top: cross-media(88px, 3840px, calc(88px * $xxl-scale));
+    }
+
+    &__item {
+      gap: cross-media(28px, 3840px, calc(28px * $xxl-scale));
+    }
+
+    &__icon {
+      height: cross-media(97px, 3840px, calc(97px * $xxl-scale));
+    }
+
+    &__closing {
+      max-width: calc(812px * $xxl-scale);
+      margin-top: cross-media(62px, 3840px, calc(62px * $xxl-scale));
+    }
+  }
+}

@@ -1,71 +1,102 @@
-<footer class="footer">
+<?php
+$contact_info = get_field('contact_info', 'option');
+$social = get_field('social', 'option');
+$location = array('label' => '', 'link' => '');
+$tel = array('label' => '', 'link' => '');
+$email = '';
+if ($contact_info) {
+  $location = $contact_info['location'];
+  $tel = $contact_info['tel'];
+  $email = $contact_info['email'];
+}
+?>
+<footer class="footer secondary-bg ink">
   <div class="footer__container boxed centered">
-    <!-- Logo -->
-    <div class="footer__logo-container">
-      <a href="<?php echo apply_filters('wpml_home_url', get_home_url()); ?>">
-        <img src="<?php echo get_field('logo', 'option') ?>" alt="">
-      </a>
+
+    <!-- Logo & Slogan -->
+    <div class="footer__brand">
+      <div class="footer__logo-container">
+        <a href="<?php echo apply_filters('wpml_home_url', get_home_url()); ?>">
+          <img src="<?php echo get_template_directory_uri(); ?>/assets/img/logo.svg" alt="<?php echo get_bloginfo('name'); ?>">
+        </a>
+      </div>
+      <div class="footer__slogan heading bold">Perfection<br>Delivered</div>
     </div>
 
     <!-- Footer Menu -->
-    <div>
-      <h3>
-        <?php echo get_bloginfo('name') ?>
-      </h3>
-      <nav class="footer-menu">
-        <?php
-        wp_nav_menu(
-          array(
-            'menu' => "footer",
-            'container' => '',
-            'theme_location' => "footer",
-            'items_wrap' => '<ul id="" class="footer-menu__list">%3$s</ul>'
-          )
-        );
-        ?>
-      </nav>
-    </div>
+    <nav class="footer-menu footer__menu">
+      <?php
+      wp_nav_menu(
+        array(
+          'menu' => "footer",
+          'container' => '',
+          'theme_location' => "footer",
+          'items_wrap' => '<ul id="" class="footer-menu__list">%3$s</ul>'
+        )
+      );
+      ?>
+    </nav>
 
     <!-- Contact Info -->
-    <div>
-      <h3>
-        Πληροφορίες
-      </h3>
-      <ul>
-        <li>
-          <a href="https://maps.app.goo.gl/p694Q2tcT5Y7QYfr5" target="_blank">Some Place, Some City</a>
-        </li>
-        <li>
-          Tel.
-          <a href="tel:2295029965">22950-29965</a>
-        </li>
+    <div class="footer__contact">
+      <div class="text">Επικοινωνία</div>
+      <ul class="footer__contact-list">
+        <?php if ($email) : ?>
+          <li class="footer__contact-item">
+            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/icons/email.svg" alt="">
+            <a href="mailto:<?php echo $email; ?>"><?php echo $email; ?></a>
+          </li>
+        <?php endif; ?>
+        <?php if ($tel['label']) : ?>
+          <li class="footer__contact-item">
+            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/icons/phone.svg" alt="">
+            <a href="<?php echo $tel['link']; ?>"><?php echo $tel['label']; ?></a>
+          </li>
+        <?php endif; ?>
+        <?php if ($location['label']) : ?>
+          <li class="footer__contact-item">
+            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/icons/location.svg" alt="">
+            <a href="<?php echo $location['link']; ?>" target="_blank"><?php echo $location['label']; ?></a>
+          </li>
+        <?php endif; ?>
       </ul>
+    </div>
+
+    <!-- Social -->
+    <div class="footer__social">
+      <div class="text">Follow<br>Our Activity</div>
+      <?php if ($social) : ?>
+        <ul class="footer__social-list">
+          <?php foreach ($social as $item) : ?>
+            <li>
+              <a href="<?php echo $item['link']; ?>" target="_blank" aria-label="<?php echo $item['label']; ?>">
+                <img src="<?php echo get_template_directory_uri(); ?>/assets/img/icons/<?php echo sanitize_title($item['label']); ?>.svg" alt="<?php echo $item['label']; ?>">
+              </a>
+            </li>
+          <?php endforeach; ?>
+        </ul>
+      <?php endif; ?>
     </div>
 
   </div>
 
-  <div class="boxed centered">
-    <div>
-      <span>© <?php echo date('Y'); ?> <?php echo get_bloginfo('name'); ?>. All Rights Reserved.</span>
-      <span>
-        Created by
-        <a href="https://conceptmaniax.gr/" target="_blank">ConceptManiax</a>
-      </span>
+  <div class="boxed centered footer__bottom text-ms">
+    <span>© <?php echo date('Y'); ?> All Rights Reserved. Created by <a href="https://conceptmaniax.gr/" target="_blank">Concept Maniax</a></span>
 
-      <!-- Legal Menu  -->
-      <nav>
-        <?php
-        wp_nav_menu(
-          array(
-            'menu' => "legal",
-            'container' => '',
-            'theme_location' => "legal",
-            'items_wrap' => '<ul id="" class="">%3$s</ul>'
-          )
-        );
-        ?>
-      </nav>
-    </div>
+    <!-- Legal Menu  -->
+    <nav>
+      <?php
+      wp_nav_menu(
+        array(
+          'menu' => "legal",
+          'container' => '',
+          'theme_location' => "legal",
+          'items_wrap' => '<ul id="" class="footer__legal">%3$s</ul>',
+          'fallback_cb' => false
+        )
+      );
+      ?>
+    </nav>
   </div>
 
   <!-- Loader  -->

@@ -1,10 +1,13 @@
 <!DOCTYPE html>
-<html lang="en">
+<html <?php language_attributes(); ?>>
 
 <head>
   <meta charset="UTF-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300..700&display=swap" rel="stylesheet">
   <?php wp_head(); ?>
 </head>
 
@@ -14,14 +17,14 @@
 
       <div class="header__logo-container">
         <a href="<?php echo apply_filters('wpml_home_url', get_home_url()); ?>">
-          <img src="<?php echo get_field('logo', 'option') ?>" alt="">
+          <img src="<?php echo get_template_directory_uri(); ?>/assets/img/logo-white.svg" alt="<?php echo get_bloginfo('name'); ?>">
         </a>
       </div>
 
 
 
       <!-- Main Menu -->
-      <nav class="main-menu main-menu--closed">
+      <nav class="main-menu main-menu--closed white">
 
         <?php
         wp_nav_menu(
@@ -41,7 +44,7 @@
       </div>
 
       <!-- Search Toggle -->
-      <div class="search__toggle">
+      <div class="search__toggle hidden">
         <button class="black search__submit-button text primary"></button>
       </div>
 

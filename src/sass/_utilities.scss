@@ -287,8 +287,32 @@
   background-color: $accent;
 }
 
+.ink {
+  color: $ink;
+}
+
+.ink-bg {
+  background-color: $ink;
+}
+
+.off-white {
+  color: $off-white;
+}
+
+.off-white-bg {
+  background-color: $off-white;
+}
+
+.card {
+  color: $card;
+}
+
+.card-bg {
+  background-color: $card;
+}
+
 .gradient-bg {
-  background-image: linear-gradient(to right, $primary, $secondary);
+  background-image: linear-gradient(13deg, $accent 0%, $primary 70%);
 }
 
 // Social

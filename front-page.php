@@ -1,52 +1,140 @@
 <?php get_header(); ?>
 
-<main>
-  <section class="first-section hero">
-    <div class="boxed centered">
-      <h1>Hello <?php the_title(); ?></h1>
-      <p>Sass is compiling live, and you can also use JS modules.</p>
-      <div>
-        <?php
-        $featured_image = get_the_post_thumbnail_url(get_the_ID(), 'full');
-        if ($featured_image) { ?>
-          <img src="<?php echo $featured_image ?>" alt="">
-        <?php } ?>
+<main class="home-main">
+
+  <section class="first-section hero-home white">
+    <?php
+    $hero = get_field('hero__home');
+    $heading = $hero['heading'];
+    $text = $hero['text'];
+    $image = $hero['image'];
+    ?>
+    <div class="boxed centered hero-home__container">
+      <h2 class="heading-l bold hero-home__heading"><?php echo $heading; ?></h2>
+      <div class="heading-l bold hero-home__text"><?php echo $text; ?></div>
+      <div class="hero-home__image">
+        <img src="<?php echo $image; ?>" alt="">
       </div>
-      <a href=""><button>More</button></a>
     </div>
   </section>
 
-  <section class="basic-section">
-    <div class="boxed centered">
-      <h2>Carousel</h2>
-      <!-- Carousel  -->
-      <?php include 'components/carousel.php'; ?>
+  <section class="basic-section about-home card-bg">
+    <?php
+    $about = get_field('about__home');
+    $heading = $about['heading'];
+    $list = $about['list'];
+    $image = $about['image'];
+    $image_2 = $about['image_2'];
+    $text = $about['text'];
+    $link = $about['link'];
+    $button_text = get_field('button_text', 'option');
+    ?>
+    <div class="boxed centered about-home__container">
+      <div class="about-home__col about-home__col--left">
+        <h2 class="heading-ml light black about-home__heading"><?php echo $heading; ?></h2>
+        <div class="about-home__list">
+          <?php if ($list) : foreach ($list as $item) : ?>
+              <div class="about-home__list-item">
+                <div class="text"><?php echo $item['item']; ?></div>
+              </div>
+          <?php endforeach;
+          endif; ?>
+        </div>
+        <div class="about-home__image-2">
+          <img src="<?php echo $image_2; ?>" alt="">
+        </div>
+      </div>
+
+      <div class="about-home__col about-home__col--right">
+        <div class="about-home__image">
+          <img src="<?php echo $image; ?>" alt="">
+        </div>
+        <div class="text text-container about-home__text"><?php echo $text; ?></div>
+        <a class="button about-home__button" href="<?php echo $link; ?>"><?php echo $button_text; ?></a>
+      </div>
     </div>
   </section>
 
-  <section class="basic-section">
-    <div class="boxed centered">
-      <h2>Tabs</h2>
-      <!-- Tabs  -->
-      <?php include 'components/tabs.php'; ?>
+  <section class="basic-section sectors-home">
+    <?php
+    $sectors = get_field('sectors__home');
+    $heading = $sectors['heading'];
+    $text = $sectors['text'];
+    $text_2 = $sectors['text_2'];
+    $image = $sectors['image'];
+    $list = $sectors['list'];
+    $link = $sectors['link'];
+    ?>
+    <div class="boxed centered sectors-home__container">
+      <div class="sectors-home__col sectors-home__col--left">
+        <h2 class="heading-ml light black"><?php echo $heading; ?></h2>
+        <div class="sectors-home__intro text-container">
+          <div class="text"><?php echo $text; ?></div>
+          <div class="text"><?php echo $text_2; ?></div>
+        </div>
+        <div class="sectors-home__image">
+          <img src="<?php echo $image; ?>" alt="">
+        </div>
+      </div>
+
+      <div class="sectors-home__col sectors-home__col--right">
+        <div class="sectors-home__list">
+          <?php if ($list) : foreach ($list as $item) : ?>
+              <div class="white-bg sectors-home__card">
+                <div class="sectors-home__card-image">
+                  <img src="<?php echo $item['image']; ?>" alt="">
+                </div>
+                <div class="text medium uppercase black sectors-home__card-label"><?php echo $item['item']; ?></div>
+              </div>
+          <?php endforeach;
+          endif; ?>
+        </div>
+      </div>
+
+      <a class="button sectors-home__button" href="<?php echo $link; ?>"><?php echo $button_text; ?></a>
     </div>
   </section>
 
-  <section class="basic-section">
-    <div class="boxed centered">
-      <h2>Accordion</h2>
-      <!-- Accordion  -->
-      <?php include 'components/accordion.php'; ?>
+  <section class="basic-section last-section news-home primary-bg white">
+    <?php
+    $news = get_field('news__home');
+    $heading = $news['heading'];
+    $text = $news['text'];
+    $image = $news['image'];
+    $link = $news['link'];
+    $latest_posts = new WP_Query(array(
+      'post_type' => 'post',
+      'posts_per_page' => 3,
+    ));
+    ?>
+    <div class="boxed centered news-home__container">
+      <div class="news-home__image">
+        <img src="<?php echo $image; ?>" alt="">
+      </div>
+
+      <div class="news-home__content">
+        <h2 class="heading-ml light"><?php echo $heading; ?></h2>
+        <div class="text-l news-home__lead"><?php echo $text; ?></div>
+
+        <div class="news-home__list">
+          <?php if ($latest_posts->have_posts()) : while ($latest_posts->have_posts()) : $latest_posts->the_post(); ?>
+              <a class="news-home__item" href="<?php the_permalink(); ?>">
+                <div class="text-ms"><?php echo get_the_date('j F Y'); ?></div>
+                <div class="text news-home__item-title"><?php the_title(); ?></div>
+                <div class="news-home__item-arrow">
+                  <img src="<?php echo get_template_directory_uri(); ?>/assets/img/icons/news-arrow.svg" alt="">
+                </div>
+              </a>
+          <?php endwhile;
+            wp_reset_postdata();
+          endif; ?>
+        </div>
+
+        <a class="button button--white news-home__button" href="<?php echo $link; ?>"><?php echo $button_text; ?></a>
+      </div>
     </div>
   </section>
 
-  <section class="last-section">
-    <div class="boxed centered">
-      <h2>Gallery (with Lightbox)</h2>
-      <!-- Gallery  -->
-      <?php include 'components/gallery.php'; ?>
-    </div>
-  </section>
 </main>
 
 <?php get_footer(); ?>

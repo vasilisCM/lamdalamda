@@ -1,7 +1,8 @@
 .body {
   overflow-x: hidden;
-  background-color: $secondary;
-  font-family: system-ui;
+  background-color: $off-white;
+  color: $ink;
+  font-family: "Geologica", sans-serif;
 }
 
 main {
@@ -10,7 +11,7 @@ main {
 
 a {
   @include clear-styles;
-  color: $accent;
+  color: inherit;
 }
 
 button {

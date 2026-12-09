@@ -114,3 +114,17 @@ add_action('wp_enqueue_scripts', 'load_js');
 
 // WOOCOMMERCE
 // require_once get_template_directory() . '/woocommerce-functions.php';
+
+// Favicon (the Lamda Lamda mark). A Site Icon set in Customizer takes over.
+function lls_favicon() {
+  if (has_site_icon()) {
+    return;
+  }
+  $dir = get_template_directory_uri() . '/assets/img/favicon';
+  echo '<link rel="icon" href="' . esc_url($dir . '/favicon.svg') . '" type="image/svg+xml">' . "\n";
+  echo '<link rel="icon" href="' . esc_url($dir . '/favicon-32.png') . '" sizes="32x32" type="image/png">' . "\n";
+  echo '<link rel="icon" href="' . esc_url($dir . '/favicon-192.png') . '" sizes="192x192" type="image/png">' . "\n";
+  echo '<link rel="apple-touch-icon" href="' . esc_url($dir . '/apple-touch-icon.png') . '">' . "\n";
+}
+add_action('wp_head', 'lls_favicon');
+add_action('admin_head', 'lls_favicon');

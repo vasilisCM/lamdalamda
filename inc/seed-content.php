@@ -33,6 +33,7 @@ function lls_seed_steps()
     'csr_hero_smaller' => 'lls_seed_csr_hero_smaller',
     'csr_hero_green_top' => 'lls_seed_csr_hero_smaller', // light green now reaches the top
     'csr_hero_new_name' => 'lls_seed_csr_hero_new_name',
+    'csr_hero_v2' => 'lls_seed_csr_hero_v2',
   );
 }
 
@@ -737,7 +738,7 @@ function lls_seed_responsibility()
   lls_seed_fill('hero__responsibility', array(
     'heading' => 'ΕΤΑΙΡΙΚΗ<br>ΥΠΕΥΘΥΝΟΤΗΤΑ',
     'text'    => '',
-    'image'   => lls_seed_image('csr/hero.webp'),
+    'image'   => lls_seed_image('csr/hero-v2.webp'),
   ), $id);
 
   lls_seed_fill('intro__responsibility', array(
@@ -1006,4 +1007,34 @@ function lls_seed_refresh_image_renamed($relative_path)
 function lls_seed_csr_hero_new_name()
 {
   lls_seed_refresh_image_renamed('csr/hero.webp');
+}
+
+// CSR hero: upload the new picture as a new file and point the page at it,
+// unless someone already picked another picture in the dashboard.
+function lls_seed_csr_hero_v2()
+{
+  $page_id = lls_seed_page_id('etairiki-ypeythynotita');
+  if (!$page_id) {
+    return false;
+  }
+
+  $current = (int) get_post_meta($page_id, 'hero__responsibility_image', true);
+  $old = get_posts(array(
+    'post_type'      => 'attachment',
+    'post_status'    => 'any',
+    'posts_per_page' => 1,
+    'fields'         => 'ids',
+    'meta_key'       => '_lls_seed_source',
+    'meta_value'     => 'csr/hero.webp',
+  ));
+  if ($current && (!$old || $current !== (int) $old[0])) {
+    return; // A different picture was chosen by hand: keep it
+  }
+
+  $new = lls_seed_image('csr/hero-v2.webp');
+  if (!$new) {
+    return false;
+  }
+  update_post_meta($page_id, 'hero__responsibility_image', $new);
+  update_post_meta($page_id, '_hero__responsibility_image', 'field_6039192676a73');
 }

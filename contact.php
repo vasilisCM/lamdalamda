@@ -19,7 +19,7 @@
 
   <section class="first-section last-section contact-page white" style="background-image: url('<?php echo $hero['image']; ?>');">
     <div class="boxed centered contact-page__container">
-      <h1 class="heading-ml bold contact-page__heading"><?php echo $hero['heading']; ?></h1>
+      <h1 class="heading-ml bold contact-page__heading text-reveal"><?php echo $hero['heading']; ?></h1>
     </div>
 
     <div class="contact-page__cards">

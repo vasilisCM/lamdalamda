@@ -3,8 +3,10 @@ import stickyHeader from "./global/stickyHeader.js";
 import hamburgerMenu from "./global/hamburgerMenu.js";
 import backToTop from "./global/backToTop.js";
 import toggleSearchForm from "./global/toggleSearchForm.js";
+import textReveal from "./global/textReveal.js";
 
 function global() {
+  textReveal(".text-reveal");
   loader(".body", ".loader", ".loader__spinner");
   stickyHeader(".header", "header--sticky");
   hamburgerMenu(

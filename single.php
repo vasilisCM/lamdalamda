@@ -12,7 +12,7 @@
           </div>
         <?php endif; ?>
 
-        <h1 class="heading-ml light single-post__title"><?php the_title(); ?></h1>
+        <h1 class="heading-ml light single-post__title text-reveal"><?php the_title(); ?></h1>
 
         <div class="single-post__body ink">
           <div class="text-ms black single-post__date"><?php echo get_the_date('j F Y'); ?></div>

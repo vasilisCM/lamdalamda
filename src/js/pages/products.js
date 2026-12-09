@@ -1,12 +1,45 @@
 // Products accordion: one category open at a time.
+// The opened category scrolls to the top of the screen (below the fixed header).
 // A link like /proionta/#laurokyd opens that category on load.
-function setOpen(item, open) {
+
+function setOpen(item, open, animate = true) {
   const toggle = item.querySelector(".js-accordion-toggle");
   const panel = item.querySelector(".js-accordion-panel");
+
+  if (!animate) panel.style.transition = "none";
+
+  // From "none" (fully open) back to a number, so closing can animate.
+  if (!open && panel.style.maxHeight === "none") {
+    panel.style.maxHeight = `${panel.scrollHeight}px`;
+    panel.offsetHeight; // force reflow
+  }
 
   item.classList.toggle("is-open", open);
   toggle.setAttribute("aria-expanded", open ? "true" : "false");
   panel.style.maxHeight = open ? `${panel.scrollHeight}px` : "0px";
+
+  if (!animate) {
+    panel.offsetHeight; // apply without transition
+    panel.style.transition = "";
+  }
+}
+
+function scrollToItem(item) {
+  const header = document.querySelector(".header");
+  const offset = (header ? header.offsetHeight : 0) + 16;
+  const top = item.getBoundingClientRect().top + window.scrollY - offset;
+  window.scrollTo({ top, behavior: "smooth" });
+}
+
+function openItem(items, target) {
+  // Close the others at once, so the page above does not shift while we scroll.
+  items.forEach((other) => {
+    if (other !== target && other.classList.contains("is-open")) {
+      setOpen(other, false, false);
+    }
+  });
+  setOpen(target, true);
+  scrollToItem(target);
 }
 
 function products() {
@@ -17,14 +50,14 @@ function products() {
     const panel = item.querySelector(".js-accordion-panel");
 
     item.querySelector(".js-accordion-toggle").addEventListener("click", () => {
-      const open = !item.classList.contains("is-open");
-      items.forEach((other) => {
-        if (other !== item) setOpen(other, false);
-      });
-      setOpen(item, open);
+      if (item.classList.contains("is-open")) {
+        setOpen(item, false);
+      } else {
+        openItem(items, item);
+      }
     });
 
-    // Let the panel grow freely once opened (window resize, images).
+    // Let the panel grow freely once opened (window resize, fonts).
     panel.addEventListener("transitionend", () => {
       if (item.classList.contains("is-open")) panel.style.maxHeight = "none";
     });
@@ -35,9 +68,7 @@ function products() {
     const target = items.find(
       (item) => `#${item.id}` === decodeURIComponent(window.location.hash)
     );
-    if (!target) return;
-    items.forEach((other) => setOpen(other, other === target));
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (target) openItem(items, target);
   };
 
   openFromHash();

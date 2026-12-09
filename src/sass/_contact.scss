@@ -119,55 +119,74 @@
   }
 }
 
-// Contact Form 7 (form template is set in the admin, see inc/seed-content.php)
+// Ninja Forms (the form is created by inc/seed-content.php)
+%contact-field {
+  display: block;
+  width: 100%;
+  border: none;
+  border-radius: 0;
+  background-color: $white;
+  box-shadow: -7px 17px 27px rgba(0, 130, 204, 0.071);
+  color: $black;
+  font: inherit;
+  font-weight: 300;
+  letter-spacing: 0.01em;
+
+  &::placeholder {
+    color: $black;
+    opacity: 1;
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgba($accent, 0.4);
+    outline-offset: 0;
+  }
+}
+
 .contact-form {
   max-width: 656px;
   margin-top: cross-media(32px, $box, 54px);
   font-size: cross-media(16px, $box, 19px);
 
-  & p {
-    margin: 0;
-  }
-
-  & br {
+  // "Fields marked with * are required": the form has its own note
+  & .nf-before-form-content,
+  & .nf-form-title {
     display: none;
   }
 
-  & form > p,
-  & form > div {
-    margin-bottom: cross-media(24px, $box, 54px);
+  & .nf-field-container {
+    margin: 0 0 cross-media(24px, $box, 54px);
   }
 
-  & .wpcf7-form-control-wrap {
-    display: block;
-  }
+  & .nf-field-label {
+    margin: 0;
+    padding: 0;
 
-  &__field {
-    & input,
-    & textarea {
-      display: block;
-      width: 100%;
-      border: none;
-      border-radius: 0;
-      background-color: $white;
-      box-shadow: -7px 17px 27px rgba(0, 130, 204, 0.071);
-      color: $black;
-      font: inherit;
+    & label {
       font-weight: 300;
       letter-spacing: 0.01em;
+    }
+  }
 
-      &::placeholder {
-        color: $black;
-        opacity: 1;
-      }
+  & .label-hidden .nf-field-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
 
-      &:focus-visible {
-        outline: 2px solid rgba($accent, 0.4);
-        outline-offset: 0;
-      }
+  & .ninja-forms-req-symbol {
+    color: inherit;
+  }
+
+  & .nf-field-element {
+    & input:not([type="checkbox"]):not([type="submit"]):not([type="button"]),
+    & textarea {
+      @extend %contact-field;
     }
 
-    & input {
+    & input:not([type="checkbox"]):not([type="submit"]):not([type="button"]) {
       height: cross-media(44px, $box, 50px);
       padding: 0 cross-media(16px, $box, 23px);
     }
@@ -179,39 +198,52 @@
     }
   }
 
-  &__label {
-    display: block;
+  // Message: label centered above the box
+  & .textarea-container .nf-field-label {
     margin-bottom: 8px;
-    font-weight: 300;
-    letter-spacing: 0.01em;
     text-align: center;
-  }
-
-  &__acceptance {
-    font-size: 14px;
-    font-weight: 300;
-    letter-spacing: 0.01em;
-
-    // Acceptance + note sit close together
-    &.contact-form__acceptance {
-      margin-bottom: 12px;
-    }
-
-    & .wpcf7-list-item {
-      margin: 0;
-    }
 
     & label {
+      display: block;
+      width: 100%;
+    }
+  }
+
+  // Privacy checkbox
+  & .checkbox-container {
+    margin-bottom: 12px;
+    font-size: 14px;
+
+    & .field-wrap {
       display: flex;
+      flex-direction: row-reverse;
+      justify-content: flex-end;
       align-items: center;
       gap: 8px;
-      cursor: pointer;
+    }
+
+    & .nf-field-element {
+      width: auto;
+      flex: none;
+    }
+
+    & .nf-field-label {
+      width: auto;
+
+      & label {
+        cursor: pointer;
+      }
+
+      & label:before,
+      & label:after {
+        display: none !important;
+      }
     }
 
     & input[type="checkbox"] {
-      flex: none;
       appearance: none;
       position: relative;
+      display: block;
       width: 16px;
       height: 16px;
       margin: 0;
@@ -235,21 +267,24 @@
     }
   }
 
-  &__note {
+  // "*ΥΠΟΧΡΕΩΤΙΚΑ ΠΕΔΙΑ"
+  & .html-container {
+    margin-bottom: cross-media(40px, $box, 92px);
     font-size: 14px;
     font-weight: 300;
     letter-spacing: 0.01em;
 
-    &.contact-form__note {
-      margin-bottom: cross-media(40px, $box, 92px);
+    & p {
+      margin: 0;
     }
   }
 
-  &__button {
-    display: flex;
-    justify-content: center;
+  // Button, left aligned like the other buttons of the site
+  & .submit-container {
+    margin-bottom: 0;
 
-    & input {
+    & input[type="submit"],
+    & input[type="button"] {
       min-width: cross-media(220px, $box, 287px);
       height: cross-media(56px, $box, 68px);
       padding: 0 32px;
@@ -263,9 +298,7 @@
       font-size: cross-media(16px, $box, 18px);
       letter-spacing: 0.06em;
       cursor: pointer;
-      transition:
-        color 0.3s ease,
-        background 0.3s ease;
+      transition: color 0.3s ease;
 
       &:hover {
         background:
@@ -278,20 +311,20 @@
         opacity: 0.7;
       }
     }
-
-    & .wpcf7-spinner {
-      position: absolute;
-    }
   }
 
-  & .wpcf7-not-valid-tip {
+  & .nf-error-msg,
+  & .nf-error-wrap {
     margin-top: 6px;
     font-size: 14px;
   }
 
-  & .wpcf7-response-output {
-    margin: 24px 0 0 !important;
-    font-size: 14px;
+  & .nf-error .ninja-forms-field {
+    outline: 1px solid #e80000;
+  }
+
+  & .nf-response-msg {
+    font-size: inherit;
   }
 
   @include view(xxl) {
@@ -299,13 +332,12 @@
     margin-top: cross-media(54px, 3840px, calc(54px * $xxl-scale));
     font-size: cross-media(19px, 3840px, calc(19px * $xxl-scale));
 
-    & form > p,
-    & form > div {
+    & .nf-field-container {
       margin-bottom: cross-media(54px, 3840px, calc(54px * $xxl-scale));
     }
 
-    &__field {
-      & input {
+    & .nf-field-element {
+      & input:not([type="checkbox"]):not([type="submit"]):not([type="button"]) {
         height: cross-media(50px, 3840px, calc(50px * $xxl-scale));
         padding-inline: cross-media(23px, 3840px, calc(23px * $xxl-scale));
       }
@@ -315,7 +347,8 @@
       }
     }
 
-    &__button input {
+    & .submit-container input[type="submit"],
+    & .submit-container input[type="button"] {
       min-width: cross-media(287px, 3840px, calc(287px * $xxl-scale));
       height: cross-media(68px, 3840px, calc(68px * $xxl-scale));
       font-size: cross-media(18px, 3840px, calc(18px * $xxl-scale));

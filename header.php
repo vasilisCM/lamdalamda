@@ -44,7 +44,7 @@
           <ul class="main-menu__languages">
             <?php foreach ($languages as $language) : ?>
               <li>
-                <a class="<?php if ($language['active']) echo 'main-menu__language--active'; ?>" href="<?php echo esc_url($language['url']); ?>" hreflang="<?php echo esc_attr($language['code']); ?>"><?php echo esc_html(strtoupper($language['code'])); ?></a>
+                <a class="<?php if ($language['active']) echo 'main-menu__language--active'; ?>" href="<?php echo esc_url($language['url']); ?>" hreflang="<?php echo esc_attr($language['code']); ?>"><?php echo esc_html(strtoupper(substr($language['code'], 0, 2))); ?></a>
               </li>
             <?php endforeach; ?>
           </ul>

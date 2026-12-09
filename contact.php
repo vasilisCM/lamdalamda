@@ -5,6 +5,7 @@
   <?php
   $hero = get_field('hero__contact');
   $map = get_field('map__contact');
+  $form = get_field('form__contact');
   $contact_info = get_field('contact_info', 'option');
   $location = $contact_info['location'];
   $tel = $contact_info['tel'];
@@ -26,9 +27,11 @@
         <?php if ($hero['text']) : ?>
           <div class="text contact-page__text"><?php echo $hero['text']; ?></div>
         <?php endif; ?>
-        <div class="contact-form">
-          <?php echo do_shortcode('[contact-form-7 id="e725d8e" title="Contact form 1"]'); ?>
-        </div>
+        <?php if ($form['shortcode']) : ?>
+          <div class="contact-form">
+            <?php echo do_shortcode($form['shortcode']); ?>
+          </div>
+        <?php endif; ?>
       </div>
 
       <div class="contact-page__card contact-page__card--info black">

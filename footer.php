@@ -20,7 +20,6 @@ if ($contact_info) {
           <img src="<?php echo get_template_directory_uri(); ?>/assets/img/logo.svg" alt="<?php echo get_bloginfo('name'); ?>">
         </a>
       </div>
-      <div class="footer__slogan heading bold"><?php esc_html_e('Perfection', 'lamdalamda'); ?><br><?php esc_html_e('Delivered', 'lamdalamda'); ?></div>
     </div>
 
     <!-- Footer Menu -->

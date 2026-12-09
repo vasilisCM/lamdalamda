@@ -232,11 +232,10 @@
 
   &__button {
     order: 6;
-    align-self: flex-end;
+    align-self: flex-start;
     margin-top: auto;
 
     @include view(md-max) {
-      align-self: center;
       margin-top: 32px;
     }
   }
@@ -348,12 +347,8 @@
 
   &__button {
     grid-column: 1 / -1;
-    justify-self: end;
+    justify-self: start;
     margin-top: cross-media(0px, $box, 85px);
-
-    @include view(md-max) {
-      justify-self: center;
-    }
 
     @include view(xxl) {
       margin-top: cross-media(85px, 3840px, calc(85px * $xxl-scale));
@@ -461,12 +456,8 @@
   }
 
   &__button {
-    align-self: flex-end;
+    align-self: flex-start;
     margin-top: cross-media(32px, $box, 109px);
-
-    @include view(md-max) {
-      align-self: center;
-    }
 
     @include view(xxl) {
       margin-top: cross-media(109px, 3840px, calc(109px * $xxl-scale));

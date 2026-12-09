@@ -26,7 +26,7 @@ function lls_seed_steps()
     'sectors'    => 'lls_seed_sectors',
     'responsibility' => 'lls_seed_responsibility',
     'contact'    => 'lls_seed_contact',
-    'contact_form' => 'lls_seed_contact_form',
+    'ninja_form' => 'lls_seed_ninja_form',
   );
 }
 
@@ -49,7 +49,9 @@ function lls_seed_run()
     if (microtime(true) - $start > 15) {
       break; // Continue on the next admin page load
     }
-    call_user_func($callback);
+    if (call_user_func($callback) === false) {
+      continue; // Not possible yet (e.g. a plugin is missing): try again on a later page load
+    }
     $done[] = $key;
     update_option('lls_seed_done', $done, false);
   }
@@ -749,43 +751,75 @@ function lls_seed_contact()
   ), $id);
 }
 
-// Contact Form 7: replace the default form template with the one from the design.
-// Only when the form still has the plugin's default content, so edits made in the admin are kept.
-function lls_seed_contact_form()
+// Ninja Forms: create the contact form of the design and put its shortcode on the Contact page.
+// Returns false while Ninja Forms is not active, so the step runs again once it is.
+function lls_seed_ninja_form()
 {
-  if (!function_exists('wpcf7_get_contact_form_by_hash')) {
-    return;
+  if (!function_exists('Ninja_Forms')) {
+    return false;
   }
-  $form = wpcf7_get_contact_form_by_hash('e725d8e');
-  if (!$form) {
-    return;
-  }
-
-  $current = $form->prop('form');
-  if (strpos($current, '[submit "Submit"]') === false) {
-    return;
+  $page_id = lls_seed_page('Επικοινωνία', 'epikoinonia', 'contact.php');
+  if (!$page_id) {
+    return false;
   }
 
-  $template = implode("\n", array(
-    '<div class="contact-form__field">[text* your-name autocomplete:name placeholder "ΟΝΟΜΑΤΕΠΩΝΥΜΟ*"]</div>',
-    '<div class="contact-form__field">[email* your-email autocomplete:email placeholder "EMAIL*"]</div>',
-    '<div class="contact-form__field">[tel your-phone autocomplete:tel placeholder "ΤΗΛΕΦΩΝΟ"]</div>',
-    '<div class="contact-form__field">[text* your-subject placeholder "ΘΕΜΑ*"]</div>',
-    '<div class="contact-form__field"><label class="contact-form__label" for="your-message">ΜΗΝΥΜΑ*</label>[textarea* your-message id:your-message]</div>',
-    '<div class="contact-form__acceptance">[acceptance privacy] Έχω ενημερωθεί για την Πολιτική Απορρήτου της εταιρείας [/acceptance]</div>',
-    '<div class="contact-form__note">*ΥΠΟΧΡΕΩΤΙΚΑ ΠΕΔΙΑ</div>',
-    '<div class="contact-form__button">[submit "ΑΠΟΣΤΟΛΗ"]</div>',
+  $existing = get_field('form__contact', $page_id);
+  if ($existing && !empty($existing['shortcode'])) {
+    return true;
+  }
+
+  $form = Ninja_Forms()->form()->get();
+  $form->update_settings(array(
+    'title'          => 'Επικοινωνία',
+    'show_title'     => 0,
+    'clear_complete' => 1,
+    'hide_complete'  => 1,
+    'default_label_pos' => 'hidden',
   ));
+  $form->save();
+  $form_id = $form->get_id();
 
-  $properties = array('form' => $template);
-
-  // Add the phone number to the e-mail the site receives
-  $mail = $form->prop('mail');
-  if (is_array($mail) && isset($mail['body']) && strpos($mail['body'], '[your-phone]') === false) {
-    $mail['body'] = str_replace('[your-message]', "Τηλέφωνο: [your-phone]\n\n[your-message]", $mail['body']);
-    $properties['mail'] = $mail;
+  $fields = array(
+    array('type' => 'textbox', 'key' => 'name', 'label' => 'Ονοματεπώνυμο', 'placeholder' => 'ΟΝΟΜΑΤΕΠΩΝΥΜΟ*', 'required' => 1, 'label_pos' => 'hidden'),
+    array('type' => 'email', 'key' => 'email', 'label' => 'Email', 'placeholder' => 'EMAIL*', 'required' => 1, 'label_pos' => 'hidden'),
+    array('type' => 'phone', 'key' => 'phone', 'label' => 'Τηλέφωνο', 'placeholder' => 'ΤΗΛΕΦΩΝΟ', 'required' => 0, 'label_pos' => 'hidden'),
+    array('type' => 'textbox', 'key' => 'subject', 'label' => 'Θέμα', 'placeholder' => 'ΘΕΜΑ*', 'required' => 1, 'label_pos' => 'hidden'),
+    array('type' => 'textarea', 'key' => 'message', 'label' => 'ΜΗΝΥΜΑ', 'required' => 1, 'label_pos' => 'above'),
+    array('type' => 'checkbox', 'key' => 'privacy', 'label' => 'Έχω ενημερωθεί για την Πολιτική Απορρήτου της εταιρείας', 'required' => 1, 'label_pos' => 'right', 'checked_value' => 'Ναι', 'unchecked_value' => 'Όχι'),
+    array('type' => 'html', 'key' => 'required_note', 'label' => 'Σημείωση', 'default' => '*ΥΠΟΧΡΕΩΤΙΚΑ ΠΕΔΙΑ', 'label_pos' => 'hidden'),
+    array('type' => 'submit', 'key' => 'submit', 'label' => 'ΑΠΟΣΤΟΛΗ', 'processing_label' => 'ΑΠΟΣΤΟΛΗ…'),
+  );
+  foreach ($fields as $order => $settings) {
+    $settings['order'] = $order + 1;
+    $field = Ninja_Forms()->form($form_id)->field()->get();
+    $field->update_settings($settings);
+    $field->save();
   }
 
-  $form->set_properties($properties);
-  $form->save();
+  $actions = array(
+    array('type' => 'save', 'label' => 'Αποθήκευση υποβολής', 'active' => 1),
+    array(
+      'type'          => 'email',
+      'label'         => 'Email προς την εταιρεία',
+      'active'        => 1,
+      'to'            => '{wp:admin_email}',
+      'reply_to'      => '{field:email}',
+      'email_subject' => 'Νέο μήνυμα από τη φόρμα επικοινωνίας: {field:subject}',
+      'email_message' => '{all_fields_table}',
+      'email_format'  => 'html',
+    ),
+    array('type' => 'successmessage', 'label' => 'Μήνυμα επιτυχίας', 'active' => 1, 'success_msg' => '<p>Ευχαριστούμε! Το μήνυμά σας στάλθηκε.</p>'),
+  );
+  foreach ($actions as $settings) {
+    $action = Ninja_Forms()->form($form_id)->action()->get();
+    $action->update_settings($settings);
+    $action->save();
+  }
+
+  if (class_exists('WPN_Helper') && method_exists('WPN_Helper', 'build_nf_cache')) {
+    WPN_Helper::build_nf_cache($form_id);
+  }
+
+  update_field('form__contact', array('shortcode' => '[ninja_form id=' . $form_id . ']'), $page_id);
+  return true;
 }

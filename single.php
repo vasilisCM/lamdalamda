@@ -21,7 +21,7 @@
 
         <?php if ($next_post) : ?>
           <a class="button button--white post-article__next" href="<?php echo get_permalink($next_post); ?>">
-            <?php esc_html_e('Next', 'lamdalamda'); ?>
+            <?php esc_html_e('ΕΠΟΜΕΝΟ', 'lamdalamda'); ?>
             <img src="<?php echo get_template_directory_uri(); ?>/assets/img/icons/arrow-right.svg" alt="">
           </a>
         <?php endif; ?>

@@ -27,6 +27,7 @@ function lls_seed_steps()
     'responsibility' => 'lls_seed_responsibility',
     'contact'    => 'lls_seed_contact',
     'ninja_form' => 'lls_seed_ninja_form',
+    'hero_images_2x' => 'lls_seed_hero_images_2x',
   );
 }
 
@@ -823,3 +824,46 @@ function lls_seed_ninja_form()
   update_field('form__contact', array('shortcode' => '[ninja_form id=' . $form_id . ']'), $page_id);
   return true;
 }
+
+// Replace the files of images that were already uploaded with the new versions from the theme
+// (same attachment, same URL), e.g. the hero images re-exported at double resolution.
+function lls_seed_refresh_image($relative_path)
+{
+  $existing = get_posts(array(
+    'post_type'      => 'attachment',
+    'post_status'    => 'any',
+    'posts_per_page' => 1,
+    'fields'         => 'ids',
+    'meta_key'       => '_lls_seed_source',
+    'meta_value'     => $relative_path,
+  ));
+  if (!$existing) {
+    return; // Not uploaded yet: the normal steps upload the new file
+  }
+
+  $source = get_template_directory() . '/assets/img/content/' . $relative_path;
+  $target = get_attached_file($existing[0]);
+  if (!file_exists($source) || !$target) {
+    return;
+  }
+
+  require_once ABSPATH . 'wp-admin/includes/image.php';
+  copy($source, $target);
+  wp_update_attachment_metadata($existing[0], wp_generate_attachment_metadata($existing[0], $target));
+}
+
+function lls_seed_hero_images_2x()
+{
+  $paths = array(
+    'company/hero.webp',
+    'products/hero.webp',
+    'news/hero.webp',
+    'sectors/hero.webp',
+    'csr/hero.webp',
+    'contact/background.webp',
+  );
+  foreach ($paths as $path) {
+    lls_seed_refresh_image($path);
+  }
+}
+

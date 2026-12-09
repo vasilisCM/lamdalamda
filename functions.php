@@ -10,6 +10,11 @@ add_action('after_setup_theme', 'theme_setup');
 // Content entry from the Figma design (fills empty fields only)
 include_once(get_template_directory() . '/inc/seed-content.php');
 
+// Keep large images (hero backgrounds) sharp on 4K screens: WordPress scales down anything wider than 2560px by default
+add_filter('big_image_size_threshold', function () {
+  return 3840;
+});
+
 // API Modules
 include_once(get_template_directory() . '/api/load-more-posts.php');
 

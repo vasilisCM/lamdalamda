@@ -32,6 +32,7 @@ function lls_seed_steps()
     'legal'      => 'lls_seed_legal',
     'csr_hero_smaller' => 'lls_seed_csr_hero_smaller',
     'csr_hero_green_top' => 'lls_seed_csr_hero_smaller', // light green now reaches the top
+    'csr_hero_new_name' => 'lls_seed_csr_hero_new_name',
   );
 }
 
@@ -966,4 +967,43 @@ function lls_seed_legal()
 function lls_seed_csr_hero_smaller()
 {
   lls_seed_refresh_image('csr/hero.webp');
+}
+
+// Like lls_seed_refresh_image, but under a new file name: browsers and the server
+// cache keep showing the old picture when the URL stays the same.
+function lls_seed_refresh_image_renamed($relative_path)
+{
+  $existing = get_posts(array(
+    'post_type'      => 'attachment',
+    'post_status'    => 'any',
+    'posts_per_page' => 1,
+    'fields'         => 'ids',
+    'meta_key'       => '_lls_seed_source',
+    'meta_value'     => $relative_path,
+  ));
+  if (!$existing) {
+    return;
+  }
+
+  $source = get_template_directory() . '/assets/img/content/' . $relative_path;
+  $current = get_attached_file($existing[0]);
+  if (!file_exists($source) || !$current) {
+    return;
+  }
+
+  $info = pathinfo($current);
+  $base = preg_replace('/-v\d+$/', '', $info['filename']);
+  $target = $info['dirname'] . '/' . $base . '-v' . time() . '.' . $info['extension'];
+
+  require_once ABSPATH . 'wp-admin/includes/image.php';
+  if (!copy($source, $target)) {
+    return;
+  }
+  update_attached_file($existing[0], $target);
+  wp_update_attachment_metadata($existing[0], wp_generate_attachment_metadata($existing[0], $target));
+}
+
+function lls_seed_csr_hero_new_name()
+{
+  lls_seed_refresh_image_renamed('csr/hero.webp');
 }

@@ -234,7 +234,7 @@
 
   &__button {
     order: 6;
-    align-self: center;
+    align-self: flex-start;
     margin-top: auto;
 
     @include view(md-max) {
@@ -349,14 +349,11 @@
 
   &__button {
     grid-column: 1 / -1;
-    justify-self: start;
-    // Lines up with the intro text (which starts after the gradient bar)
+    justify-self: center;
     margin-top: cross-media(0px, $box, 85px);
-    margin-left: cross-media(24px, $box, 42px);
 
     @include view(xxl) {
       margin-top: cross-media(85px, 3840px, calc(85px * $xxl-scale));
-      margin-left: cross-media(42px, 3840px, calc(42px * $xxl-scale));
     }
   }
 }

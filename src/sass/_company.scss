@@ -1,0 +1,433 @@
+// Company page (Η Εταιρεία)
+
+// Gradient bar on the left of a text block
+.company-bar {
+  @extend %home-bar;
+}
+
+// Framed image with soft shadow
+.company-image {
+  @extend %home-shadow;
+  @extend %home-image;
+  background-color: $white;
+}
+
+// Hero: big title at the bottom-left
+.hero-company {
+  align-items: flex-end;
+
+  & .page-hero__heading {
+    @extend .heading-l;
+    max-width: none;
+  }
+}
+
+// 01 Who we are
+.who-company {
+  &__container {
+    display: grid;
+    grid-template-columns: minmax(0, 676fr) minmax(0, 832fr);
+    column-gap: cross-media(40px, $box, 60px);
+
+    @include view(md-max) {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 40px;
+    }
+  }
+
+  &__lead {
+    margin-top: cross-media(16px, $box, 32px);
+    line-height: 1.23;
+    letter-spacing: 0.01em;
+  }
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    gap: cross-media(16px, $box, 25px);
+    margin-top: cross-media(24px, $box, 51px);
+    max-width: 440px;
+  }
+
+  &__text {
+    max-width: 600px;
+    margin-top: cross-media(24px, $box, 49px);
+  }
+
+  &__images {
+    display: flex;
+    flex-direction: column;
+    gap: cross-media(20px, $box, 40px);
+  }
+
+  &__image {
+    aspect-ratio: 832 / 494;
+
+    &--2 {
+      aspect-ratio: 832 / 396;
+      padding-top: 2px;
+    }
+  }
+
+  @include view(xxl) {
+    &__container {
+      column-gap: cross-media(60px, 3840px, calc(60px * $xxl-scale));
+    }
+
+    &__lead {
+      margin-top: cross-media(32px, 3840px, calc(32px * $xxl-scale));
+    }
+
+    &__list {
+      max-width: calc(440px * $xxl-scale);
+      gap: cross-media(25px, 3840px, calc(25px * $xxl-scale));
+      margin-top: cross-media(51px, 3840px, calc(51px * $xxl-scale));
+    }
+
+    &__text {
+      max-width: calc(600px * $xxl-scale);
+      margin-top: cross-media(49px, 3840px, calc(49px * $xxl-scale));
+    }
+
+    &__images {
+      gap: cross-media(40px, 3840px, calc(40px * $xxl-scale));
+    }
+  }
+}
+
+// 02 Vision & Mission
+.vision-company {
+  position: relative;
+  overflow: hidden;
+
+  &__container {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 657fr) minmax(0, 662fr);
+    column-gap: cross-media(40px, $box, 193px);
+
+    @include view(md-max) {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 40px;
+    }
+  }
+
+  &__text {
+    margin-top: cross-media(20px, $box, 30px);
+  }
+
+  &__image {
+    aspect-ratio: 662 / 575;
+  }
+
+  &__heading-2 {
+    margin-top: cross-media(32px, $box, 62px);
+  }
+
+  &__background {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    aspect-ratio: 1783 / 499;
+    pointer-events: none;
+
+    @include view(md-max) {
+      position: static;
+      aspect-ratio: 640 / 499;
+      margin-top: 32px;
+      margin-bottom: -56px;
+    }
+
+    & img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: left center;
+    }
+  }
+
+  @include view(lg-min) {
+    padding-bottom: cross-media(56px, $box, 151px);
+  }
+
+  @include view(xxl) {
+    &__container {
+      column-gap: cross-media(193px, 3840px, calc(193px * $xxl-scale));
+    }
+
+    &__text {
+      margin-top: cross-media(30px, 3840px, calc(30px * $xxl-scale));
+    }
+
+    &__heading-2 {
+      margin-top: cross-media(62px, 3840px, calc(62px * $xxl-scale));
+    }
+  }
+}
+
+// 03 Values
+.values-company {
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: cross-media(40px, $box, 190px) cross-media(24px, $box, 60px);
+    margin-top: cross-media(32px, $box, 107px);
+
+    @include view(lg-max) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include view(sm-max) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__item {
+    display: flex;
+    align-items: flex-start;
+    gap: cross-media(12px, $box, 10px);
+  }
+
+  &__icon {
+    flex: none;
+    width: cross-media(64px, $box, 104px);
+
+    & img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+  }
+
+  &__body {
+    display: flex;
+    flex-direction: column;
+    gap: cross-media(12px, $box, 23px);
+    max-width: 360px;
+  }
+
+  &__title,
+  &__text {
+    position: relative;
+    padding-left: cross-media(20px, $box, 33px);
+
+    &:before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 4px;
+      bottom: 4px;
+      width: 5px;
+      border-radius: 2.5px;
+      background-image: linear-gradient(95deg, $accent 0%, $primary 90%);
+    }
+  }
+
+  &__title {
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+  }
+
+  &__text {
+    line-height: 1.47;
+    letter-spacing: 0.01em;
+  }
+
+  @include view(xxl) {
+    &__list {
+      gap: cross-media(190px, 3840px, calc(190px * $xxl-scale))
+        cross-media(60px, 3840px, calc(60px * $xxl-scale));
+      margin-top: cross-media(107px, 3840px, calc(107px * $xxl-scale));
+    }
+
+    &__icon {
+      width: cross-media(104px, 3840px, calc(104px * $xxl-scale));
+    }
+
+    &__body {
+      max-width: calc(360px * $xxl-scale);
+      gap: cross-media(23px, 3840px, calc(23px * $xxl-scale));
+    }
+
+    &__title,
+    &__text {
+      padding-left: cross-media(33px, 3840px, calc(33px * $xxl-scale));
+    }
+  }
+}
+
+// 04 Strategy
+.strategy-company {
+  &__text {
+    max-width: 840px;
+    margin-top: cross-media(16px, $box, 27px);
+  }
+
+  &__lead {
+    margin-top: cross-media(24px, $box, 48px);
+    line-height: 1.23;
+    letter-spacing: 0.01em;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 40px cross-media(16px, $box, 36px);
+    margin-top: cross-media(32px, $box, 76px);
+
+    @include view(md-max) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__head {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: flex-start;
+    gap: cross-media(16px, $box, 30px);
+    margin-bottom: cross-media(14px, $box, 26px, -1);
+  }
+
+  &__number {
+    flex: none;
+    height: cross-media(80px, $box, 134px);
+
+    & img {
+      display: block;
+      width: auto;
+      height: 100%;
+    }
+  }
+
+  &__item-text {
+    max-width: 365px;
+    padding-top: 4px;
+  }
+
+  &__image {
+    @extend %home-image;
+    aspect-ratio: 480 / 469;
+  }
+
+  @include view(xxl) {
+    &__text {
+      max-width: calc(840px * $xxl-scale);
+      margin-top: cross-media(27px, 3840px, calc(27px * $xxl-scale));
+    }
+
+    &__lead {
+      margin-top: cross-media(48px, 3840px, calc(48px * $xxl-scale));
+    }
+
+    &__list {
+      column-gap: cross-media(36px, 3840px, calc(36px * $xxl-scale));
+      margin-top: cross-media(76px, 3840px, calc(76px * $xxl-scale));
+    }
+
+    &__head {
+      gap: cross-media(30px, 3840px, calc(30px * $xxl-scale));
+      margin-bottom: cross-media(26px, 3840px, calc(26px * $xxl-scale), -1);
+    }
+
+    &__number {
+      height: cross-media(134px, 3840px, calc(134px * $xxl-scale));
+    }
+
+    &__item-text {
+      max-width: calc(365px * $xxl-scale);
+    }
+  }
+}
+
+// 05 Warehouse network & Partnerships
+.network-company {
+  @extend %home-panel;
+  padding-block: cross-media(56px, $box, 88px) cross-media(56px, $box, 72px);
+
+  &__container {
+    display: grid;
+
+    @include view(lg-min) {
+      & > * {
+        grid-area: 1 / 1;
+      }
+    }
+  }
+
+  &__image {
+    justify-self: end;
+    width: 72.9%;
+    aspect-ratio: 1102 / 766;
+
+    @include view(md-max) {
+      width: 100%;
+    }
+
+    & img {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  &__content {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: cross-media(32px, $box, 66px);
+    align-self: start;
+    max-width: 690px;
+    margin-top: cross-media(24px, $box, 34px);
+  }
+
+  &__block {
+    &:first-child {
+      @include view(lg-min) {
+        margin-left: cross-media(40px, $box, 90px, -1);
+        padding: cross-media(16px, $box, 33px) cross-media(24px, $box, 45px) 0
+          cross-media(40px, $box, 90px);
+        border-radius: 115px;
+        background-color: $primary;
+      }
+    }
+  }
+
+  &__text {
+    margin-top: cross-media(16px, $box, 25px);
+    line-height: 1.45;
+  }
+
+  &__block:last-child &__text {
+    max-width: 540px;
+
+    @include view(xxl) {
+      max-width: calc(540px * $xxl-scale);
+    }
+  }
+
+  @include view(xxl) {
+    padding-block: cross-media(88px, 3840px, calc(88px * $xxl-scale))
+      cross-media(72px, 3840px, calc(72px * $xxl-scale));
+
+    &__content {
+      max-width: calc(690px * $xxl-scale);
+      gap: cross-media(66px, 3840px, calc(66px * $xxl-scale));
+      margin-top: cross-media(34px, 3840px, calc(34px * $xxl-scale));
+    }
+
+    &__block:first-child {
+      margin-left: cross-media(90px, 3840px, calc(90px * $xxl-scale), -1);
+      padding: cross-media(33px, 3840px, calc(33px * $xxl-scale))
+        cross-media(45px, 3840px, calc(45px * $xxl-scale)) 0
+        cross-media(90px, 3840px, calc(90px * $xxl-scale));
+    }
+
+    &__text {
+      margin-top: cross-media(25px, 3840px, calc(25px * $xxl-scale));
+    }
+  }
+}

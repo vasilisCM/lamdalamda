@@ -23,6 +23,7 @@ function lls_seed_steps()
     'posts'      => 'lls_seed_posts',
     'company'    => 'lls_seed_company',
     'products'   => 'lls_seed_products',
+    'sectors'    => 'lls_seed_sectors',
   );
 }
 
@@ -585,5 +586,67 @@ function lls_seed_products()
   lls_seed_fill('list__products', array(
     'heading' => 'Προϊόντα:',
     'list'    => lls_seed_products_list(),
+  ), $id);
+}
+
+function lls_seed_sectors()
+{
+  $id = lls_seed_page('Τομείς', 'tomeis', 'sectors.php');
+  if (!$id) {
+    return;
+  }
+
+  lls_seed_fill('hero__sectors', array(
+    'heading' => 'ΤΟΜΕΙΣ<br>ΔΡΑΣΤΗΡΙΟΤΗΤΑΣ',
+    'text'    => '',
+    'image'   => lls_seed_image('sectors/hero.webp'),
+  ), $id);
+
+  lls_seed_fill('intro__sectors', array(
+    'heading' => 'Η LAMDA LAMDA SOLUTIONS',
+    'list'    => array(
+      array('text' => 'Λειτουργεί σύγχρονες μονάδες παραγωγής ρητινών, διασπορών και πρώτων υλών απορρυπαντικών (SLES 70 %, SLES 27 %, LABSA) στην Ελλάδα, καλύπτοντας την εγχώρια και διεθνή αγορά.'),
+      array('text' => 'Με έμφαση στη φροντίδα της ποιότητας, ελέγχουμε κάθε στάδιο, από την παραγωγή έως τη διανομή, διασφαλίζοντας, απόδοση σταθερότητα και βιωσιμότητα.'),
+      array('text' => 'Αξιοποιώντας το εξειδικευμένο προσωπικό μας και τα πλήρως εξοπλισμένα εργαστήριά μας, οι τεχνικές και εμπορικές ομάδες μας συνεργάζονται στενά για την ανάπτυξη ολοκληρωμένων και προσαρμοσμένων λύσεων.'),
+    ),
+    'images'  => array(
+      array('image' => lls_seed_image('sectors/intro-factory.webp')),
+      array('image' => lls_seed_image('sectors/intro-lab.webp')),
+      array('image' => lls_seed_image('sectors/intro-team.webp')),
+    ),
+  ), $id);
+
+  lls_seed_fill('sectors__sectors', array(
+    'products_label' => 'Προϊόντα:',
+    'list'           => array(
+      array(
+        'title'    => 'Χρώματα, Επιχρίσματα & Συγκολλητικά',
+        'banner'   => lls_seed_image('sectors/banner-paints.webp'),
+        'text'     => '',
+        'image'    => '',
+        'products' => array(array('item' => 'Αλκυδικές ρητίνες'), array('item' => 'Γαλακτώματα'), array('item' => 'Διοξείδιο Τιτανίου'), array('item' => 'Ακρυλικές ρητίνες'), array('item' => 'Διασπορές'), array('item' => 'Οξείδια Σιδήρου'), array('item' => 'Οργανικά Πιγμέντα'), array('item' => 'Διαλύτες'), array('item' => 'Διάφορα Μονομερή')),
+      ),
+      array(
+        'title'    => 'Απορρυπαντικά & καλλυντικά',
+        'banner'   => lls_seed_image('sectors/banner-detergents.webp'),
+        'text'     => "Με βασικούς πυλώνες την παραγωγή LABSA και SLES (70 % & 27 %) η LAMDA LAMDA SOLUTIONS υποστηρίζει τη βιομηχανία απορρυπαντικών και προϊόντων προσωπικής φροντίδας, προσφέροντας προϊόντα υψηλής ποιότητας με σταθερή απόδοση.\n\nΕστιάζουμε στη συνεχή εξέλιξη σε τεχνικό, περιβαλλοντικό και λειτουργικό επίπεδο, ανταποκρινόμενοι στις σύγχρονες απαιτήσεις της αγοράς.\n\nΜε δέσμευση στη βιώσιμη ανάπτυξη και την υπεύθυνη λειτουργία, επενδύουμε διαρκώς στη βελτίωση των διαδικασιών και των προϊόντων μας.",
+        'image'    => lls_seed_image('sectors/detergents.webp'),
+        'products' => array(array('item' => 'LABSA'), array('item' => 'SLES 70 %'), array('item' => 'SLES 27 %'), array('item' => 'Κοκαμίδια'), array('item' => 'Αντιαφριστικά'), array('item' => 'Αρώματα'), array('item' => 'Καυστική σόδα υγρή 50%'), array('item' => 'EDTA'), array('item' => 'Γλυκερίνη'), array('item' => 'Ισοπροπυλική αλκοόλη'), array('item' => 'Τριαιθανολαμίνη'), array('item' => 'Κιτρικό οξύ'), array('item' => 'Υπερκαρβονικό νάτριο'), array('item' => 'Butyl glycol'), array('item' => 'Butyl diglycol'), array('item' => 'Φωσφορικό οξύ'), array('item' => 'Μπεταΐνες')),
+      ),
+      array(
+        'title'    => 'Πρώτες ύλες Πολυμερών',
+        'banner'   => lls_seed_image('sectors/banner-polymers.webp'),
+        'text'     => "Με ισχυρή και πολυετή πείρα στον χώρο των πλαστικών πρώτων υλών, η LAMDA LAMDA SOLUTIONS προσφέρει πολυμερή από αξιόπιστους και πιστοποιημένους παραγωγούς, καλύπτοντας ένα ευρύ φάσμα βιομηχανικών εφαρμογών.\n\nΣτόχος μας είναι να παρέχουμε λύσεις που συνδυάζουν ποιότητα, σταθερή απόδοση και ανταγωνιστικό κόστος, ανταποκρινόμενοι στις ανάγκες της σύγχρονης παραγωγής.\n\nΠαρακολουθούμε συνεχώς τις εξελίξεις της αγοράς και επενδύουμε σε νέες τάσεις και υλικά που συμβάλλουν σε ένα πιο βιώσιμο και αποδοτικό μέλλον.",
+        'image'    => lls_seed_image('sectors/polymers.webp'),
+        'products' => array(array('item' => 'LDPE'), array('item' => 'LLDPE'), array('item' => 'HDPE'), array('item' => 'mLLDPE'), array('item' => 'PP (homo, copo, random)'), array('item' => 'PET'), array('item' => 'PVC')),
+      ),
+      array(
+        'title'    => 'Πρόσθετα τροφίμων',
+        'banner'   => lls_seed_image('sectors/banner-food.webp'),
+        'text'     => 'Προσφέρουμε εξειδικευμένες πρώτες ύλες και πρόσθετα που υποστηρίζουν τη σύγχρονη παραγωγή τροφίμων, με έμφαση στην ποιότητα, την ασφάλεια και τη σταθερότητα.',
+        'image'    => lls_seed_image('sectors/food.webp'),
+        'products' => array(array('item' => 'Ανθρακικά άλατα'), array('item' => 'Αντιαφριστικά'), array('item' => 'Αντιοξειδωτικά'), array('item' => 'Διαυγαστικοί παράγοντες βοηθήματα φιλτραρίσματος'), array('item' => 'Αρώματα και ενισχυτικά γεύσης'), array('item' => 'Γαλακτικό οξύ'), array('item' => 'Γαλακτωματοποιητές, σταθεροποιητές, πυκνωτικά μέσα'), array('item' => 'Κιτρικά άλατα'), array('item' => 'Παράγοντες οξύνισης')),
+      ),
+    ),
   ), $id);
 }

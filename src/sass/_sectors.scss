@@ -1,0 +1,259 @@
+// Sectors page (Τομείς δραστηριότητας)
+
+// Gradient bar on the left of a text block
+.sectors-bar {
+  @extend %home-bar;
+  padding-left: cross-media(20px, $box, 35px);
+
+  @include view(xxl) {
+    padding-left: cross-media(35px, 3840px, calc(35px * $xxl-scale));
+  }
+
+  &:before {
+    width: 5px;
+    border-radius: 2.5px;
+  }
+}
+
+.hero-sectors {
+  & .page-hero__heading {
+    opacity: 0.8;
+  }
+}
+
+// 01 Intro: three texts with bars and three photos
+.intro-sectors {
+  padding-bottom: cross-media(56px, $box, 140px);
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: cross-media(20px, $box, 36px);
+    row-gap: cross-media(32px, $box, 61px);
+    margin-top: cross-media(24px, $box, 30px);
+
+    @include view(md-max) {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 24px;
+    }
+  }
+
+  &__text {
+    @include view(md-max) {
+      order: var(--order);
+    }
+  }
+
+  &__image {
+    @extend %home-image;
+    aspect-ratio: 480 / 295;
+
+    @include view(md-max) {
+      order: var(--order);
+      margin-bottom: 16px;
+    }
+  }
+
+  @include view(xxl) {
+    padding-bottom: cross-media(140px, 3840px, calc(140px * $xxl-scale));
+
+    &__grid {
+      column-gap: cross-media(36px, 3840px, calc(36px * $xxl-scale));
+      row-gap: cross-media(61px, 3840px, calc(61px * $xxl-scale));
+      margin-top: cross-media(30px, 3840px, calc(30px * $xxl-scale));
+    }
+  }
+}
+
+// The light panel starts right with the banner of the next sector
+.list-sectors {
+  @include view(lg-min) {
+    padding-top: 0;
+  }
+}
+
+// One sector: banner, text + photo, products
+.sector-item {
+  // Space above every banner that follows other content
+  .intro-sectors__container + &,
+  & + & {
+    margin-top: cross-media(56px, $box, 100px);
+  }
+
+  &__banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: cross-media(100px, $box, 178px);
+    padding-block: 20px;
+  }
+
+  &__banner-image {
+    @extend %home-image;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    overflow: hidden;
+    background-color: $primary;
+  }
+
+  &--left &__banner-image {
+    left: 0;
+    right: 7.8%;
+    border-radius: 0 999px 999px 0;
+  }
+
+  &--right &__banner-image {
+    left: max(#{$padding-inline-mob}, calc((100% - #{$box}) / 2));
+    right: 0;
+    border-radius: 999px 0 0 999px;
+  }
+
+  &__banner-container {
+    position: relative;
+    width: 100%;
+  }
+
+  &__title {
+    padding-left: cross-media(0px, $box, 156px);
+    padding-right: 10%;
+    line-height: 1.06;
+    letter-spacing: -0.025em;
+  }
+
+  &--right &__title {
+    padding-left: cross-media(24px, $box, 160px);
+  }
+
+  &__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 748fr) minmax(0, 680fr);
+    column-gap: cross-media(32px, $box, 84px);
+    align-items: start;
+    margin-top: cross-media(32px, $box, 42px);
+
+    @include view(md-max) {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 32px;
+    }
+  }
+
+  &__text {
+    max-width: 750px;
+  }
+
+  &__image {
+    @extend %home-image;
+    aspect-ratio: 680 / 314;
+  }
+
+  &__products {
+    margin-top: cross-media(32px, $box, 46px);
+  }
+
+  &__products-label {
+    padding-left: cross-media(0px, $box, 42px);
+    line-height: 1.2;
+    letter-spacing: 0.01em;
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 410px));
+    column-gap: cross-media(20px, $box, 102px);
+    row-gap: cross-media(14px, $box, 35px);
+    margin-top: cross-media(20px, $box, 35px);
+    padding-left: cross-media(0px, $box, 35px);
+    margin-bottom: 0;
+    list-style: none;
+
+    @include view(md-max) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include view(sm-max) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  &__product {
+    display: flex;
+    align-items: center;
+    min-height: cross-media(42px, $box, 50px);
+    padding: 8px cross-media(20px, $box, 35px);
+    border-radius: cross-media(21px, $box, 25px);
+    background-color: $white;
+    box-shadow: -7px 17px 27px rgba(0, 130, 204, 0.071);
+    line-height: 1.22;
+  }
+
+  @include view(md-max) {
+    &__banner-image,
+    &--left &__banner-image,
+    &--right &__banner-image {
+      left: 0;
+      right: $padding-inline-mob;
+      border-radius: 0 999px 999px 0;
+    }
+
+    &__title,
+    &--right &__title {
+      padding-left: 0;
+      padding-right: 48px;
+    }
+  }
+
+  @include view(xxl) {
+    .intro-sectors__container + &,
+    & + & {
+      margin-top: cross-media(100px, 3840px, calc(100px * $xxl-scale));
+    }
+
+    &__banner {
+      min-height: cross-media(178px, 3840px, calc(178px * $xxl-scale));
+    }
+
+    &--right &__banner-image {
+      left: calc((100% - #{cross-media($box, $xxl-breakpoint, calc($box * $box-scale))}) / 2 + #{$padding-inline});
+    }
+
+    &__title {
+      padding-left: cross-media(156px, 3840px, calc(156px * $xxl-scale));
+    }
+
+    &--right &__title {
+      padding-left: cross-media(160px, 3840px, calc(160px * $xxl-scale));
+    }
+
+    &__intro {
+      column-gap: cross-media(84px, 3840px, calc(84px * $xxl-scale));
+      margin-top: cross-media(42px, 3840px, calc(42px * $xxl-scale));
+    }
+
+    &__text {
+      max-width: calc(750px * $xxl-scale);
+    }
+
+    &__products {
+      margin-top: cross-media(46px, 3840px, calc(46px * $xxl-scale));
+    }
+
+    &__products-label {
+      padding-left: cross-media(42px, 3840px, calc(42px * $xxl-scale));
+    }
+
+    &__list {
+      grid-template-columns: repeat(3, minmax(0, calc(410px * $xxl-scale)));
+      column-gap: cross-media(102px, 3840px, calc(102px * $xxl-scale));
+      row-gap: cross-media(35px, 3840px, calc(35px * $xxl-scale));
+      margin-top: cross-media(35px, 3840px, calc(35px * $xxl-scale));
+      padding-left: cross-media(35px, 3840px, calc(35px * $xxl-scale));
+    }
+
+    &__product {
+      min-height: cross-media(50px, 3840px, calc(50px * $xxl-scale));
+      padding-inline: cross-media(35px, 3840px, calc(35px * $xxl-scale));
+      border-radius: cross-media(25px, 3840px, calc(25px * $xxl-scale));
+    }
+  }
+}

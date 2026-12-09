@@ -232,7 +232,7 @@
 
   &__button {
     order: 6;
-    align-self: flex-start;
+    align-self: center;
     margin-top: auto;
 
     @include view(md-max) {

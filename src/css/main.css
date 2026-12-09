@@ -2131,7 +2131,7 @@ h4 {
 }
 .about-home__button {
   order: 6;
-  align-self: flex-start;
+  align-self: center;
   margin-top: auto;
 }
 @media only screen and (max-width: 1024px) {

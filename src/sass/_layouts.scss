@@ -67,6 +67,46 @@
 }
 
 .main-menu {
+  @include view(lg-min) {
+    display: flex;
+    align-items: center;
+    gap: cross-media(24px, $box, 40px);
+  }
+
+  &__languages {
+    @include clear-styles;
+    display: flex;
+    font-size: cross-media(14px, $box, 16px);
+
+    @include view(md-max) {
+      font-size: 18px;
+      padding-top: 8px;
+    }
+
+    @include view(xxl) {
+      font-size: cross-media(16px, 3840px, calc(16px * $xxl-scale));
+    }
+
+    & li + li:before {
+      content: "/";
+      padding-inline: 6px;
+      opacity: 0.6;
+    }
+
+    & a {
+      opacity: 0.6;
+      transition: opacity ease 300ms;
+
+      &:hover {
+        opacity: 1;
+      }
+    }
+  }
+
+  &__language--active {
+    opacity: 1 !important;
+  }
+
   @include view(md-max) {
     position: absolute;
     inset: 0;

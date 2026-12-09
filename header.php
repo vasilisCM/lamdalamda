@@ -36,6 +36,19 @@
           )
         );
         ?>
+
+        <!-- Language Switcher -->
+        <?php
+        $languages = apply_filters('wpml_active_languages', null, array('skip_missing' => 0, 'orderby' => 'code', 'order' => 'asc'));
+        if ($languages && count($languages) > 1) : ?>
+          <ul class="main-menu__languages">
+            <?php foreach ($languages as $language) : ?>
+              <li>
+                <a class="<?php if ($language['active']) echo 'main-menu__language--active'; ?>" href="<?php echo esc_url($language['url']); ?>" hreflang="<?php echo esc_attr($language['code']); ?>"><?php echo esc_html(strtoupper($language['code'])); ?></a>
+              </li>
+            <?php endforeach; ?>
+          </ul>
+        <?php endif; ?>
       </nav>
 
       <!-- Hamburger  -->
@@ -48,10 +61,6 @@
         <button class="black search__submit-button text primary"></button>
       </div>
 
-      <!-- Language Switcher -->
-      <div class="language-switcher text-m hidden">
-        <?php do_action('wpml_add_language_selector'); ?>
-      </div>
 
       <!-- Search Form -->
       <div class="absolute white-bg search__header search--hidden">

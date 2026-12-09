@@ -20,7 +20,7 @@ if ($contact_info) {
           <img src="<?php echo get_template_directory_uri(); ?>/assets/img/logo.svg" alt="<?php echo get_bloginfo('name'); ?>">
         </a>
       </div>
-      <div class="footer__slogan heading bold">Perfection<br>Delivered</div>
+      <div class="footer__slogan heading bold"><?php esc_html_e('Perfection', 'lamdalamda'); ?><br><?php esc_html_e('Delivered', 'lamdalamda'); ?></div>
     </div>
 
     <!-- Footer Menu -->
@@ -39,7 +39,7 @@ if ($contact_info) {
 
     <!-- Contact Info -->
     <div class="footer__contact">
-      <div class="text">Επικοινωνία</div>
+      <div class="text"><?php esc_html_e('Επικοινωνία', 'lamdalamda'); ?></div>
       <ul class="footer__contact-list">
         <?php if ($email) : ?>
           <li class="footer__contact-item">
@@ -64,7 +64,7 @@ if ($contact_info) {
 
     <!-- Social -->
     <div class="footer__social">
-      <div class="text">Follow<br>Our Activity</div>
+      <div class="text"><?php esc_html_e('Follow', 'lamdalamda'); ?><br><?php esc_html_e('Our Activity', 'lamdalamda'); ?></div>
       <?php if ($social) : ?>
         <ul class="footer__social-list">
           <?php foreach ($social as $item) : ?>
@@ -81,7 +81,7 @@ if ($contact_info) {
   </div>
 
   <div class="boxed centered footer__bottom text-ms">
-    <span>© <?php echo date('Y'); ?> All Rights Reserved. Created by <a href="https://conceptmaniax.gr/" target="_blank">Concept Maniax</a></span>
+    <span>© <?php echo date('Y'); ?> <?php esc_html_e('All Rights Reserved. Created by', 'lamdalamda'); ?> <a href="https://conceptmaniax.gr/" target="_blank">Concept Maniax</a></span>
 
     <!-- Legal Menu  -->
     <nav>

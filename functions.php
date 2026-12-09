@@ -1,5 +1,15 @@
 <?php
 
+// Translations (WPML String Translation picks these up from the "lamdalamda" domain)
+function theme_setup()
+{
+  load_theme_textdomain('lamdalamda', get_template_directory() . '/languages');
+}
+add_action('after_setup_theme', 'theme_setup');
+
+// Content entry from the Figma design (fills empty fields only)
+include_once(get_template_directory() . '/inc/seed-content.php');
+
 // API Modules
 include_once(get_template_directory() . '/api/load-more-posts.php');
 

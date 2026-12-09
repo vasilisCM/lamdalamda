@@ -349,11 +349,14 @@
 
   &__button {
     grid-column: 1 / -1;
-    justify-self: center;
+    justify-self: start;
+    // Lines up with the intro text (which starts after the gradient bar)
     margin-top: cross-media(0px, $box, 85px);
+    margin-left: cross-media(24px, $box, 42px);
 
     @include view(xxl) {
       margin-top: cross-media(85px, 3840px, calc(85px * $xxl-scale));
+      margin-left: cross-media(42px, 3840px, calc(42px * $xxl-scale));
     }
   }
 }

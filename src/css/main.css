@@ -2228,12 +2228,14 @@ h4 {
 }
 .sectors-home__button {
   grid-column: 1/-1;
-  justify-self: center;
+  justify-self: start;
   margin-top: clamp(0px, 5.4768041237vw, 85px);
+  margin-left: clamp(24px, 2.706185567vw, 42px);
 }
 @media only screen and (min-width: 1921px) {
   .sectors-home__button {
     margin-top: clamp(85px, 2.8776041667vw, 110.5px);
+    margin-left: clamp(42px, 1.421875vw, 54.6px);
   }
 }
 

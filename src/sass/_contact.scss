@@ -355,3 +355,8 @@
     }
   }
 }
+
+// The busy background photo hides the logo: show the header's gradient bar from the start (as in the design)
+.page-template-contact .header:before {
+  opacity: 1;
+}

@@ -1,30 +1,23 @@
 <?php get_header(); ?>
 
-<main>
+<main class="page-main">
+  <?php
+  $hero = get_field('hero__news', get_option('page_for_posts'));
+  $hero_class = 'hero-news';
+  include 'components/page-hero.php';
+  ?>
 
-  <!-- Hero  -->
-  <?php include 'components/hero.php'; ?>
-
-  <section class="basic-section last-section">
-    <div class="boxed centered">
-      <div class="archive-grid">
-        <?php
-        if (have_posts()) :
-
-          query_posts('posts_per_page=3');
-          while (have_posts()) : the_post();
-
-            // Post Card
+  <section class="basic-section last-section posts-news panel">
+    <div class="boxed centered posts-news__container">
+      <div class="posts-news__grid archive-grid">
+        <?php if (have_posts()) : while (have_posts()) : the_post();
             include 'components/post-card.php';
-
           endwhile;
-        endif;
-        ?>
+        endif; ?>
       </div>
 
-      <div class="archive-grid__bottom">
-        <button class="button button--load-more">Περισσότερα</button>
-        <div class="archive-grid__no-more-posts">Δεν υπάρχουν άλλα άρθρα.</div>
+      <div class="posts-news__pagination text">
+        <?php the_posts_pagination(array('mid_size' => 1, 'prev_text' => '&larr;', 'next_text' => '&rarr;')); ?>
       </div>
     </div>
   </section>

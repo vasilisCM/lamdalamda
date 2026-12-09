@@ -6,6 +6,8 @@ function posts() {
   // const currentCategory = window.location.pathname.split("/")[2];
 
   const buttonLoadMore = document.querySelector(".button--load-more");
+  if (!buttonLoadMore) return;
+
   buttonLoadMore.addEventListener("click", () =>
     loadMorePosts({
       html: {

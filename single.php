@@ -1,27 +1,33 @@
 <?php get_header(); ?>
 
-<main>
-  <section class="first-section hero">
-    <div class="boxed centered">
-      <h1><?php the_title(); ?></h1>
-      <div><?php echo get_the_date('d M Y'); ?></div>
-      <div>
-        <?php the_excerpt(); ?>
-      </div>
-      <div>
-        <?php
-        if (has_post_thumbnail()) : ?>
-          <img src="<?php the_post_thumbnail_url('full'); ?>">
+<main class="page-main">
+  <?php while (have_posts()) : the_post();
+    $next_post = get_previous_post();
+  ?>
+    <section class="first-section last-section single-post primary-bg white">
+      <div class="boxed centered single-post__container">
+        <?php if (has_post_thumbnail()) : ?>
+          <div class="single-post__image">
+            <img src="<?php the_post_thumbnail_url('full'); ?>" alt="">
+          </div>
+        <?php endif; ?>
+
+        <h1 class="heading-ml light single-post__title"><?php the_title(); ?></h1>
+
+        <div class="single-post__body ink">
+          <div class="text-ms black single-post__date"><?php echo get_the_date('j F Y'); ?></div>
+          <div class="text text-container single-post__content"><?php the_content(); ?></div>
+        </div>
+
+        <?php if ($next_post) : ?>
+          <a class="button button--white single-post__next" href="<?php echo get_permalink($next_post); ?>">
+            Next
+            <img src="<?php echo get_template_directory_uri(); ?>/assets/img/icons/arrow-right.svg" alt="">
+          </a>
         <?php endif; ?>
       </div>
-    </div>
-  </section>
-
-  <section class="basic-section last-section">
-    <div class="boxed centered">
-      <?php the_content(); ?>
-    </div>
-  </section>
+    </section>
+  <?php endwhile; ?>
 </main>
 
 <?php get_footer(); ?>

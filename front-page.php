@@ -10,7 +10,7 @@
     $image = $hero['image'];
     ?>
     <div class="boxed centered hero-home__container">
-      <h2 class="heading-l bold hero-home__heading"><?php echo $heading; ?></h2>
+      <h1 class="heading-l bold hero-home__heading"><?php echo $heading; ?></h1>
       <div class="heading-l bold hero-home__text"><?php echo $text; ?></div>
       <div class="hero-home__image">
         <img src="<?php echo $image; ?>" alt="">

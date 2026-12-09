@@ -20,6 +20,9 @@
 }
 
 .hero-responsibility {
+  // Wide screens crop the photo: crop less from the top, so the plant stays clear of the menu
+  background-position: 70% 30%;
+
   & .page-hero__heading {
     opacity: 0.8;
   }

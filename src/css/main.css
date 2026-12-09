@@ -3251,6 +3251,9 @@ h4 {
   font-weight: 700;
 }
 
+.hero-responsibility {
+  background-position: 70% 30%;
+}
 .hero-responsibility .page-hero__heading {
   opacity: 0.8;
 }

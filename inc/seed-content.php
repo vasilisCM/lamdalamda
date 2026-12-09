@@ -31,6 +31,7 @@ function lls_seed_steps()
     'hero_images_2x' => 'lls_seed_hero_images_2x',
     'legal'      => 'lls_seed_legal',
     'csr_hero_smaller' => 'lls_seed_csr_hero_smaller',
+    'csr_hero_green_top' => 'lls_seed_csr_hero_smaller', // light green now reaches the top
   );
 }
 

@@ -3383,167 +3383,263 @@ h4 {
   max-width: 300px;
 }
 
-.contact-form__fields-group {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
+.contact-page {
+  padding-top: clamp(120px, 22.8737113402vw, 355px);
+  padding-bottom: clamp(56px, 10.0515463918vw, 156px);
+  background-color: #013e67;
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: 100% auto;
+}
+@media only screen and (max-width: 1024px) {
+  .contact-page {
+    background-size: auto 900px;
+  }
 }
 @media only screen and (min-width: 1921px) {
-  .contact-form__fields-group {
-    gap: clamp(10px, 0.4333333333vw, 13px);
+  .contact-page {
+    padding-top: clamp(355px, 12.0182291667vw, 461.5px);
+    padding-bottom: clamp(156px, 5.28125vw, 202.8px);
   }
 }
-@media only screen and (max-width: 767px) {
-  .contact-form__fields-group {
-    grid-template-columns: 1fr;
-    gap: 0;
+.contact-page__heading {
+  opacity: 0.8;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+.contact-page__cards {
+  display: grid;
+  grid-template-columns: minmax(0, 919fr) minmax(0, 802fr);
+  column-gap: clamp(20px, 3.9948453608vw, 62px);
+  margin-top: clamp(16px, 1.4175257732vw, 22px);
+  margin-inline: clamp(0px, 4.4458762887vw, 69px);
+}
+@media only screen and (max-width: 1024px) {
+  .contact-page__cards {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 24px;
   }
 }
-.contact-form__field {
+.contact-page__card {
+  background-color: #f8fcff;
+}
+.contact-page__card--form {
+  padding: clamp(40px, 4.6391752577vw, 72px) clamp(20px, 8.4407216495vw, 131px) clamp(48px, 8.956185567vw, 139px);
+}
+.contact-page__card--info {
+  margin-top: clamp(0px, 32.5386597938vw, 505px);
+  padding: clamp(8px, 0.6443298969vw, 10px) clamp(8px, 0.7087628866vw, 11px) 0;
+}
+@media only screen and (max-width: 1024px) {
+  .contact-page__card--info {
+    margin-top: 0;
+  }
+}
+.contact-page__text {
+  max-width: 655px;
+}
+.contact-page__map {
+  display: block;
+  aspect-ratio: 780/534;
+}
+.contact-page__map img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.contact-page__info {
+  display: flex;
+  flex-direction: column;
+  padding: 12px clamp(16px, 2.1907216495vw, 34px) clamp(32px, 4.574742268vw, 71px);
+  font-weight: 300;
+  line-height: 1.68;
+  letter-spacing: 0.01em;
+}
+.contact-page__info a {
+  color: inherit;
+  transition: color 0.3s ease;
+}
+.contact-page__info a:hover {
+  color: #008fde;
+}
+@media only screen and (min-width: 1921px) {
+  .contact-page__cards {
+    column-gap: clamp(62px, 2.0989583333vw, 80.6px);
+    margin-top: clamp(22px, 0.7447916667vw, 28.6px);
+    margin-inline: clamp(69px, 2.3359375vw, 89.7px);
+  }
+  .contact-page__card--form {
+    padding: clamp(72px, 2.4375vw, 93.6px) clamp(131px, 4.4348958333vw, 170.3px) clamp(139px, 4.7057291667vw, 180.7px);
+  }
+  .contact-page__card--info {
+    margin-top: clamp(505px, 17.0963541667vw, 656.5px);
+    padding: clamp(10px, 0.3385416667vw, 13px) clamp(11px, 0.3723958333vw, 14.3px) 0;
+  }
+  .contact-page__text {
+    max-width: 851.5px;
+  }
+  .contact-page__info {
+    padding: clamp(12px, 0.40625vw, 15.6px) clamp(34px, 1.1510416667vw, 44.2px) clamp(71px, 2.4036458333vw, 92.3px);
+  }
+}
+
+.contact-form {
+  max-width: 656px;
+  margin-top: clamp(32px, 3.4793814433vw, 54px);
+  font-size: clamp(16px, 1.2242268041vw, 19px);
+}
+.contact-form p {
+  margin: 0;
+}
+.contact-form br {
+  display: none;
+}
+.contact-form form > p, .contact-form form > div {
+  margin-bottom: clamp(24px, 3.4793814433vw, 54px);
+}
+.contact-form .wpcf7-form-control-wrap {
   display: block;
 }
 .contact-form__field input, .contact-form__field textarea {
-  border: none;
-  border-radius: 6px;
-  background-color: #fff;
+  display: block;
   width: 100%;
-  padding: clamp(16px, 2.1818181818vw, 24px);
-  margin-bottom: clamp(16px, 2.1818181818vw, 24px);
-  font-size: clamp(12px, 1.3636363636vw, 15px);
+  border: none;
+  border-radius: 0;
+  background-color: #fff;
+  box-shadow: -7px 17px 27px rgba(0, 130, 204, 0.071);
+  color: #000;
+  font: inherit;
+  font-weight: 300;
+  letter-spacing: 0.01em;
+}
+.contact-form__field input::placeholder, .contact-form__field textarea::placeholder {
+  color: #000;
+  opacity: 1;
 }
 .contact-form__field input:focus-visible, .contact-form__field textarea:focus-visible {
-  outline-color: rgba(0, 200, 107, 0.2);
+  outline: 2px solid rgba(0, 200, 107, 0.4);
+  outline-offset: 0;
 }
-@media only screen and (min-width: 1921px) {
-  .contact-form__field input, .contact-form__field textarea {
-    padding: clamp(24px, 1.04vw, 31.2px);
-    margin-bottom: clamp(24px, 1.04vw, 31.2px);
-    font-size: clamp(15px, 0.65vw, 19.5px);
-  }
+.contact-form__field input {
+  height: clamp(44px, 3.2216494845vw, 50px);
+  padding: 0 clamp(16px, 1.4819587629vw, 23px);
+}
+.contact-form__field textarea {
+  height: clamp(140px, 10.9536082474vw, 170px);
+  padding: clamp(12px, 1.0309278351vw, 16px) clamp(16px, 1.4819587629vw, 23px);
+  resize: vertical;
+}
+.contact-form__label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 300;
+  letter-spacing: 0.01em;
+  text-align: center;
 }
 .contact-form__acceptance {
-  margin-top: clamp(10px, 1.2886597938vw, 20px);
-  width: 100%;
+  font-size: 14px;
+  font-weight: 300;
+  letter-spacing: 0.01em;
 }
-@media only screen and (min-width: 1921px) {
-  .contact-form__acceptance {
-    margin-top: clamp(20px, 0.8666666667vw, 26px);
-  }
+.contact-form__acceptance.contact-form__acceptance {
+  margin-bottom: 12px;
 }
-.contact-form__acceptance p {
+.contact-form__acceptance .wpcf7-list-item {
   margin: 0;
 }
 .contact-form__acceptance label {
   display: flex;
   align-items: center;
-  gap: 12px;
-  color: #000;
-}
-@media only screen and (min-width: 1921px) {
-  .contact-form__acceptance label {
-    gap: clamp(12px, 0.52vw, 15.6px);
-  }
-}
-.contact-form__acceptance label input {
-  width: revert;
-  padding: revert;
-  border-radius: revert;
-  color: revert;
-}
-.contact-form__acceptance label a {
-  color: #008fde;
-  transition: 0.3s ease;
-}
-.contact-form__acceptance label a:hover {
-  color: #00c86b;
-}
-.contact-form__acceptance .wpcf7-list-item {
-  margin: 0;
+  gap: 8px;
+  cursor: pointer;
 }
 .contact-form__acceptance input[type=checkbox] {
+  flex: none;
   appearance: none;
-  background-color: #fff;
-  margin: 0;
-  padding: 0;
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
   position: relative;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  border: 0.5px solid #767676;
+  background-color: #fff;
+  cursor: pointer;
 }
-.contact-form__acceptance input[type=checkbox]::before {
+.contact-form__acceptance input[type=checkbox]:before {
   content: "";
   position: absolute;
-  width: 18px;
-  height: 18px;
+  inset: 2px;
   clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
-  top: 2px;
-  left: 2px;
   background-color: #00c86b;
   transform: scale(0);
-  transition: all 0.3s ease;
+  transition: transform 0.3s ease;
 }
-.contact-form__acceptance input[type=checkbox]:checked::before {
+.contact-form__acceptance input[type=checkbox]:checked:before {
   transform: scale(1);
 }
-@media only screen and (min-width: 1921px) {
-  .contact-form__acceptance input[type=checkbox] {
-    width: clamp(24px, 1.04vw, 31.2px);
-    height: clamp(24px, 1.04vw, 31.2px);
-  }
-  .contact-form__acceptance input[type=checkbox]::before {
-    width: clamp(18px, 0.78vw, 23.4px);
-    height: clamp(18px, 0.78vw, 23.4px);
-    top: clamp(2px, 0.0866666667vw, 2.6px);
-    left: clamp(2px, 0.0866666667vw, 2.6px);
-  }
+.contact-form__note {
+  font-size: 14px;
+  font-weight: 300;
+  letter-spacing: 0.01em;
 }
-@media only screen and (min-width: 1025px) {
-  .contact-form__acceptance {
-    grid-column: span 2;
-    justify-self: center;
-  }
+.contact-form__note.contact-form__note {
+  margin-bottom: clamp(40px, 5.9278350515vw, 92px);
 }
 .contact-form__button {
-  position: relative;
-  float: right;
-  min-width: 140px;
-  min-height: 40px;
-}
-@media only screen and (min-width: 1921px) {
-  .contact-form__button {
-    min-width: clamp(140px, 6.0666666667vw, 182px);
-    min-height: clamp(40px, 1.7333333333vw, 52px);
-  }
+  display: flex;
+  justify-content: center;
 }
 .contact-form__button input {
-  margin: 0;
-  padding: 0;
-  border: none;
-  outline: none;
-  background-color: transparent;
-  text-decoration: none;
-  list-style-type: none;
-  position: absolute;
-  margin-bottom: 0;
+  min-width: clamp(220px, 18.4922680412vw, 287px);
+  height: clamp(56px, 4.381443299vw, 68px);
+  padding: 0 32px;
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: linear-gradient(#fff, #fff) padding-box, linear-gradient(90deg, #1ada81 0%, #008fde 100%) border-box;
+  color: #141414;
+  font: inherit;
+  font-size: clamp(16px, 1.1597938144vw, 18px);
+  letter-spacing: 0.06em;
   cursor: pointer;
-  width: 100%;
-  height: 100%;
-  inset: 0;
+  transition: color 0.3s ease, background 0.3s ease;
+}
+.contact-form__button input:hover {
+  background: linear-gradient(90deg, #1ada81 0%, #008fde 100%) padding-box, linear-gradient(90deg, #1ada81 0%, #008fde 100%) border-box;
   color: #fff;
-  transition: 0.3s ease;
 }
-.contact-form__button:hover input {
-  color: #00c86b;
-}
-.contact-form__button:has(input:disabled) {
+.contact-form__button input:disabled {
   opacity: 0.7;
 }
-.contact-form__button:has(input:disabled):hover {
-  background-color: #00c86b;
-}
-.contact-form__button:has(input:disabled):hover input {
-  color: #fff;
-}
 .contact-form__button .wpcf7-spinner {
-  display: none;
+  position: absolute;
+}
+.contact-form .wpcf7-not-valid-tip {
+  margin-top: 6px;
+  font-size: 14px;
+}
+.contact-form .wpcf7-response-output {
+  margin: 24px 0 0 !important;
+  font-size: 14px;
+}
+@media only screen and (min-width: 1921px) {
+  .contact-form {
+    max-width: 852.8px;
+    margin-top: clamp(54px, 1.828125vw, 70.2px);
+    font-size: clamp(19px, 0.6432291667vw, 24.7px);
+  }
+  .contact-form form > p, .contact-form form > div {
+    margin-bottom: clamp(54px, 1.828125vw, 70.2px);
+  }
+  .contact-form__field input {
+    height: clamp(50px, 1.6927083333vw, 65px);
+    padding-inline: clamp(23px, 0.7786458333vw, 29.9px);
+  }
+  .contact-form__field textarea {
+    height: clamp(170px, 5.7552083333vw, 221px);
+  }
+  .contact-form__button input {
+    min-width: clamp(287px, 9.7161458333vw, 373.1px);
+    height: clamp(68px, 2.3020833333vw, 88.4px);
+    font-size: clamp(18px, 0.609375vw, 23.4px);
+  }
 }

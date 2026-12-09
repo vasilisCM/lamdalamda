@@ -25,6 +25,8 @@ function lls_seed_steps()
     'products'   => 'lls_seed_products',
     'sectors'    => 'lls_seed_sectors',
     'responsibility' => 'lls_seed_responsibility',
+    'contact'    => 'lls_seed_contact',
+    'contact_form' => 'lls_seed_contact_form',
   );
 }
 
@@ -726,4 +728,64 @@ function lls_seed_responsibility()
       ),
     ),
   ), $id);
+}
+
+function lls_seed_contact()
+{
+  $id = lls_seed_page('Επικοινωνία', 'epikoinonia', 'contact.php');
+  if (!$id) {
+    return;
+  }
+
+  lls_seed_fill('hero__contact', array(
+    'heading' => 'Επικοινωνία',
+    'text'    => 'Επικοινωνήστε μαζί μας για να συζητήσουμε πώς μπορούμε να υποστηρίξουμε το επόμενο σας project.',
+    'image'   => lls_seed_image('contact/background.webp'),
+  ), $id);
+
+  lls_seed_fill('map__contact', array(
+    'image' => lls_seed_image('contact/map.webp'),
+    'link'  => '',
+  ), $id);
+}
+
+// Contact Form 7: replace the default form template with the one from the design.
+// Only when the form still has the plugin's default content, so edits made in the admin are kept.
+function lls_seed_contact_form()
+{
+  if (!function_exists('wpcf7_get_contact_form_by_hash')) {
+    return;
+  }
+  $form = wpcf7_get_contact_form_by_hash('e725d8e');
+  if (!$form) {
+    return;
+  }
+
+  $current = $form->prop('form');
+  if (strpos($current, '[submit "Submit"]') === false) {
+    return;
+  }
+
+  $template = implode("\n", array(
+    '<div class="contact-form__field">[text* your-name autocomplete:name placeholder "ΟΝΟΜΑΤΕΠΩΝΥΜΟ*"]</div>',
+    '<div class="contact-form__field">[email* your-email autocomplete:email placeholder "EMAIL*"]</div>',
+    '<div class="contact-form__field">[tel your-phone autocomplete:tel placeholder "ΤΗΛΕΦΩΝΟ"]</div>',
+    '<div class="contact-form__field">[text* your-subject placeholder "ΘΕΜΑ*"]</div>',
+    '<div class="contact-form__field"><label class="contact-form__label" for="your-message">ΜΗΝΥΜΑ*</label>[textarea* your-message id:your-message]</div>',
+    '<div class="contact-form__acceptance">[acceptance privacy] Έχω ενημερωθεί για την Πολιτική Απορρήτου της εταιρείας [/acceptance]</div>',
+    '<div class="contact-form__note">*ΥΠΟΧΡΕΩΤΙΚΑ ΠΕΔΙΑ</div>',
+    '<div class="contact-form__button">[submit "ΑΠΟΣΤΟΛΗ"]</div>',
+  ));
+
+  $properties = array('form' => $template);
+
+  // Add the phone number to the e-mail the site receives
+  $mail = $form->prop('mail');
+  if (is_array($mail) && isset($mail['body']) && strpos($mail['body'], '[your-phone]') === false) {
+    $mail['body'] = str_replace('[your-message]', "Τηλέφωνο: [your-phone]\n\n[your-message]", $mail['body']);
+    $properties['mail'] = $mail;
+  }
+
+  $form->set_properties($properties);
+  $form->save();
 }

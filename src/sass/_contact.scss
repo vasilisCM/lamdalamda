@@ -1,179 +1,324 @@
-.contact-form {
-  &__fields-group {
+// Contact page (Επικοινωνία)
+
+.contact-page {
+  padding-top: cross-media(120px, $box, 355px);
+  padding-bottom: cross-media(56px, $box, 156px);
+  background-color: #013e67;
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: 100% auto;
+
+  @include view(md-max) {
+    background-size: auto 900px;
+  }
+
+  @include view(xxl) {
+    padding-top: cross-media(355px, 3840px, calc(355px * $xxl-scale));
+    padding-bottom: cross-media(156px, 3840px, calc(156px * $xxl-scale));
+  }
+
+  &__heading {
+    opacity: 0.8;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+
+  &__cards {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+    grid-template-columns: minmax(0, 919fr) minmax(0, 802fr);
+    column-gap: cross-media(20px, $box, 62px);
+    margin-top: cross-media(16px, $box, 22px);
+    margin-inline: cross-media(0px, $box, 69px);
 
-    @include view(xxl) {
-      gap: cross-media(10px, $xxl-breakpoint, calc(10px * $xxl-scale));
+    @include view(md-max) {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 24px;
+    }
+  }
+
+  &__card {
+    background-color: $card;
+  }
+
+  &__card--form {
+    padding: cross-media(40px, $box, 72px) cross-media(20px, $box, 131px)
+      cross-media(48px, $box, 139px);
+  }
+
+  &__card--info {
+    margin-top: cross-media(0px, $box, 505px);
+    padding: cross-media(8px, $box, 10px) cross-media(8px, $box, 11px) 0;
+
+    @include view(md-max) {
+      margin-top: 0;
+    }
+  }
+
+  &__text {
+    max-width: 655px;
+  }
+
+  &__map {
+    display: block;
+    aspect-ratio: 780 / 534;
+
+    & img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__info {
+    display: flex;
+    flex-direction: column;
+    padding: 12px cross-media(16px, $box, 34px) cross-media(32px, $box, 71px);
+    font-weight: 300;
+    line-height: 1.68;
+    letter-spacing: 0.01em;
+
+    & a {
+      color: inherit;
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: $primary;
+      }
+    }
+  }
+
+  @include view(xxl) {
+    &__cards {
+      column-gap: cross-media(62px, 3840px, calc(62px * $xxl-scale));
+      margin-top: cross-media(22px, 3840px, calc(22px * $xxl-scale));
+      margin-inline: cross-media(69px, 3840px, calc(69px * $xxl-scale));
     }
 
-    @include view(sm-max) {
-      grid-template-columns: 1fr;
-      gap: 0;
+    &__card--form {
+      padding: cross-media(72px, 3840px, calc(72px * $xxl-scale))
+        cross-media(131px, 3840px, calc(131px * $xxl-scale))
+        cross-media(139px, 3840px, calc(139px * $xxl-scale));
     }
+
+    &__card--info {
+      margin-top: cross-media(505px, 3840px, calc(505px * $xxl-scale));
+      padding: cross-media(10px, 3840px, calc(10px * $xxl-scale))
+        cross-media(11px, 3840px, calc(11px * $xxl-scale)) 0;
+    }
+
+    &__text {
+      max-width: calc(655px * $xxl-scale);
+    }
+
+    &__info {
+      padding: cross-media(12px, 3840px, calc(12px * $xxl-scale))
+        cross-media(34px, 3840px, calc(34px * $xxl-scale))
+        cross-media(71px, 3840px, calc(71px * $xxl-scale));
+    }
+  }
+}
+
+// Contact Form 7 (form template is set in the admin, see inc/seed-content.php)
+.contact-form {
+  max-width: 656px;
+  margin-top: cross-media(32px, $box, 54px);
+  font-size: cross-media(16px, $box, 19px);
+
+  & p {
+    margin: 0;
+  }
+
+  & br {
+    display: none;
+  }
+
+  & form > p,
+  & form > div {
+    margin-bottom: cross-media(24px, $box, 54px);
+  }
+
+  & .wpcf7-form-control-wrap {
+    display: block;
   }
 
   &__field {
-    display: block;
-
     & input,
     & textarea {
-      border: none;
-      border-radius: 6px;
-      background-color: $white;
+      display: block;
       width: 100%;
-      padding: cross-media(16px, $box-sm, 24px);
-      margin-bottom: cross-media(16px, $box-sm, 24px);
-      font-size: cross-media(12px, $box-sm, 15px);
+      border: none;
+      border-radius: 0;
+      background-color: $white;
+      box-shadow: -7px 17px 27px rgba(0, 130, 204, 0.071);
+      color: $black;
+      font: inherit;
+      font-weight: 300;
+      letter-spacing: 0.01em;
+
+      &::placeholder {
+        color: $black;
+        opacity: 1;
+      }
 
       &:focus-visible {
-        outline-color: rgba($accent, 0.2);
+        outline: 2px solid rgba($accent, 0.4);
+        outline-offset: 0;
       }
+    }
 
-      @include view(xxl) {
-        padding: cross-media(24px, $xxl-breakpoint, calc(24px * $xxl-scale));
-        margin-bottom: cross-media(
-          24px,
-          $xxl-breakpoint,
-          calc(24px * $xxl-scale)
-        );
-        font-size: cross-media(15px, $xxl-breakpoint, calc(15px * $xxl-scale));
-      }
+    & input {
+      height: cross-media(44px, $box, 50px);
+      padding: 0 cross-media(16px, $box, 23px);
+    }
+
+    & textarea {
+      height: cross-media(140px, $box, 170px);
+      padding: cross-media(12px, $box, 16px) cross-media(16px, $box, 23px);
+      resize: vertical;
     }
   }
 
+  &__label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 300;
+    letter-spacing: 0.01em;
+    text-align: center;
+  }
+
   &__acceptance {
-    margin-top: cross-media(10px, $box, 20px);
-    width: 100%;
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 0.01em;
 
-    @include view(xxl) {
-      margin-top: cross-media(20px, $xxl-breakpoint, calc(20px * $xxl-scale));
-    }
-
-    & p {
-      margin: 0;
-      // text-align: center;
-    }
-
-    & label {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: $black;
-
-      @include view(xxl) {
-        gap: cross-media(12px, $xxl-breakpoint, calc(12px * $xxl-scale));
-      }
-
-      & input {
-        width: revert;
-        padding: revert;
-        border-radius: revert;
-        color: revert;
-      }
-
-      & a {
-        color: $primary;
-        transition: 0.3s ease;
-
-        &:hover {
-          color: $accent;
-        }
-      }
+    // Acceptance + note sit close together
+    &.contact-form__acceptance {
+      margin-bottom: 12px;
     }
 
     & .wpcf7-list-item {
       margin: 0;
     }
 
-    input[type="checkbox"] {
-      appearance: none;
-      background-color: $white;
-      margin: 0;
-      padding: 0;
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      position: relative;
-      &::before {
-        content: "";
-        position: absolute;
-        width: 18px;
-        height: 18px;
-        clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
-        top: 2px;
-        left: 2px;
-        background-color: $accent;
-        transform: scale(0);
-        transition: all 0.3s ease;
-      }
-      &:checked::before {
-        transform: scale(1);
-      }
-
-      @include view(xxl) {
-        width: cross-media(24px, $xxl-breakpoint, calc(24px * $xxl-scale));
-        height: cross-media(24px, $xxl-breakpoint, calc(24px * $xxl-scale));
-
-        &::before {
-          width: cross-media(18px, $xxl-breakpoint, calc(18px * $xxl-scale));
-          height: cross-media(18px, $xxl-breakpoint, calc(18px * $xxl-scale));
-          top: cross-media(2px, $xxl-breakpoint, calc(2px * $xxl-scale));
-          left: cross-media(2px, $xxl-breakpoint, calc(2px * $xxl-scale));
-        }
-      }
+    & label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
     }
 
-    @include view(lg-min) {
-      grid-column: span 2;
-      justify-self: center;
+    & input[type="checkbox"] {
+      flex: none;
+      appearance: none;
+      position: relative;
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      border: 0.5px solid #767676;
+      background-color: $white;
+      cursor: pointer;
+
+      &:before {
+        content: "";
+        position: absolute;
+        inset: 2px;
+        clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+        background-color: $accent;
+        transform: scale(0);
+        transition: transform 0.3s ease;
+      }
+
+      &:checked:before {
+        transform: scale(1);
+      }
+    }
+  }
+
+  &__note {
+    font-size: 14px;
+    font-weight: 300;
+    letter-spacing: 0.01em;
+
+    &.contact-form__note {
+      margin-bottom: cross-media(40px, $box, 92px);
     }
   }
 
   &__button {
-    position: relative;
-    float: right;
-    min-width: 140px;
-    min-height: 40px;
-
-    @include view(xxl) {
-      min-width: cross-media(140px, $xxl-breakpoint, calc(140px * $xxl-scale));
-      min-height: cross-media(40px, $xxl-breakpoint, calc(40px * $xxl-scale));
-    }
+    display: flex;
+    justify-content: center;
 
     & input {
-      @include clear-styles;
-      position: absolute;
-      margin-bottom: 0;
+      min-width: cross-media(220px, $box, 287px);
+      height: cross-media(56px, $box, 68px);
+      padding: 0 32px;
+      border: 2px solid transparent;
+      border-radius: 999px;
+      background:
+        linear-gradient($white, $white) padding-box,
+        linear-gradient(90deg, #1ada81 0%, $primary 100%) border-box;
+      color: #141414;
+      font: inherit;
+      font-size: cross-media(16px, $box, 18px);
+      letter-spacing: 0.06em;
       cursor: pointer;
-      width: 100%;
-      height: 100%;
-      inset: 0;
-      color: $white;
-      transition: 0.3s ease;
-    }
-
-    &:hover {
-      & input {
-        color: $accent;
-      }
-    }
-
-    &:has(input:disabled) {
-      opacity: 0.7;
+      transition:
+        color 0.3s ease,
+        background 0.3s ease;
 
       &:hover {
-        background-color: $accent;
+        background:
+          linear-gradient(90deg, #1ada81 0%, $primary 100%) padding-box,
+          linear-gradient(90deg, #1ada81 0%, $primary 100%) border-box;
+        color: $white;
+      }
 
-        & input {
-          color: $white;
-        }
+      &:disabled {
+        opacity: 0.7;
       }
     }
 
     & .wpcf7-spinner {
-      display: none;
+      position: absolute;
+    }
+  }
+
+  & .wpcf7-not-valid-tip {
+    margin-top: 6px;
+    font-size: 14px;
+  }
+
+  & .wpcf7-response-output {
+    margin: 24px 0 0 !important;
+    font-size: 14px;
+  }
+
+  @include view(xxl) {
+    max-width: calc(656px * $xxl-scale);
+    margin-top: cross-media(54px, 3840px, calc(54px * $xxl-scale));
+    font-size: cross-media(19px, 3840px, calc(19px * $xxl-scale));
+
+    & form > p,
+    & form > div {
+      margin-bottom: cross-media(54px, 3840px, calc(54px * $xxl-scale));
+    }
+
+    &__field {
+      & input {
+        height: cross-media(50px, 3840px, calc(50px * $xxl-scale));
+        padding-inline: cross-media(23px, 3840px, calc(23px * $xxl-scale));
+      }
+
+      & textarea {
+        height: cross-media(170px, 3840px, calc(170px * $xxl-scale));
+      }
+    }
+
+    &__button input {
+      min-width: cross-media(287px, 3840px, calc(287px * $xxl-scale));
+      height: cross-media(68px, 3840px, calc(68px * $xxl-scale));
+      font-size: cross-media(18px, 3840px, calc(18px * $xxl-scale));
     }
   }
 }

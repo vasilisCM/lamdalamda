@@ -2228,7 +2228,7 @@ h4 {
 }
 .sectors-home__button {
   grid-column: 1/-1;
-  justify-self: start;
+  justify-self: center;
   margin-top: clamp(0px, 5.4768041237vw, 85px);
 }
 @media only screen and (min-width: 1921px) {

@@ -34,6 +34,7 @@ function lls_seed_steps()
     'csr_hero_green_top' => 'lls_seed_csr_hero_smaller', // light green now reaches the top
     'csr_hero_new_name' => 'lls_seed_csr_hero_new_name',
     'csr_hero_v2' => 'lls_seed_csr_hero_v2',
+    'csr_hero_v3' => 'lls_seed_csr_hero_v3',
   );
 }
 
@@ -738,7 +739,7 @@ function lls_seed_responsibility()
   lls_seed_fill('hero__responsibility', array(
     'heading' => 'ΕΤΑΙΡΙΚΗ<br>ΥΠΕΥΘΥΝΟΤΗΤΑ',
     'text'    => '',
-    'image'   => lls_seed_image('csr/hero-v2.webp'),
+    'image'   => lls_seed_image('csr/hero-v3.webp'),
   ), $id);
 
   lls_seed_fill('intro__responsibility', array(
@@ -1011,7 +1012,7 @@ function lls_seed_csr_hero_new_name()
 
 // CSR hero: upload the new picture as a new file and point the page at it,
 // unless someone already picked another picture in the dashboard.
-function lls_seed_csr_hero_v2()
+function lls_seed_swap_csr_hero($from_paths, $to_path)
 {
   $page_id = lls_seed_page_id('etairiki-ypeythynotita');
   if (!$page_id) {
@@ -1019,22 +1020,28 @@ function lls_seed_csr_hero_v2()
   }
 
   $current = (int) get_post_meta($page_id, 'hero__responsibility_image', true);
-  $old = get_posts(array(
-    'post_type'      => 'attachment',
-    'post_status'    => 'any',
-    'posts_per_page' => 1,
-    'fields'         => 'ids',
-    'meta_key'       => '_lls_seed_source',
-    'meta_value'     => 'csr/hero.webp',
-  ));
-  if ($current && (!$old || $current !== (int) $old[0])) {
-    return; // A different picture was chosen by hand: keep it
+  if ($current) {
+    $source = get_post_meta($current, '_lls_seed_source', true);
+    if (!in_array($source, $from_paths, true)) {
+      return; // A different picture was chosen by hand: keep it
+    }
   }
 
-  $new = lls_seed_image('csr/hero-v2.webp');
+  $new = lls_seed_image($to_path);
   if (!$new) {
     return false;
   }
   update_post_meta($page_id, 'hero__responsibility_image', $new);
   update_post_meta($page_id, '_hero__responsibility_image', 'field_6039192676a73');
+}
+
+function lls_seed_csr_hero_v2()
+{
+  return lls_seed_swap_csr_hero(array('csr/hero.webp'), 'csr/hero-v2.webp');
+}
+
+// Graphic a bit larger and higher than v2, still clear of the menu
+function lls_seed_csr_hero_v3()
+{
+  return lls_seed_swap_csr_hero(array('csr/hero.webp', 'csr/hero-v2.webp'), 'csr/hero-v3.webp');
 }

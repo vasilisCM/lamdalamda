@@ -314,20 +314,20 @@
       padding: 0 32px;
       border: 2px solid transparent;
       border-radius: 999px;
+      // Gradient underneath, covered by a white inset shadow that fades out on hover
       background:
-        linear-gradient($white, $white) padding-box,
+        linear-gradient(90deg, #1ada81 0%, $primary 100%) padding-box,
         linear-gradient(90deg, #1ada81 0%, $primary 100%) border-box;
+      box-shadow: inset 0 0 0 200px $white;
       color: #141414;
       font: inherit;
       font-size: cross-media(16px, $box, 18px);
       letter-spacing: 0.06em;
       cursor: pointer;
-      transition: color 0.3s ease;
+      transition: color 500ms ease-in-out, box-shadow 500ms ease-in-out;
 
       &:hover {
-        background:
-          linear-gradient(90deg, #1ada81 0%, $primary 100%) padding-box,
-          linear-gradient(90deg, #1ada81 0%, $primary 100%) border-box;
+        box-shadow: inset 0 0 0 200px rgba($white, 0);
         color: $white;
       }
 

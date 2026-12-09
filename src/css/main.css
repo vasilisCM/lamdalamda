@@ -1504,7 +1504,8 @@ h4 {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
-  transition: color ease 300ms, background-color ease 300ms;
+  isolation: isolate;
+  transition: color 500ms ease-in-out, background-color 500ms ease-in-out;
 }
 @media only screen and (min-width: 1921px) {
   .button {
@@ -1522,8 +1523,22 @@ h4 {
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
   pointer-events: none;
 }
+.button:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-image: linear-gradient(90deg, #1ada81 0%, #008fde 100%);
+  opacity: 0;
+  transition: opacity 500ms ease-in-out;
+  pointer-events: none;
+}
 .button:hover {
-  background-color: rgba(0, 143, 222, 0.08);
+  color: #fff;
+}
+.button:hover:after {
+  opacity: 1;
 }
 .button--white {
   color: #fff;
@@ -1531,6 +1546,9 @@ h4 {
 .button--white:before {
   background-image: none;
   background-color: #fff;
+}
+.button--white:after {
+  display: none;
 }
 .button--white:hover {
   background-color: #fff;
@@ -3643,16 +3661,17 @@ h4 {
   padding: 0 32px;
   border: 2px solid transparent;
   border-radius: 999px;
-  background: linear-gradient(#fff, #fff) padding-box, linear-gradient(90deg, #1ada81 0%, #008fde 100%) border-box;
+  background: linear-gradient(90deg, #1ada81 0%, #008fde 100%) padding-box, linear-gradient(90deg, #1ada81 0%, #008fde 100%) border-box;
+  box-shadow: inset 0 0 0 200px #fff;
   color: #141414;
   font: inherit;
   font-size: clamp(16px, 1.1597938144vw, 18px);
   letter-spacing: 0.06em;
   cursor: pointer;
-  transition: color 0.3s ease;
+  transition: color 500ms ease-in-out, box-shadow 500ms ease-in-out;
 }
 .contact-form .submit-container input[type=submit]:hover, .contact-form .submit-container input[type=button]:hover {
-  background: linear-gradient(90deg, #1ada81 0%, #008fde 100%) padding-box, linear-gradient(90deg, #1ada81 0%, #008fde 100%) border-box;
+  box-shadow: inset 0 0 0 200px rgba(255, 255, 255, 0);
   color: #fff;
 }
 .contact-form .submit-container input[type=submit]:disabled, .contact-form .submit-container input[type=button]:disabled {

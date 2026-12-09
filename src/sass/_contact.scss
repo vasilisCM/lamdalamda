@@ -1,6 +1,7 @@
 // Contact page (Επικοινωνία)
 
 .contact-page {
+  position: relative;
   padding-top: cross-media(120px, $box, 355px);
   padding-bottom: cross-media(56px, $box, 156px);
   background-color: #013e67;
@@ -15,6 +16,29 @@
   @include view(xxl) {
     padding-top: cross-media(355px, 3840px, calc(355px * $xxl-scale));
     padding-bottom: cross-media(156px, 3840px, calc(156px * $xxl-scale));
+  }
+
+  // Dark fade at the top of the photo so the white logo and menu stay readable
+  &:before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: cross-media(200px, $box, 340px);
+    background-image: linear-gradient(
+      180deg,
+      rgba(0, 18, 38, 0.8) 0%,
+      rgba(0, 18, 38, 0.45) 50%,
+      rgba(0, 18, 38, 0) 100%
+    );
+    pointer-events: none;
+
+    @include view(xxl) {
+      height: cross-media(340px, 3840px, calc(340px * $xxl-scale));
+    }
+  }
+
+  & > * {
+    position: relative;
   }
 
   &__heading {
@@ -354,9 +378,4 @@
       font-size: cross-media(18px, 3840px, calc(18px * $xxl-scale));
     }
   }
-}
-
-// The busy background photo hides the logo: show the header's gradient bar from the start (as in the design)
-.page-template-contact .header:before {
-  opacity: 1;
 }

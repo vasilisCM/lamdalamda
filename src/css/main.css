@@ -3375,6 +3375,7 @@ h4 {
 }
 
 .contact-page {
+  position: relative;
   padding-top: clamp(120px, 22.8737113402vw, 355px);
   padding-bottom: clamp(56px, 10.0515463918vw, 156px);
   background-color: #013e67;
@@ -3392,6 +3393,22 @@ h4 {
     padding-top: clamp(355px, 12.0182291667vw, 461.5px);
     padding-bottom: clamp(156px, 5.28125vw, 202.8px);
   }
+}
+.contact-page:before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(200px, 21.9072164948vw, 340px);
+  background-image: linear-gradient(180deg, rgba(0, 18, 38, 0.8) 0%, rgba(0, 18, 38, 0.45) 50%, rgba(0, 18, 38, 0) 100%);
+  pointer-events: none;
+}
+@media only screen and (min-width: 1921px) {
+  .contact-page:before {
+    height: clamp(340px, 11.5104166667vw, 442px);
+  }
+}
+.contact-page > * {
+  position: relative;
 }
 .contact-page__heading {
   opacity: 0.8;
@@ -3653,8 +3670,4 @@ h4 {
     height: clamp(68px, 2.3020833333vw, 88.4px);
     font-size: clamp(18px, 0.609375vw, 23.4px);
   }
-}
-
-.page-template-contact .header:before {
-  opacity: 1;
 }

@@ -1,11 +1,11 @@
 {
   "host": "185.230.187.22",
   "port": 21,
-  "user": "{FTP_USER}",
+  "user": "lamdalamda_staging",
   "protocol": "ftp",
   "secure": true,
   "acceptUnauthorized": true,
-  "remotePath": "/httpdocs/wp-content/themes/{THEME_NAME}",
+  "remotePath": "/httpdocs/wp-content/themes/lamdalamda",
   "uploadOnSave": true,
   "deleteOnRemote": false,
   "retries": 3,

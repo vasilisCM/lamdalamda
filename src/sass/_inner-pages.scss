@@ -392,3 +392,8 @@
     margin-top: cross-media(32px, $box, 56px);
   }
 }
+
+// WPML adds its own language switcher at the bottom of the page: not on the 404
+.error404 .wpml-ls-statics-footer {
+  display: none;
+}

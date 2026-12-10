@@ -2073,6 +2073,10 @@ h4 {
   margin-top: clamp(32px, 3.6082474227vw, 56px);
 }
 
+.error404 .wpml-ls-statics-footer {
+  display: none;
+}
+
 .company-image, .sectors-home__image, .about-home__image-2, .about-home__image {
   box-shadow: -2px 3px 9px rgba(106, 106, 106, 0.29);
 }

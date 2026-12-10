@@ -35,6 +35,7 @@ function lls_seed_steps()
     'csr_hero_new_name' => 'lls_seed_csr_hero_new_name',
     'csr_hero_v2' => 'lls_seed_csr_hero_v2',
     'csr_hero_v3' => 'lls_seed_csr_hero_v3',
+    'legal_template' => 'lls_seed_legal',
   );
 }
 
@@ -944,8 +945,8 @@ function lls_seed_legal()
 {
   $placeholder = '<p>Το κείμενο θα προστεθεί σύντομα.</p>';
 
-  $privacy = lls_seed_page('Πολιτική Απορρήτου', 'politiki-aporritou');
-  $terms = lls_seed_page('Όροι Χρήσης', 'oroi-xrisis');
+  $privacy = lls_seed_page('Πολιτική Απορρήτου', 'politiki-aporritou', 'plain-text.php');
+  $terms = lls_seed_page('Όροι Χρήσης', 'oroi-xrisis', 'plain-text.php');
 
   foreach (array($privacy, $terms) as $id) {
     if ($id && trim(get_post_field('post_content', $id)) === '') {

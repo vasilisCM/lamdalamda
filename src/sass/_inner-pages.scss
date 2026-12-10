@@ -269,17 +269,48 @@
 
 }
 
-// Default pages (Privacy Policy, Terms of Use): article layout, no image or date
-.legal-page {
+// Plain text pages (template "Απλό κείμενο": Privacy Policy, Terms of Use, …)
+.plain-text-hero {
+  padding-block: cross-media(128px, $box, 230px) cross-media(40px, $box, 80px);
+
+  @include view(xxl) {
+    padding-block: cross-media(230px, 3840px, calc(230px * $xxl-scale))
+      cross-media(80px, 3840px, calc(80px * $xxl-scale));
+  }
+
+  &__heading {
+    max-width: 1100px;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+}
+
+.plain-text {
   &__content {
-    margin-top: 0;
+    max-width: 960px;
+    padding-left: cross-media(0px, $box, 42px);
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+
+    & p {
+      margin: 0;
+    }
 
     & h2,
     & h3,
     & h4 {
-      margin: cross-media(12px, $box, 20px) 0 0;
+      margin: cross-media(16px, $box, 28px) 0 0;
+      color: #121212;
       font-weight: 700;
       line-height: 1.3;
+    }
+
+    & h2 {
+      font-size: cross-media(22px, $box, 28px);
+    }
+
+    & h3 {
+      font-size: cross-media(18px, $box, 22px);
     }
 
     & ul,
@@ -288,9 +319,76 @@
       padding-left: 1.2em;
     }
 
+    & li + li {
+      margin-top: 6px;
+    }
+
     & a {
       color: $primary;
       text-decoration: underline;
     }
+
+    @include view(xxl) {
+      max-width: calc(960px * $xxl-scale);
+    }
+  }
+}
+
+// 404
+.not-found {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(560px, 100vh, 1200px);
+  padding-block: cross-media(128px, $box, 200px) cross-media(64px, $box, 120px);
+  overflow: hidden;
+
+  &__mark {
+    position: absolute;
+    right: -6%;
+    bottom: -12%;
+    width: clamp(320px, 62vw, 1300px);
+    height: auto;
+    opacity: 0.14;
+    filter: brightness(0) invert(1); // White version of the mark
+    pointer-events: none;
+  }
+
+  &__container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  &__code {
+    font-size: cross-media(110px, $box, 240px);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    background-image: linear-gradient(90deg, #1ada81 0%, $white 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+
+    @include view(xxl) {
+      font-size: cross-media(240px, 3840px, calc(240px * $xxl-scale));
+    }
+  }
+
+  &__heading {
+    margin-top: cross-media(16px, $box, 32px);
+    line-height: 1.2;
+  }
+
+  &__text {
+    max-width: 560px;
+    margin-top: cross-media(12px, $box, 20px);
+    opacity: 0.85;
+  }
+
+  &__button {
+    margin-top: cross-media(32px, $box, 56px);
   }
 }

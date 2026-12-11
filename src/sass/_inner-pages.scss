@@ -245,21 +245,24 @@
   &__next {
     gap: 12px;
     min-width: cross-media(160px, $box, 202px);
+  }
 
-    & img {
-      width: 32px;
-    }
+  // Inline SVG in the text colour, so it turns blue with the text on hover
+  &__arrow {
+    flex: none;
+    width: 32px;
+    height: 32px;
   }
 
   &__next {
     margin-left: auto; // Stays on the right when there is no "previous"
 
-    & img {
+    & .post-article__arrow {
       margin-right: -8px;
     }
   }
 
-  &__prev img {
+  &__prev .post-article__arrow {
     margin-left: -8px;
     transform: rotate(180deg);
   }

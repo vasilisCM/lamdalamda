@@ -145,7 +145,7 @@ $products-green: #1ada81;
     padding: 11px cross-media(16px, $box, 51px);
     background-color: #ebedef;
     color: $black;
-    font-size: cross-media(11px, $box, 13px);
+    font-size: cross-media(12px, $box, 13px);
     line-height: 1.4;
 
     & p + p {
@@ -306,6 +306,10 @@ $products-green: #1ada81;
     & td:first-child {
       position: sticky;
       left: 0;
+      width: 40vw;
+      max-width: min(40vw, 300px) !important;
+      min-width: min(40vw, 300px) !important;
+      line-height: 1.2;
       z-index: 1;
     }
 

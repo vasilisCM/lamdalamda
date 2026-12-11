@@ -279,6 +279,7 @@
   transform: rotate(-90deg);
   transition: opacity ease 0.2s;
   cursor: pointer;
+  z-index: 99;
 
   &--visible {
     visibility: visible;

@@ -25,14 +25,14 @@
           <div class="post-article__nav">
             <?php if ($prev_post) : ?>
               <a class="button button--white post-article__prev" href="<?php echo get_permalink($prev_post); ?>">
-                <img src="<?php echo get_template_directory_uri(); ?>/assets/img/icons/arrow-right.svg" alt="">
+                <svg class="post-article__arrow" width="48" height="48" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M23.71 33.3099L22.37 31.9699L30.34 23.9999L22.37 16.0299L23.71 14.6899L33.02 23.9999L23.71 33.3099Z"/><path d="M15.36 23.04H31.68V24.96H15.36V23.04Z"/></svg>
                 <?php esc_html_e('ΠΡΟΗΓΟΥΜΕΝΟ', 'lamdalamda'); ?>
               </a>
             <?php endif; ?>
             <?php if ($next_post) : ?>
               <a class="button button--white post-article__next" href="<?php echo get_permalink($next_post); ?>">
                 <?php esc_html_e('ΕΠΟΜΕΝΟ', 'lamdalamda'); ?>
-                <img src="<?php echo get_template_directory_uri(); ?>/assets/img/icons/arrow-right.svg" alt="">
+                <svg class="post-article__arrow" width="48" height="48" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><path d="M23.71 33.3099L22.37 31.9699L30.34 23.9999L22.37 16.0299L23.71 14.6899L33.02 23.9999L23.71 33.3099Z"/><path d="M15.36 23.04H31.68V24.96H15.36V23.04Z"/></svg>
               </a>
             <?php endif; ?>
           </div>

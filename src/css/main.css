@@ -1954,16 +1954,18 @@ h4 {
   gap: 12px;
   min-width: clamp(160px, 13.0154639175vw, 202px);
 }
-.post-article__prev img, .post-article__next img {
+.post-article__arrow {
+  flex: none;
   width: 32px;
+  height: 32px;
 }
 .post-article__next {
   margin-left: auto;
 }
-.post-article__next img {
+.post-article__next .post-article__arrow {
   margin-right: -8px;
 }
-.post-article__prev img {
+.post-article__prev .post-article__arrow {
   margin-left: -8px;
   transform: rotate(180deg);
 }

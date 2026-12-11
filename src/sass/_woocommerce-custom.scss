@@ -10,7 +10,7 @@
     transition: ease 300ms;
 
     @include view(xxl) {
-      font-size: cross-media(18px, 3840px, calc(18px * $xxl-scale));
+      font-size: cross-media(18px, $xxl-breakpoint, calc(18px * $xxl-scale));
     }
 
     &:hover {

@@ -6,7 +6,7 @@
   padding-left: cross-media(20px, $box, 35px);
 
   @include view(xxl) {
-    padding-left: cross-media(35px, 3840px, calc(35px * $xxl-scale));
+    padding-left: cross-media(35px, $xxl-breakpoint, calc(35px * $xxl-scale));
   }
 
   &:before {
@@ -64,8 +64,8 @@
   }
 
   @include view(xxl) {
-    column-gap: cross-media(60px, 3840px, calc(60px * $xxl-scale));
-    margin-bottom: cross-media(61px, 3840px, calc(61px * $xxl-scale));
+    column-gap: cross-media(60px, $xxl-breakpoint, calc(60px * $xxl-scale));
+    margin-bottom: cross-media(61px, $xxl-breakpoint, calc(61px * $xxl-scale));
 
     & h2 {
       max-width: calc(830px * $xxl-scale);
@@ -73,7 +73,7 @@
 
     &__text {
       max-width: calc(615px * $xxl-scale);
-      margin-top: cross-media(38px, 3840px, calc(38px * $xxl-scale));
+      margin-top: cross-media(38px, $xxl-breakpoint, calc(38px * $xxl-scale));
     }
   }
 }
@@ -186,31 +186,35 @@
 
   @include view(xxl) {
     &__container {
-      padding-block: cross-media(40px, 3840px, calc(40px * $xxl-scale));
+      padding-block: cross-media(
+        40px,
+        $xxl-breakpoint,
+        calc(40px * $xxl-scale)
+      );
     }
 
     &__text {
       max-width: calc(660px * $xxl-scale);
-      margin-top: cross-media(30px, 3840px, calc(30px * $xxl-scale));
+      margin-top: cross-media(30px, $xxl-breakpoint, calc(30px * $xxl-scale));
     }
 
     &__items {
-      column-gap: cross-media(24px, 3840px, calc(24px * $xxl-scale));
+      column-gap: cross-media(24px, $xxl-breakpoint, calc(24px * $xxl-scale));
       max-width: calc(760px * $xxl-scale);
-      margin-top: cross-media(88px, 3840px, calc(88px * $xxl-scale));
+      margin-top: cross-media(88px, $xxl-breakpoint, calc(88px * $xxl-scale));
     }
 
     &__item {
-      gap: cross-media(28px, 3840px, calc(28px * $xxl-scale));
+      gap: cross-media(28px, $xxl-breakpoint, calc(28px * $xxl-scale));
     }
 
     &__icon {
-      height: cross-media(97px, 3840px, calc(97px * $xxl-scale));
+      height: cross-media(97px, $xxl-breakpoint, calc(97px * $xxl-scale));
     }
 
     &__closing {
       max-width: calc(812px * $xxl-scale);
-      margin-top: cross-media(62px, 3840px, calc(62px * $xxl-scale));
+      margin-top: cross-media(62px, $xxl-breakpoint, calc(62px * $xxl-scale));
     }
   }
 }

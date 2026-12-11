@@ -39,7 +39,9 @@ $products-green: #1ada81;
     font: inherit;
     text-align: left;
     cursor: pointer;
-    transition: background-color 0.5s ease-in-out, color 0.5s ease-in-out;
+    transition:
+      background-color 0.5s ease-in-out,
+      color 0.5s ease-in-out;
 
     @media (hover: hover) {
       &:hover {
@@ -56,7 +58,9 @@ $products-green: #1ada81;
     flex: none;
     width: cross-media(36px, $box, 48px);
     height: auto;
-    transition: transform 0.6s ease-in-out, filter 0.5s ease-in-out;
+    transition:
+      transform 0.6s ease-in-out,
+      filter 0.5s ease-in-out;
   }
 
   &__panel {
@@ -76,22 +80,26 @@ $products-green: #1ada81;
 
   @include view(xxl) {
     &__heading {
-      padding-left: cross-media(42px, 3840px, calc(42px * $xxl-scale));
+      padding-left: cross-media(42px, $xxl-breakpoint, calc(42px * $xxl-scale));
     }
 
     &__list {
       gap: calc(11px * $xxl-scale);
-      margin-top: cross-media(38px, 3840px, calc(38px * $xxl-scale));
+      margin-top: cross-media(38px, $xxl-breakpoint, calc(38px * $xxl-scale));
     }
 
     &__toggle {
-      min-height: cross-media(80px, 3840px, calc(80px * $xxl-scale));
-      padding-inline: cross-media(50px, 3840px, calc(50px * $xxl-scale))
-        cross-media(20px, 3840px, calc(20px * $xxl-scale));
+      min-height: cross-media(80px, $xxl-breakpoint, calc(80px * $xxl-scale));
+      padding-inline: cross-media(
+          50px,
+          $xxl-breakpoint,
+          calc(50px * $xxl-scale)
+        )
+        cross-media(20px, $xxl-breakpoint, calc(20px * $xxl-scale));
     }
 
     &__icon {
-      width: cross-media(48px, 3840px, calc(48px * $xxl-scale));
+      width: cross-media(48px, $xxl-breakpoint, calc(48px * $xxl-scale));
     }
   }
 }
@@ -154,29 +162,37 @@ $products-green: #1ada81;
   }
 
   @include view(xxl) {
-    padding-top: cross-media(60px, 3840px, calc(60px * $xxl-scale));
+    padding-top: cross-media(60px, $xxl-breakpoint, calc(60px * $xxl-scale));
 
     & + & {
-      padding-top: cross-media(100px, 3840px, calc(100px * $xxl-scale));
+      padding-top: cross-media(
+        100px,
+        $xxl-breakpoint,
+        calc(100px * $xxl-scale)
+      );
     }
 
     &__subtitle,
     &__name {
-      padding-left: cross-media(53px, 3840px, calc(53px * $xxl-scale));
+      padding-left: cross-media(53px, $xxl-breakpoint, calc(53px * $xxl-scale));
     }
 
     &__subtitle {
-      font-size: cross-media(28px, 3840px, calc(28px * $xxl-scale));
+      font-size: cross-media(28px, $xxl-breakpoint, calc(28px * $xxl-scale));
     }
 
     &__note {
-      margin-top: cross-media(55px, 3840px, calc(55px * $xxl-scale));
-      padding-inline: cross-media(51px, 3840px, calc(51px * $xxl-scale));
+      margin-top: cross-media(55px, $xxl-breakpoint, calc(55px * $xxl-scale));
+      padding-inline: cross-media(
+        51px,
+        $xxl-breakpoint,
+        calc(51px * $xxl-scale)
+      );
     }
 
     &__buttons {
-      column-gap: cross-media(42px, 3840px, calc(42px * $xxl-scale));
-      margin-top: cross-media(30px, 3840px, calc(30px * $xxl-scale));
+      column-gap: cross-media(42px, $xxl-breakpoint, calc(42px * $xxl-scale));
+      margin-top: cross-media(30px, $xxl-breakpoint, calc(30px * $xxl-scale));
     }
   }
 }
@@ -306,40 +322,52 @@ $products-green: #1ada81;
   @include view(xxl) {
     & th,
     & td {
-      padding-inline: cross-media(20px, 3840px, calc(20px * $xxl-scale));
+      padding-inline: cross-media(
+        20px,
+        $xxl-breakpoint,
+        calc(20px * $xxl-scale)
+      );
     }
 
     & th {
-      height: cross-media(65px, 3840px, calc(65px * $xxl-scale));
-      font-size: cross-media(22px, 3840px, calc(22px * $xxl-scale));
+      height: cross-media(65px, $xxl-breakpoint, calc(65px * $xxl-scale));
+      font-size: cross-media(22px, $xxl-breakpoint, calc(22px * $xxl-scale));
     }
 
     &--specs {
       & th:first-child,
       & td:first-child {
-        width: cross-media(183px, 3840px, calc(183px * $xxl-scale));
-        padding-left: cross-media(53px, 3840px, calc(53px * $xxl-scale));
+        width: cross-media(183px, $xxl-breakpoint, calc(183px * $xxl-scale));
+        padding-left: cross-media(
+          53px,
+          $xxl-breakpoint,
+          calc(53px * $xxl-scale)
+        );
       }
 
       & td {
-        height: cross-media(64px, 3840px, calc(64px * $xxl-scale));
-        font-size: cross-media(18px, 3840px, calc(18px * $xxl-scale));
+        height: cross-media(64px, $xxl-breakpoint, calc(64px * $xxl-scale));
+        font-size: cross-media(18px, $xxl-breakpoint, calc(18px * $xxl-scale));
       }
 
       & td:first-child {
-        font-size: cross-media(22px, 3840px, calc(22px * $xxl-scale));
+        font-size: cross-media(22px, $xxl-breakpoint, calc(22px * $xxl-scale));
       }
     }
 
     &--applications {
       & th:first-child,
       & td:first-child {
-        padding-left: cross-media(53px, 3840px, calc(53px * $xxl-scale));
+        padding-left: cross-media(
+          53px,
+          $xxl-breakpoint,
+          calc(53px * $xxl-scale)
+        );
       }
 
       & td {
-        height: cross-media(53px, 3840px, calc(53px * $xxl-scale));
-        font-size: cross-media(22px, 3840px, calc(22px * $xxl-scale));
+        height: cross-media(53px, $xxl-breakpoint, calc(53px * $xxl-scale));
+        font-size: cross-media(22px, $xxl-breakpoint, calc(22px * $xxl-scale));
       }
     }
   }

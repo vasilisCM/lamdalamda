@@ -23,14 +23,18 @@
   }
 
   @include view(xxl) {
-    padding-block: cross-media(56px, 3840px, calc(56px * $xxl-scale));
+    padding-block: cross-media(56px, $xxl-breakpoint, calc(56px * $xxl-scale));
   }
 
   &--sticky {
     padding-block: cross-media(16px, $box, 24px);
 
     @include view(xxl) {
-      padding-block: cross-media(24px, 3840px, calc(24px * $xxl-scale));
+      padding-block: cross-media(
+        24px,
+        $xxl-breakpoint,
+        calc(24px * $xxl-scale)
+      );
     }
 
     &:before {
@@ -52,7 +56,7 @@
       width: cross-media(150px, $box, 264px);
 
       @include view(xxl) {
-        width: cross-media(264px, 3840px, calc(264px * $xxl-scale));
+        width: cross-media(264px, $xxl-breakpoint, calc(264px * $xxl-scale));
       }
     }
   }
@@ -85,7 +89,7 @@
     }
 
     @include view(xxl) {
-      font-size: cross-media(16px, 3840px, calc(16px * $xxl-scale));
+      font-size: cross-media(16px, $xxl-breakpoint, calc(16px * $xxl-scale));
     }
 
     & li + li:before {
@@ -158,7 +162,7 @@
       font-size: cross-media(14px, $box, 16px);
 
       @include view(xxl) {
-        font-size: cross-media(16px, 3840px, calc(16px * $xxl-scale));
+        font-size: cross-media(16px, $xxl-breakpoint, calc(16px * $xxl-scale));
       }
 
       @include view(md-max) {
@@ -750,8 +754,8 @@
   padding-block: cross-media(48px, $box, 95px) cross-media(24px, $box, 36px);
 
   @include view(xxl) {
-    padding-block: cross-media(95px, 3840px, calc(95px * $xxl-scale))
-      cross-media(36px, 3840px, calc(36px * $xxl-scale));
+    padding-block: cross-media(95px, $xxl-breakpoint, calc(95px * $xxl-scale))
+      cross-media(36px, $xxl-breakpoint, calc(36px * $xxl-scale));
   }
 
   &__container {
@@ -760,7 +764,7 @@
     gap: cross-media(32px, $box, 60px);
 
     @include view(xxl) {
-      gap: cross-media(60px, 3840px, calc(60px * $xxl-scale));
+      gap: cross-media(60px, $xxl-breakpoint, calc(60px * $xxl-scale));
     }
 
     @include view(md-max) {
@@ -778,7 +782,7 @@
     }
 
     @include view(xxl) {
-      gap: cross-media(50px, 3840px, calc(50px * $xxl-scale));
+      gap: cross-media(50px, $xxl-breakpoint, calc(50px * $xxl-scale));
     }
   }
 
@@ -788,7 +792,7 @@
       width: cross-media(150px, $box, 264px);
 
       @include view(xxl) {
-        width: cross-media(264px, 3840px, calc(264px * $xxl-scale));
+        width: cross-media(264px, $xxl-breakpoint, calc(264px * $xxl-scale));
       }
     }
   }
@@ -802,7 +806,7 @@
     line-height: 1.85;
 
     @include view(xxl) {
-      font-size: cross-media(18px, 3840px, calc(18px * $xxl-scale));
+      font-size: cross-media(18px, $xxl-breakpoint, calc(18px * $xxl-scale));
     }
   }
 
@@ -824,7 +828,7 @@
     line-height: 1.6;
 
     @include view(xxl) {
-      font-size: cross-media(18px, 3840px, calc(18px * $xxl-scale));
+      font-size: cross-media(18px, $xxl-breakpoint, calc(18px * $xxl-scale));
     }
   }
 
@@ -861,14 +865,16 @@
       width: cross-media(28px, $box, 43px);
 
       @include view(xxl) {
-        width: cross-media(43px, 3840px, calc(43px * $xxl-scale));
+        width: cross-media(43px, $xxl-breakpoint, calc(43px * $xxl-scale));
       }
     }
   }
 
   // Links: colour on hover
   & a {
-    transition: color 500ms ease-in-out, opacity 500ms ease-in-out;
+    transition:
+      color 500ms ease-in-out,
+      opacity 500ms ease-in-out;
 
     @media (hover: hover) {
       &:hover {
@@ -895,7 +901,7 @@
     }
 
     @include view(xxl) {
-      margin-top: cross-media(110px, 3840px, calc(110px * $xxl-scale));
+      margin-top: cross-media(110px, $xxl-breakpoint, calc(110px * $xxl-scale));
     }
   }
 

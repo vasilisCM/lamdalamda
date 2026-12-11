@@ -3,7 +3,7 @@
   font-size: cross-media(40px, $box, 70px);
 
   @include view(xxl) {
-    font-size: cross-media(70px, 3840px, calc(70px * $xxl-scale));
+    font-size: cross-media(70px, $xxl-breakpoint, calc(70px * $xxl-scale));
   }
 }
 
@@ -12,7 +12,7 @@ h1,
   font-size: cross-media(28px, $box, 50px);
 
   @include view(xxl) {
-    font-size: cross-media(50px, 3840px, calc(50px * $xxl-scale));
+    font-size: cross-media(50px, $xxl-breakpoint, calc(50px * $xxl-scale));
   }
 }
 
@@ -21,7 +21,7 @@ h2,
   font-size: cross-media(26px, $box, 36px);
 
   @include view(xxl) {
-    font-size: cross-media(36px, 3840px, calc(36px * $xxl-scale));
+    font-size: cross-media(36px, $xxl-breakpoint, calc(36px * $xxl-scale));
   }
 }
 
@@ -30,7 +30,7 @@ h2,
 //   font-size: cross-media(??px, $box, ??px);
 //
 //   @include view(xxl) {
-//     font-size: cross-media(??px, 3840px, calc(??px * $xxl-scale));
+//     font-size: cross-media(??px, $xxl-breakpoint, calc(??px * $xxl-scale));
 //   }
 // }
 
@@ -39,7 +39,7 @@ h2,
 //   font-size: cross-media(??px, $box, ??px);
 //
 //   @include view(xxl) {
-//     font-size: cross-media(??px, 3840px, calc(??px * $xxl-scale));
+//     font-size: cross-media(??px, $xxl-breakpoint, calc(??px * $xxl-scale));
 //   }
 // }
 
@@ -48,7 +48,7 @@ h2,
   font-size: cross-media(20px, $box, 30px);
 
   @include view(xxl) {
-    font-size: cross-media(30px, 3840px, calc(30px * $xxl-scale));
+    font-size: cross-media(30px, $xxl-breakpoint, calc(30px * $xxl-scale));
   }
 }
 
@@ -56,7 +56,7 @@ h2,
   font-size: cross-media(18px, $box, 22px);
 
   @include view(xxl) {
-    font-size: cross-media(22px, 3840px, calc(22px * $xxl-scale));
+    font-size: cross-media(22px, $xxl-breakpoint, calc(22px * $xxl-scale));
   }
 }
 
@@ -65,7 +65,7 @@ p,
   font-size: cross-media(16px, $box, 20px);
 
   @include view(xxl) {
-    font-size: cross-media(20px, 3840px, calc(20px * $xxl-scale));
+    font-size: cross-media(20px, $xxl-breakpoint, calc(20px * $xxl-scale));
   }
 }
 
@@ -73,7 +73,7 @@ p,
   font-size: cross-media(14px, $box, 18px);
 
   @include view(xxl) {
-    font-size: cross-media(18px, 3840px, calc(18px * $xxl-scale));
+    font-size: cross-media(18px, $xxl-breakpoint, calc(18px * $xxl-scale));
   }
 }
 
@@ -81,7 +81,7 @@ p,
   font-size: cross-media(12px, $box, 14px);
 
   @include view(xxl) {
-    font-size: cross-media(14px, 3840px, calc(14px * $xxl-scale));
+    font-size: cross-media(14px, $xxl-breakpoint, calc(14px * $xxl-scale));
   }
 }
 
@@ -89,6 +89,6 @@ p,
   font-size: 11px;
 
   @include view(xxl) {
-    font-size: cross-media(11px, 3840px, calc(11px * $xxl-scale));
+    font-size: cross-media(11px, $xxl-breakpoint, calc(11px * $xxl-scale));
   }
 }

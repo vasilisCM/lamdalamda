@@ -14,8 +14,12 @@
   }
 
   @include view(xxl) {
-    padding-top: cross-media(355px, 3840px, calc(355px * $xxl-scale));
-    padding-bottom: cross-media(156px, 3840px, calc(156px * $xxl-scale));
+    padding-top: cross-media(355px, $xxl-breakpoint, calc(355px * $xxl-scale));
+    padding-bottom: cross-media(
+      156px,
+      $xxl-breakpoint,
+      calc(156px * $xxl-scale)
+    );
   }
 
   // Dark fade at the top of the photo so the white logo and menu stay readable
@@ -33,7 +37,7 @@
     pointer-events: none;
 
     @include view(xxl) {
-      height: cross-media(340px, 3840px, calc(340px * $xxl-scale));
+      height: cross-media(340px, $xxl-breakpoint, calc(340px * $xxl-scale));
     }
   }
 
@@ -114,21 +118,25 @@
 
   @include view(xxl) {
     &__cards {
-      column-gap: cross-media(62px, 3840px, calc(62px * $xxl-scale));
-      margin-top: cross-media(22px, 3840px, calc(22px * $xxl-scale));
-      margin-inline: cross-media(69px, 3840px, calc(69px * $xxl-scale));
+      column-gap: cross-media(62px, $xxl-breakpoint, calc(62px * $xxl-scale));
+      margin-top: cross-media(22px, $xxl-breakpoint, calc(22px * $xxl-scale));
+      margin-inline: cross-media(
+        69px,
+        $xxl-breakpoint,
+        calc(69px * $xxl-scale)
+      );
     }
 
     &__card--form {
-      padding: cross-media(72px, 3840px, calc(72px * $xxl-scale))
-        cross-media(131px, 3840px, calc(131px * $xxl-scale))
-        cross-media(139px, 3840px, calc(139px * $xxl-scale));
+      padding: cross-media(72px, $xxl-breakpoint, calc(72px * $xxl-scale))
+        cross-media(131px, $xxl-breakpoint, calc(131px * $xxl-scale))
+        cross-media(139px, $xxl-breakpoint, calc(139px * $xxl-scale));
     }
 
     &__card--info {
-      margin-top: cross-media(505px, 3840px, calc(505px * $xxl-scale));
-      padding: cross-media(10px, 3840px, calc(10px * $xxl-scale))
-        cross-media(11px, 3840px, calc(11px * $xxl-scale)) 0;
+      margin-top: cross-media(505px, $xxl-breakpoint, calc(505px * $xxl-scale));
+      padding: cross-media(10px, $xxl-breakpoint, calc(10px * $xxl-scale))
+        cross-media(11px, $xxl-breakpoint, calc(11px * $xxl-scale)) 0;
     }
 
     &__text {
@@ -136,9 +144,9 @@
     }
 
     &__info {
-      padding: cross-media(12px, 3840px, calc(12px * $xxl-scale))
-        cross-media(34px, 3840px, calc(34px * $xxl-scale))
-        cross-media(71px, 3840px, calc(71px * $xxl-scale));
+      padding: cross-media(12px, $xxl-breakpoint, calc(12px * $xxl-scale))
+        cross-media(34px, $xxl-breakpoint, calc(34px * $xxl-scale))
+        cross-media(71px, $xxl-breakpoint, calc(71px * $xxl-scale));
     }
   }
 }
@@ -324,7 +332,9 @@
       font-size: cross-media(16px, $box, 18px);
       letter-spacing: 0.06em;
       cursor: pointer;
-      transition: color 500ms ease-in-out, box-shadow 500ms ease-in-out;
+      transition:
+        color 500ms ease-in-out,
+        box-shadow 500ms ease-in-out;
 
       &:hover {
         box-shadow: inset 0 0 0 200px rgba($white, 0);
@@ -353,29 +363,37 @@
 
   @include view(xxl) {
     max-width: calc(656px * $xxl-scale);
-    margin-top: cross-media(54px, 3840px, calc(54px * $xxl-scale));
-    font-size: cross-media(19px, 3840px, calc(19px * $xxl-scale));
+    margin-top: cross-media(54px, $xxl-breakpoint, calc(54px * $xxl-scale));
+    font-size: cross-media(19px, $xxl-breakpoint, calc(19px * $xxl-scale));
 
     & .nf-field-container {
-      margin-bottom: cross-media(54px, 3840px, calc(54px * $xxl-scale));
+      margin-bottom: cross-media(
+        54px,
+        $xxl-breakpoint,
+        calc(54px * $xxl-scale)
+      );
     }
 
     & .nf-field-element {
       & input:not([type="checkbox"]):not([type="submit"]):not([type="button"]) {
-        height: cross-media(50px, 3840px, calc(50px * $xxl-scale));
-        padding-inline: cross-media(23px, 3840px, calc(23px * $xxl-scale));
+        height: cross-media(50px, $xxl-breakpoint, calc(50px * $xxl-scale));
+        padding-inline: cross-media(
+          23px,
+          $xxl-breakpoint,
+          calc(23px * $xxl-scale)
+        );
       }
 
       & textarea {
-        height: cross-media(170px, 3840px, calc(170px * $xxl-scale));
+        height: cross-media(170px, $xxl-breakpoint, calc(170px * $xxl-scale));
       }
     }
 
     & .submit-container input[type="submit"],
     & .submit-container input[type="button"] {
-      min-width: cross-media(287px, 3840px, calc(287px * $xxl-scale));
-      height: cross-media(68px, 3840px, calc(68px * $xxl-scale));
-      font-size: cross-media(18px, 3840px, calc(18px * $xxl-scale));
+      min-width: cross-media(287px, $xxl-breakpoint, calc(287px * $xxl-scale));
+      height: cross-media(68px, $xxl-breakpoint, calc(68px * $xxl-scale));
+      font-size: cross-media(18px, $xxl-breakpoint, calc(18px * $xxl-scale));
     }
   }
 }

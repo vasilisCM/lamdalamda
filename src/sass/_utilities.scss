@@ -63,7 +63,9 @@
   }
 
   @include view(xxl) {
-    margin-left: calc((100vw - cross-media($box, 3840px, $box-4k)) / 2);
+    margin-left: calc(
+      (100vw - cross-media($box, $xxl-breakpoint, $box-4k)) / 2
+    );
   }
 }
 
@@ -73,7 +75,9 @@
   }
 
   @include view(xxl) {
-    margin-right: calc((100vw - cross-media($box, 3840px, $box-4k)) / 2);
+    margin-right: calc(
+      (100vw - cross-media($box, $xxl-breakpoint, $box-4k)) / 2
+    );
   }
 }
 
@@ -88,15 +92,15 @@
 .bottom-padding {
   padding-bottom: cross-media(40px, $box, 80px);
   @include view(xxl) {
-    padding-bottom: cross-media(80px, 3840px, calc(80px * $xxl-scale));
+    padding-bottom: cross-media(80px, $xxl-breakpoint, calc(80px * $xxl-scale));
   }
 }
 
 .first-section {
   padding-block: cross-media(150px, $box, 200px) cross-media(75px, $box, 100px);
   @include view(xxl) {
-    padding-block: cross-media(200px, 3840px, calc(200px * $xxl-scale))
-      cross-media(100px, 3840px, calc(100px * $xxl-scale));
+    padding-block: cross-media(200px, $xxl-breakpoint, calc(200px * $xxl-scale))
+      cross-media(100px, $xxl-breakpoint, calc(100px * $xxl-scale));
   }
 }
 
@@ -121,7 +125,11 @@
 .last-section {
   padding-bottom: cross-media(150px, $box, 200px);
   @include view(xxl) {
-    padding-bottom: cross-media(200px, 3840px, calc(200px * $xxl-scale));
+    padding-bottom: cross-media(
+      200px,
+      $xxl-breakpoint,
+      calc(200px * $xxl-scale)
+    );
   }
 }
 

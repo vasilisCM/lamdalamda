@@ -163,7 +163,7 @@ html.lenis {
 }
 @media only screen and (min-width: 1921px) {
   .heading-l, .hero-company .page-hero__heading {
-    font-size: clamp(70px, 2.3697916667vw, 91px);
+    font-size: clamp(70px, 3.0333333333vw, 91px);
   }
 }
 
@@ -174,7 +174,7 @@ h1,
 @media only screen and (min-width: 1921px) {
   h1,
   .heading-ml {
-    font-size: clamp(50px, 1.6927083333vw, 65px);
+    font-size: clamp(50px, 2.1666666667vw, 65px);
   }
 }
 
@@ -185,7 +185,7 @@ h2,
 @media only screen and (min-width: 1921px) {
   h2,
   .heading {
-    font-size: clamp(36px, 1.21875vw, 46.8px);
+    font-size: clamp(36px, 1.56vw, 46.8px);
   }
 }
 
@@ -194,7 +194,7 @@ h2,
 }
 @media only screen and (min-width: 1921px) {
   .text-l {
-    font-size: clamp(30px, 1.015625vw, 39px);
+    font-size: clamp(30px, 1.3vw, 39px);
   }
 }
 
@@ -203,7 +203,7 @@ h2,
 }
 @media only screen and (min-width: 1921px) {
   .text-ml, .hero-products .page-hero__text {
-    font-size: clamp(22px, 0.7447916667vw, 28.6px);
+    font-size: clamp(22px, 0.9533333333vw, 28.6px);
   }
 }
 
@@ -214,7 +214,7 @@ p,
 @media only screen and (min-width: 1921px) {
   p,
   .text {
-    font-size: clamp(20px, 0.6770833333vw, 26px);
+    font-size: clamp(20px, 0.8666666667vw, 26px);
   }
 }
 
@@ -223,7 +223,7 @@ p,
 }
 @media only screen and (min-width: 1921px) {
   .button {
-    font-size: clamp(18px, 0.609375vw, 23.4px);
+    font-size: clamp(18px, 0.78vw, 23.4px);
   }
 }
 
@@ -232,7 +232,7 @@ p,
 }
 @media only screen and (min-width: 1921px) {
   .text-ms {
-    font-size: clamp(14px, 0.4739583333vw, 18.2px);
+    font-size: clamp(14px, 0.6066666667vw, 18.2px);
   }
 }
 
@@ -241,7 +241,7 @@ p,
 }
 @media only screen and (min-width: 1921px) {
   .text-s {
-    font-size: clamp(11px, 0.3723958333vw, 14.3px);
+    font-size: clamp(11px, 0.4766666667vw, 14.3px);
   }
 }
 
@@ -345,7 +345,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .push-left {
-    margin-left: calc((100vw - clamp(1552px, 80.8333333333vw, 3104px)) / 2);
+    margin-left: calc((100vw - clamp(1552px, 103.4666666667vw, 3104px)) / 2);
   }
 }
 
@@ -356,7 +356,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .push-right {
-    margin-right: calc((100vw - clamp(1552px, 80.8333333333vw, 3104px)) / 2);
+    margin-right: calc((100vw - clamp(1552px, 103.4666666667vw, 3104px)) / 2);
   }
 }
 
@@ -373,7 +373,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .bottom-padding {
-    padding-bottom: clamp(80px, 2.7083333333vw, 104px);
+    padding-bottom: clamp(80px, 3.4666666667vw, 104px);
   }
 }
 
@@ -382,7 +382,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .first-section {
-    padding-block: clamp(200px, 6.7708333333vw, 260px) clamp(100px, 3.3854166667vw, 130px);
+    padding-block: clamp(200px, 8.6666666667vw, 260px) clamp(100px, 4.3333333333vw, 130px);
   }
 }
 
@@ -409,7 +409,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .last-section {
-    padding-bottom: clamp(200px, 6.7708333333vw, 260px);
+    padding-bottom: clamp(200px, 8.6666666667vw, 260px);
   }
 }
 
@@ -669,7 +669,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .header {
-    padding-block: clamp(56px, 1.8958333333vw, 72.8px);
+    padding-block: clamp(56px, 2.4266666667vw, 72.8px);
   }
 }
 .header--sticky {
@@ -677,7 +677,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .header--sticky {
-    padding-block: clamp(24px, 0.8125vw, 31.2px);
+    padding-block: clamp(24px, 1.04vw, 31.2px);
   }
 }
 .header--sticky:before {
@@ -699,7 +699,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .header__container img {
-    width: clamp(264px, 8.9375vw, 343.2px);
+    width: clamp(264px, 11.44vw, 343.2px);
   }
 }
 .header__logo-container {
@@ -742,7 +742,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .main-menu__languages {
-    font-size: clamp(16px, 0.5416666667vw, 20.8px);
+    font-size: clamp(16px, 0.6933333333vw, 20.8px);
   }
 }
 .main-menu__languages li + li:before {
@@ -811,7 +811,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .main-menu__list a {
-    font-size: clamp(16px, 0.5416666667vw, 20.8px);
+    font-size: clamp(16px, 0.6933333333vw, 20.8px);
   }
 }
 @media only screen and (max-width: 1024px) {
@@ -1300,7 +1300,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .footer {
-    padding-block: clamp(95px, 3.2161458333vw, 123.5px) clamp(36px, 1.21875vw, 46.8px);
+    padding-block: clamp(95px, 4.1166666667vw, 123.5px) clamp(36px, 1.56vw, 46.8px);
   }
 }
 .footer__container {
@@ -1310,7 +1310,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .footer__container {
-    gap: clamp(60px, 2.03125vw, 78px);
+    gap: clamp(60px, 2.6vw, 78px);
   }
 }
 @media only screen and (max-width: 1024px) {
@@ -1330,7 +1330,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .footer__brand {
-    gap: clamp(50px, 1.6927083333vw, 65px);
+    gap: clamp(50px, 2.1666666667vw, 65px);
   }
 }
 .footer__logo-container img {
@@ -1339,7 +1339,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .footer__logo-container img {
-    width: clamp(264px, 8.9375vw, 343.2px);
+    width: clamp(264px, 11.44vw, 343.2px);
   }
 }
 .footer__slogan {
@@ -1351,7 +1351,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .footer__menu {
-    font-size: clamp(18px, 0.609375vw, 23.4px);
+    font-size: clamp(18px, 0.78vw, 23.4px);
   }
 }
 .footer__contact {
@@ -1373,7 +1373,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .footer__contact-list {
-    font-size: clamp(18px, 0.609375vw, 23.4px);
+    font-size: clamp(18px, 0.78vw, 23.4px);
   }
 }
 .footer__contact-item {
@@ -1408,7 +1408,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .footer__social-list img {
-    width: clamp(43px, 1.4557291667vw, 55.9px);
+    width: clamp(43px, 1.8633333333vw, 55.9px);
   }
 }
 .footer a {
@@ -1437,7 +1437,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .footer__bottom {
-    margin-top: clamp(110px, 3.7239583333vw, 143px);
+    margin-top: clamp(110px, 4.7666666667vw, 143px);
   }
 }
 .footer__legal {
@@ -1522,8 +1522,8 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .button {
-    min-width: clamp(285px, 9.6484375vw, 370.5px);
-    height: clamp(68px, 2.3020833333vw, 88.4px);
+    min-width: clamp(285px, 12.35vw, 370.5px);
+    height: clamp(68px, 2.9466666667vw, 88.4px);
   }
 }
 .button:before {
@@ -1764,8 +1764,8 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .panel {
-    margin-inline: clamp(69px, 2.3359375vw, 89.7px);
-    padding-block: clamp(101px, 3.4192708333vw, 131.3px) clamp(120px, 4.0625vw, 156px);
+    margin-inline: clamp(69px, 2.99vw, 89.7px);
+    padding-block: clamp(101px, 4.3766666667vw, 131.3px) clamp(120px, 5.2vw, 156px);
   }
 }
 .panel--light {
@@ -1797,7 +1797,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .page-hero {
-    min-height: clamp(980px, 33.1770833333vw, 1274px);
+    min-height: clamp(980px, 42.4666666667vw, 1274px);
   }
 }
 .page-hero__container {
@@ -1842,7 +1842,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .post-card__title {
-    margin-top: clamp(43px, 1.4557291667vw, 55.9px);
+    margin-top: clamp(43px, 1.8633333333vw, 55.9px);
   }
 }
 .post-card__body {
@@ -1880,7 +1880,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .posts-news__grid {
-    gap: clamp(94px, 3.1822916667vw, 122.2px) clamp(154px, 5.2135416667vw, 200.2px);
+    gap: clamp(94px, 4.0733333333vw, 122.2px) clamp(154px, 6.6733333333vw, 200.2px);
   }
 }
 .posts-news__pagination {
@@ -1973,7 +1973,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .plain-text-hero {
-    padding-block: clamp(230px, 7.7864583333vw, 299px) clamp(80px, 2.7083333333vw, 104px);
+    padding-block: clamp(230px, 9.9666666667vw, 299px) clamp(80px, 3.4666666667vw, 104px);
   }
 }
 .plain-text-hero__heading {
@@ -2057,7 +2057,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .not-found__code {
-    font-size: clamp(240px, 8.125vw, 312px);
+    font-size: clamp(240px, 10.4vw, 312px);
   }
 }
 .not-found__heading {
@@ -2094,7 +2094,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .responsibility-bar, .sectors-bar, .company-bar, .sectors-home__intro, .about-home__list-item {
-    padding-left: clamp(42px, 1.421875vw, 54.6px);
+    padding-left: clamp(42px, 1.82vw, 54.6px);
   }
 }
 .responsibility-bar:before, .sectors-bar:before, .company-bar:before, .sectors-home__intro:before, .about-home__list-item:before {
@@ -2113,7 +2113,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .network-company, .news-home, .sectors-home, .about-home {
-    margin-inline: clamp(69px, 2.3359375vw, 89.7px);
+    margin-inline: clamp(69px, 2.99vw, 89.7px);
   }
 }
 
@@ -2122,7 +2122,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .sectors-home, .about-home {
-    padding-block: clamp(100px, 3.3854166667vw, 130px) clamp(136px, 4.6041666667vw, 176.8px);
+    padding-block: clamp(100px, 4.3333333333vw, 130px) clamp(136px, 5.8933333333vw, 176.8px);
   }
 }
 
@@ -2206,7 +2206,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .about-home__container {
-    gap: clamp(116px, 3.9270833333vw, 150.8px);
+    gap: clamp(116px, 5.0266666667vw, 150.8px);
   }
 }
 .about-home__col {
@@ -2239,8 +2239,8 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .about-home__list {
-    gap: clamp(26px, 0.8802083333vw, 33.8px);
-    margin-top: clamp(35px, 1.1848958333vw, 45.5px);
+    gap: clamp(26px, 1.1266666667vw, 33.8px);
+    margin-top: clamp(35px, 1.5166666667vw, 45.5px);
   }
 }
 .about-home__image {
@@ -2267,8 +2267,8 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .about-home__text {
-    margin-top: clamp(71px, 2.4036458333vw, 92.3px);
-    margin-bottom: clamp(48px, 1.625vw, 62.4px);
+    margin-top: clamp(71px, 3.0766666667vw, 92.3px);
+    margin-bottom: clamp(48px, 2.08vw, 62.4px);
   }
 }
 .about-home__text p {
@@ -2287,7 +2287,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .about-home__image-2 {
-    margin-top: clamp(61px, 2.0651041667vw, 79.3px);
+    margin-top: clamp(61px, 2.6433333333vw, 79.3px);
   }
 }
 .about-home__button {
@@ -2318,7 +2318,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .sectors-home__container {
-    column-gap: clamp(163px, 5.5182291667vw, 211.9px);
+    column-gap: clamp(163px, 7.0633333333vw, 211.9px);
   }
 }
 .sectors-home__col {
@@ -2342,7 +2342,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .sectors-home__intro {
-    margin-top: clamp(35px, 1.1848958333vw, 45.5px);
+    margin-top: clamp(35px, 1.5166666667vw, 45.5px);
   }
 }
 .sectors-home__image {
@@ -2351,7 +2351,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .sectors-home__image {
-    margin-top: clamp(58px, 1.9635416667vw, 75.4px);
+    margin-top: clamp(58px, 2.5133333333vw, 75.4px);
   }
 }
 .sectors-home__list {
@@ -2361,13 +2361,12 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .sectors-home__list {
-    gap: clamp(109px, 3.6901041667vw, 141.7px) clamp(43px, 1.4557291667vw, 55.9px);
+    gap: clamp(109px, 4.7233333333vw, 141.7px) clamp(43px, 1.8633333333vw, 55.9px);
   }
 }
 .sectors-home__card {
   display: flex;
   flex-direction: column;
-  aspect-ratio: 322/368;
   padding: clamp(6px, 0.7731958763vw, 12px) 10.9% clamp(14px, 1.5463917526vw, 24px) 11.2%;
 }
 .sectors-home__card-image img {
@@ -2382,7 +2381,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .sectors-home__card-label {
-    font-size: clamp(20px, 0.6770833333vw, 26px);
+    font-size: clamp(20px, 0.8666666667vw, 26px);
   }
 }
 .sectors-home__button {
@@ -2392,7 +2391,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .sectors-home__button {
-    margin-top: clamp(85px, 2.8776041667vw, 110.5px);
+    margin-top: clamp(85px, 3.6833333333vw, 110.5px);
   }
 }
 
@@ -2401,7 +2400,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .news-home {
-    padding-block: clamp(53px, 1.7942708333vw, 68.9px) clamp(82px, 2.7760416667vw, 106.6px);
+    padding-block: clamp(53px, 2.2966666667vw, 68.9px) clamp(82px, 3.5533333333vw, 106.6px);
   }
 }
 .news-home__container {
@@ -2422,7 +2421,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .news-home__container {
-    padding-right: clamp(139px, 4.7057291667vw, 180.7px);
+    padding-right: clamp(139px, 6.0233333333vw, 180.7px);
   }
 }
 .news-home__image img {
@@ -2452,8 +2451,8 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .news-home__list {
-    gap: clamp(58px, 1.9635416667vw, 75.4px);
-    margin-top: clamp(46px, 1.5572916667vw, 59.8px);
+    gap: clamp(58px, 2.5133333333vw, 75.4px);
+    margin-top: clamp(46px, 1.9933333333vw, 59.8px);
   }
 }
 .news-home__item {
@@ -2508,7 +2507,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .news-home__button {
-    margin-top: clamp(109px, 3.6901041667vw, 141.7px);
+    margin-top: clamp(109px, 4.7233333333vw, 141.7px);
   }
 }
 
@@ -2564,22 +2563,22 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .who-company__container {
-    column-gap: clamp(60px, 2.03125vw, 78px);
+    column-gap: clamp(60px, 2.6vw, 78px);
   }
   .who-company__lead {
-    margin-top: clamp(32px, 1.0833333333vw, 41.6px);
+    margin-top: clamp(32px, 1.3866666667vw, 41.6px);
   }
   .who-company__list {
     max-width: 572px;
-    gap: clamp(25px, 0.8463541667vw, 32.5px);
-    margin-top: clamp(51px, 1.7265625vw, 66.3px);
+    gap: clamp(25px, 1.0833333333vw, 32.5px);
+    margin-top: clamp(51px, 2.21vw, 66.3px);
   }
   .who-company__text {
     max-width: 780px;
-    margin-top: clamp(49px, 1.6588541667vw, 63.7px);
+    margin-top: clamp(49px, 2.1233333333vw, 63.7px);
   }
   .who-company__images {
-    gap: clamp(40px, 1.3541666667vw, 52px);
+    gap: clamp(40px, 1.7333333333vw, 52px);
   }
 }
 
@@ -2639,13 +2638,13 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .vision-company__container {
-    column-gap: clamp(193px, 6.5338541667vw, 250.9px);
+    column-gap: clamp(193px, 8.3633333333vw, 250.9px);
   }
   .vision-company__text {
-    margin-top: clamp(30px, 1.015625vw, 39px);
+    margin-top: clamp(30px, 1.3vw, 39px);
   }
   .vision-company__heading-2 {
-    margin-top: clamp(62px, 2.0989583333vw, 80.6px);
+    margin-top: clamp(62px, 2.6866666667vw, 80.6px);
   }
 }
 
@@ -2709,18 +2708,18 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .values-company__list {
-    gap: clamp(190px, 6.4322916667vw, 247px) clamp(60px, 2.03125vw, 78px);
-    margin-top: clamp(107px, 3.6223958333vw, 139.1px);
+    gap: clamp(190px, 8.2333333333vw, 247px) clamp(60px, 2.6vw, 78px);
+    margin-top: clamp(107px, 4.6366666667vw, 139.1px);
   }
   .values-company__icon {
-    width: clamp(104px, 3.5208333333vw, 135.2px);
+    width: clamp(104px, 4.5066666667vw, 135.2px);
   }
   .values-company__body {
     max-width: 468px;
-    gap: clamp(23px, 0.7786458333vw, 29.9px);
+    gap: clamp(23px, 0.9966666667vw, 29.9px);
   }
   .values-company__title, .values-company__text {
-    padding-left: clamp(33px, 1.1171875vw, 42.9px);
+    padding-left: clamp(33px, 1.43vw, 42.9px);
   }
 }
 
@@ -2771,21 +2770,21 @@ h4 {
 @media only screen and (min-width: 1921px) {
   .strategy-company__text {
     max-width: 1092px;
-    margin-top: clamp(27px, 0.9140625vw, 35.1px);
+    margin-top: clamp(27px, 1.17vw, 35.1px);
   }
   .strategy-company__lead {
-    margin-top: clamp(48px, 1.625vw, 62.4px);
+    margin-top: clamp(48px, 2.08vw, 62.4px);
   }
   .strategy-company__list {
-    column-gap: clamp(36px, 1.21875vw, 46.8px);
-    margin-top: clamp(76px, 2.5729166667vw, 98.8px);
+    column-gap: clamp(36px, 1.56vw, 46.8px);
+    margin-top: clamp(76px, 3.2933333333vw, 98.8px);
   }
   .strategy-company__head {
-    gap: clamp(30px, 1.015625vw, 39px);
-    margin-bottom: calc(clamp(26px, 0.8802083333vw, 33.8px) * -1);
+    gap: clamp(30px, 1.3vw, 39px);
+    margin-bottom: calc(clamp(26px, 1.1266666667vw, 33.8px) * -1);
   }
   .strategy-company__number {
-    height: clamp(134px, 4.5364583333vw, 174.2px);
+    height: clamp(134px, 5.8066666667vw, 174.2px);
   }
   .strategy-company__item-text {
     max-width: 474.5px;
@@ -2849,19 +2848,19 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .network-company {
-    padding-block: clamp(88px, 2.9791666667vw, 114.4px) clamp(72px, 2.4375vw, 93.6px);
+    padding-block: clamp(88px, 3.8133333333vw, 114.4px) clamp(72px, 3.12vw, 93.6px);
   }
   .network-company__content {
     max-width: 897px;
-    gap: clamp(66px, 2.234375vw, 85.8px);
-    margin-top: clamp(34px, 1.1510416667vw, 44.2px);
+    gap: clamp(66px, 2.86vw, 85.8px);
+    margin-top: clamp(34px, 1.4733333333vw, 44.2px);
   }
   .network-company__block:first-child {
-    margin-left: calc(clamp(90px, 3.046875vw, 117px) * -1);
-    padding: clamp(33px, 1.1171875vw, 42.9px) clamp(45px, 1.5234375vw, 58.5px) 0 clamp(90px, 3.046875vw, 117px);
+    margin-left: calc(clamp(90px, 3.9vw, 117px) * -1);
+    padding: clamp(33px, 1.43vw, 42.9px) clamp(45px, 1.95vw, 58.5px) 0 clamp(90px, 3.9vw, 117px);
   }
   .network-company__text {
-    margin-top: clamp(25px, 0.8463541667vw, 32.5px);
+    margin-top: clamp(25px, 1.0833333333vw, 32.5px);
   }
 }
 
@@ -2920,18 +2919,18 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .list-products__heading {
-    padding-left: clamp(42px, 1.421875vw, 54.6px);
+    padding-left: clamp(42px, 1.82vw, 54.6px);
   }
   .list-products__list {
     gap: 14.3px;
-    margin-top: clamp(38px, 1.2864583333vw, 49.4px);
+    margin-top: clamp(38px, 1.6466666667vw, 49.4px);
   }
   .list-products__toggle {
-    min-height: clamp(80px, 2.7083333333vw, 104px);
-    padding-inline: clamp(50px, 1.6927083333vw, 65px) clamp(20px, 0.6770833333vw, 26px);
+    min-height: clamp(80px, 3.4666666667vw, 104px);
+    padding-inline: clamp(50px, 2.1666666667vw, 65px) clamp(20px, 0.8666666667vw, 26px);
   }
   .list-products__icon {
-    width: clamp(48px, 1.625vw, 62.4px);
+    width: clamp(48px, 2.08vw, 62.4px);
   }
 }
 
@@ -2984,24 +2983,24 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .product-group {
-    padding-top: clamp(60px, 2.03125vw, 78px);
+    padding-top: clamp(60px, 2.6vw, 78px);
   }
   .product-group + .product-group {
-    padding-top: clamp(100px, 3.3854166667vw, 130px);
+    padding-top: clamp(100px, 4.3333333333vw, 130px);
   }
   .product-group__subtitle, .product-group__name {
-    padding-left: clamp(53px, 1.7942708333vw, 68.9px);
+    padding-left: clamp(53px, 2.2966666667vw, 68.9px);
   }
   .product-group__subtitle {
-    font-size: clamp(28px, 0.9479166667vw, 36.4px);
+    font-size: clamp(28px, 1.2133333333vw, 36.4px);
   }
   .product-group__note {
-    margin-top: clamp(55px, 1.8619791667vw, 71.5px);
-    padding-inline: clamp(51px, 1.7265625vw, 66.3px);
+    margin-top: clamp(55px, 2.3833333333vw, 71.5px);
+    padding-inline: clamp(51px, 2.21vw, 66.3px);
   }
   .product-group__buttons {
-    column-gap: clamp(42px, 1.421875vw, 54.6px);
-    margin-top: clamp(30px, 1.015625vw, 39px);
+    column-gap: clamp(42px, 1.82vw, 54.6px);
+    margin-top: clamp(30px, 1.3vw, 39px);
   }
 }
 
@@ -3091,29 +3090,29 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .product-table th, .product-table td {
-    padding-inline: clamp(20px, 0.6770833333vw, 26px);
+    padding-inline: clamp(20px, 0.8666666667vw, 26px);
   }
   .product-table th {
-    height: clamp(65px, 2.2005208333vw, 84.5px);
-    font-size: clamp(22px, 0.7447916667vw, 28.6px);
+    height: clamp(65px, 2.8166666667vw, 84.5px);
+    font-size: clamp(22px, 0.9533333333vw, 28.6px);
   }
   .product-table--specs th:first-child, .product-table--specs td:first-child {
-    width: clamp(183px, 6.1953125vw, 237.9px);
-    padding-left: clamp(53px, 1.7942708333vw, 68.9px);
+    width: clamp(183px, 7.93vw, 237.9px);
+    padding-left: clamp(53px, 2.2966666667vw, 68.9px);
   }
   .product-table--specs td {
-    height: clamp(64px, 2.1666666667vw, 83.2px);
-    font-size: clamp(18px, 0.609375vw, 23.4px);
+    height: clamp(64px, 2.7733333333vw, 83.2px);
+    font-size: clamp(18px, 0.78vw, 23.4px);
   }
   .product-table--specs td:first-child {
-    font-size: clamp(22px, 0.7447916667vw, 28.6px);
+    font-size: clamp(22px, 0.9533333333vw, 28.6px);
   }
   .product-table--applications th:first-child, .product-table--applications td:first-child {
-    padding-left: clamp(53px, 1.7942708333vw, 68.9px);
+    padding-left: clamp(53px, 2.2966666667vw, 68.9px);
   }
   .product-table--applications td {
-    height: clamp(53px, 1.7942708333vw, 68.9px);
-    font-size: clamp(22px, 0.7447916667vw, 28.6px);
+    height: clamp(53px, 2.2966666667vw, 68.9px);
+    font-size: clamp(22px, 0.9533333333vw, 28.6px);
   }
 }
 
@@ -3122,7 +3121,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .sectors-bar {
-    padding-left: clamp(35px, 1.1848958333vw, 45.5px);
+    padding-left: clamp(35px, 1.5166666667vw, 45.5px);
   }
 }
 .sectors-bar:before {
@@ -3166,12 +3165,12 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .intro-sectors {
-    padding-bottom: clamp(140px, 4.7395833333vw, 182px);
+    padding-bottom: clamp(140px, 6.0666666667vw, 182px);
   }
   .intro-sectors__grid {
-    column-gap: clamp(36px, 1.21875vw, 46.8px);
-    row-gap: clamp(61px, 2.0651041667vw, 79.3px);
-    margin-top: clamp(30px, 1.015625vw, 39px);
+    column-gap: clamp(36px, 1.56vw, 46.8px);
+    row-gap: clamp(61px, 2.6433333333vw, 79.3px);
+    margin-top: clamp(30px, 1.3vw, 39px);
   }
 }
 
@@ -3291,44 +3290,44 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .intro-sectors__container + .sector-item, .sector-item + .sector-item {
-    margin-top: clamp(100px, 3.3854166667vw, 130px);
+    margin-top: clamp(100px, 4.3333333333vw, 130px);
   }
   .sector-item__banner {
-    min-height: clamp(178px, 6.0260416667vw, 231.4px);
+    min-height: clamp(178px, 7.7133333333vw, 231.4px);
   }
   .sector-item--right .sector-item__banner-image {
     left: calc((100% - clamp(1552px, 87.9466666667vw, 2638.4px)) / 2 + 40px);
   }
   .sector-item__title {
-    padding-left: clamp(156px, 5.28125vw, 202.8px);
+    padding-left: clamp(156px, 6.76vw, 202.8px);
   }
   .sector-item--right .sector-item__title {
-    padding-left: clamp(160px, 5.4166666667vw, 208px);
+    padding-left: clamp(160px, 6.9333333333vw, 208px);
   }
   .sector-item__intro {
-    column-gap: clamp(84px, 2.84375vw, 109.2px);
-    margin-top: clamp(42px, 1.421875vw, 54.6px);
+    column-gap: clamp(84px, 3.64vw, 109.2px);
+    margin-top: clamp(42px, 1.82vw, 54.6px);
   }
   .sector-item__text {
     max-width: 975px;
   }
   .sector-item__products {
-    margin-top: clamp(46px, 1.5572916667vw, 59.8px);
+    margin-top: clamp(46px, 1.9933333333vw, 59.8px);
   }
   .sector-item__products-label {
-    padding-left: clamp(42px, 1.421875vw, 54.6px);
+    padding-left: clamp(42px, 1.82vw, 54.6px);
   }
   .sector-item__list {
     grid-template-columns: repeat(3, minmax(0, 533px));
-    column-gap: clamp(102px, 3.453125vw, 132.6px);
-    row-gap: clamp(35px, 1.1848958333vw, 45.5px);
-    margin-top: clamp(35px, 1.1848958333vw, 45.5px);
-    padding-left: clamp(35px, 1.1848958333vw, 45.5px);
+    column-gap: clamp(102px, 4.42vw, 132.6px);
+    row-gap: clamp(35px, 1.5166666667vw, 45.5px);
+    margin-top: clamp(35px, 1.5166666667vw, 45.5px);
+    padding-left: clamp(35px, 1.5166666667vw, 45.5px);
   }
   .sector-item__product {
-    min-height: clamp(50px, 1.6927083333vw, 65px);
-    padding-inline: clamp(35px, 1.1848958333vw, 45.5px);
-    border-radius: clamp(25px, 0.8463541667vw, 32.5px);
+    min-height: clamp(50px, 2.1666666667vw, 65px);
+    padding-inline: clamp(35px, 1.5166666667vw, 45.5px);
+    border-radius: clamp(25px, 1.0833333333vw, 32.5px);
   }
 }
 
@@ -3337,7 +3336,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .responsibility-bar {
-    padding-left: clamp(35px, 1.1848958333vw, 45.5px);
+    padding-left: clamp(35px, 1.5166666667vw, 45.5px);
   }
 }
 .responsibility-bar:before {
@@ -3387,15 +3386,15 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .intro-responsibility {
-    column-gap: clamp(60px, 2.03125vw, 78px);
-    margin-bottom: clamp(61px, 2.0651041667vw, 79.3px);
+    column-gap: clamp(60px, 2.6vw, 78px);
+    margin-bottom: clamp(61px, 2.6433333333vw, 79.3px);
   }
   .intro-responsibility h2 {
     max-width: 1079px;
   }
   .intro-responsibility__text {
     max-width: 799.5px;
-    margin-top: clamp(38px, 1.2864583333vw, 49.4px);
+    margin-top: clamp(38px, 1.6466666667vw, 49.4px);
   }
 }
 
@@ -3486,26 +3485,26 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .block-responsibility__container {
-    padding-block: clamp(40px, 1.3541666667vw, 52px);
+    padding-block: clamp(40px, 1.7333333333vw, 52px);
   }
   .block-responsibility__text {
     max-width: 858px;
-    margin-top: clamp(30px, 1.015625vw, 39px);
+    margin-top: clamp(30px, 1.3vw, 39px);
   }
   .block-responsibility__items {
-    column-gap: clamp(24px, 0.8125vw, 31.2px);
+    column-gap: clamp(24px, 1.04vw, 31.2px);
     max-width: 988px;
-    margin-top: clamp(88px, 2.9791666667vw, 114.4px);
+    margin-top: clamp(88px, 3.8133333333vw, 114.4px);
   }
   .block-responsibility__item {
-    gap: clamp(28px, 0.9479166667vw, 36.4px);
+    gap: clamp(28px, 1.2133333333vw, 36.4px);
   }
   .block-responsibility__icon {
-    height: clamp(97px, 3.2838541667vw, 126.1px);
+    height: clamp(97px, 4.2033333333vw, 126.1px);
   }
   .block-responsibility__closing {
     max-width: 1055.6px;
-    margin-top: clamp(62px, 2.0989583333vw, 80.6px);
+    margin-top: clamp(62px, 2.6866666667vw, 80.6px);
   }
 }
 
@@ -3570,8 +3569,8 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .contact-page {
-    padding-top: clamp(355px, 12.0182291667vw, 461.5px);
-    padding-bottom: clamp(156px, 5.28125vw, 202.8px);
+    padding-top: clamp(355px, 15.3833333333vw, 461.5px);
+    padding-bottom: clamp(156px, 6.76vw, 202.8px);
   }
 }
 .contact-page:before {
@@ -3584,7 +3583,7 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .contact-page:before {
-    height: clamp(340px, 11.5104166667vw, 442px);
+    height: clamp(340px, 14.7333333333vw, 442px);
   }
 }
 .contact-page > * {
@@ -3653,22 +3652,22 @@ h4 {
 }
 @media only screen and (min-width: 1921px) {
   .contact-page__cards {
-    column-gap: clamp(62px, 2.0989583333vw, 80.6px);
-    margin-top: clamp(22px, 0.7447916667vw, 28.6px);
-    margin-inline: clamp(69px, 2.3359375vw, 89.7px);
+    column-gap: clamp(62px, 2.6866666667vw, 80.6px);
+    margin-top: clamp(22px, 0.9533333333vw, 28.6px);
+    margin-inline: clamp(69px, 2.99vw, 89.7px);
   }
   .contact-page__card--form {
-    padding: clamp(72px, 2.4375vw, 93.6px) clamp(131px, 4.4348958333vw, 170.3px) clamp(139px, 4.7057291667vw, 180.7px);
+    padding: clamp(72px, 3.12vw, 93.6px) clamp(131px, 5.6766666667vw, 170.3px) clamp(139px, 6.0233333333vw, 180.7px);
   }
   .contact-page__card--info {
-    margin-top: clamp(505px, 17.0963541667vw, 656.5px);
-    padding: clamp(10px, 0.3385416667vw, 13px) clamp(11px, 0.3723958333vw, 14.3px) 0;
+    margin-top: clamp(505px, 21.8833333333vw, 656.5px);
+    padding: clamp(10px, 0.4333333333vw, 13px) clamp(11px, 0.4766666667vw, 14.3px) 0;
   }
   .contact-page__text {
     max-width: 851.5px;
   }
   .contact-page__info {
-    padding: clamp(12px, 0.40625vw, 15.6px) clamp(34px, 1.1510416667vw, 44.2px) clamp(71px, 2.4036458333vw, 92.3px);
+    padding: clamp(12px, 0.52vw, 15.6px) clamp(34px, 1.4733333333vw, 44.2px) clamp(71px, 3.0766666667vw, 92.3px);
   }
 }
 
@@ -3833,22 +3832,24 @@ h4 {
 @media only screen and (min-width: 1921px) {
   .contact-form {
     max-width: 852.8px;
-    margin-top: clamp(54px, 1.828125vw, 70.2px);
-    font-size: clamp(19px, 0.6432291667vw, 24.7px);
+    margin-top: clamp(54px, 2.34vw, 70.2px);
+    font-size: clamp(19px, 0.8233333333vw, 24.7px);
   }
   .contact-form .nf-field-container {
-    margin-bottom: clamp(54px, 1.828125vw, 70.2px);
+    margin-bottom: clamp(54px, 2.34vw, 70.2px);
   }
   .contact-form .nf-field-element input:not([type=checkbox]):not([type=submit]):not([type=button]) {
-    height: clamp(50px, 1.6927083333vw, 65px);
-    padding-inline: clamp(23px, 0.7786458333vw, 29.9px);
+    height: clamp(50px, 2.1666666667vw, 65px);
+    padding-inline: clamp(23px, 0.9966666667vw, 29.9px);
   }
   .contact-form .nf-field-element textarea {
-    height: clamp(170px, 5.7552083333vw, 221px);
+    height: clamp(170px, 7.3666666667vw, 221px);
   }
   .contact-form .submit-container input[type=submit], .contact-form .submit-container input[type=button] {
-    min-width: clamp(287px, 9.7161458333vw, 373.1px);
-    height: clamp(68px, 2.3020833333vw, 88.4px);
-    font-size: clamp(18px, 0.609375vw, 23.4px);
+    min-width: clamp(287px, 12.4366666667vw, 373.1px);
+    height: clamp(68px, 2.9466666667vw, 88.4px);
+    font-size: clamp(18px, 0.78vw, 23.4px);
   }
 }
+
+/*# sourceMappingURL=main.css.map */

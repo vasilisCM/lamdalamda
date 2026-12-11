@@ -10,17 +10,14 @@
   margin-inline: cross-media(0px, $box, 69px);
   padding-block: cross-media(56px, $box, 101px) cross-media(56px, $box, 120px);
   background-color: #d6dbe0;
-  background-image: radial-gradient(
-      circle at 0% 0%,
-      $white 0%,
-      rgba($white, 0) 60%
-    ),
+  background-image:
+    radial-gradient(circle at 0% 0%, $white 0%, rgba($white, 0) 60%),
     radial-gradient(circle at 75% 100%, $white 0%, rgba($white, 0) 45%);
 
   @include view(xxl) {
-    margin-inline: cross-media(69px, 3840px, calc(69px * $xxl-scale));
-    padding-block: cross-media(101px, 3840px, calc(101px * $xxl-scale))
-      cross-media(120px, 3840px, calc(120px * $xxl-scale));
+    margin-inline: cross-media(69px, $xxl-breakpoint, calc(69px * $xxl-scale));
+    padding-block: cross-media(101px, $xxl-breakpoint, calc(101px * $xxl-scale))
+      cross-media(120px, $xxl-breakpoint, calc(120px * $xxl-scale));
   }
 
   &--light {
@@ -57,7 +54,7 @@
   }
 
   @include view(xxl) {
-    min-height: cross-media(980px, 3840px, calc(980px * $xxl-scale));
+    min-height: cross-media(980px, $xxl-breakpoint, calc(980px * $xxl-scale));
   }
 
   &__container {
@@ -110,7 +107,7 @@
     letter-spacing: 0.01em;
 
     @include view(xxl) {
-      margin-top: cross-media(43px, 3840px, calc(43px * $xxl-scale));
+      margin-top: cross-media(43px, $xxl-breakpoint, calc(43px * $xxl-scale));
     }
   }
 
@@ -152,8 +149,8 @@
     }
 
     @include view(xxl) {
-      gap: cross-media(94px, 3840px, calc(94px * $xxl-scale))
-        cross-media(154px, 3840px, calc(154px * $xxl-scale));
+      gap: cross-media(94px, $xxl-breakpoint, calc(94px * $xxl-scale))
+        cross-media(154px, $xxl-breakpoint, calc(154px * $xxl-scale));
     }
   }
 
@@ -266,7 +263,6 @@
     margin-left: -8px;
     transform: rotate(180deg);
   }
-
 }
 
 // Plain text pages (template "Απλό κείμενο": Privacy Policy, Terms of Use, …)
@@ -274,8 +270,8 @@
   padding-block: cross-media(128px, $box, 230px) cross-media(40px, $box, 80px);
 
   @include view(xxl) {
-    padding-block: cross-media(230px, 3840px, calc(230px * $xxl-scale))
-      cross-media(80px, 3840px, calc(80px * $xxl-scale));
+    padding-block: cross-media(230px, $xxl-breakpoint, calc(230px * $xxl-scale))
+      cross-media(80px, $xxl-breakpoint, calc(80px * $xxl-scale));
   }
 
   &__heading {
@@ -373,7 +369,7 @@
     color: transparent;
 
     @include view(xxl) {
-      font-size: cross-media(240px, 3840px, calc(240px * $xxl-scale));
+      font-size: cross-media(240px, $xxl-breakpoint, calc(240px * $xxl-scale));
     }
   }
 

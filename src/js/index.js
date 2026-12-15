@@ -4,9 +4,11 @@ import hamburgerMenu from "./global/hamburgerMenu.js";
 import backToTop from "./global/backToTop.js";
 import toggleSearchForm from "./global/toggleSearchForm.js";
 import textReveal from "./global/textReveal.js";
+import scrollReveal from "./global/scrollReveal.js";
 
 function global() {
   textReveal(".text-reveal");
+  scrollReveal();
   loader(".body", ".loader", ".loader__spinner");
   stickyHeader(".header", "header--sticky");
   hamburgerMenu(

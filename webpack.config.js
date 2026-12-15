@@ -10,7 +10,6 @@ module.exports = {
     single: path.resolve(__dirname, "src/js/pages/single.js"), // Single Post
 
     about: path.resolve(__dirname, "src/js/pages/about.js"), // About
-    company: path.resolve(__dirname, "src/js/pages/company.js"), // Company
     contact: path.resolve(__dirname, "src/js/pages/contact.js"), // Contact
     products: path.resolve(__dirname, "src/js/pages/products.js"), // Products
 

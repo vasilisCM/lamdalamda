@@ -2109,6 +2109,13 @@ h4 {
   width: 4px;
   border-radius: 2px;
   background-image: linear-gradient(96deg, #00c86b 0%, #008fde 90%);
+  transform: scaleY(var(--bar, 1));
+  transform-origin: top;
+}
+.responsibility-bar > .reveal-bar__inner, .sectors-bar > .reveal-bar__inner, .company-bar > .reveal-bar__inner, .sectors-home__intro > .reveal-bar__inner, .about-home__list-item > .reveal-bar__inner {
+  display: inherit;
+  flex-direction: inherit;
+  gap: inherit;
 }
 
 .network-company, .news-home, .sectors-home, .about-home {
@@ -2512,16 +2519,6 @@ h4 {
   .news-home__button {
     margin-top: clamp(109px, 4.7233333333vw, 141.7px);
   }
-}
-
-.company-bar:before {
-  transform: scaleY(var(--bar, 1));
-  transform-origin: top;
-}
-.company-bar__inner {
-  display: inherit;
-  flex-direction: inherit;
-  gap: inherit;
 }
 
 .company-image {

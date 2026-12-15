@@ -29,6 +29,16 @@
     width: 4px;
     border-radius: 2px;
     background-image: linear-gradient(96deg, $accent 0%, $primary 90%);
+    // Grows downwards on scroll (--bar is animated in src/js/global/scrollReveal.js)
+    transform: scaleY(var(--bar, 1));
+    transform-origin: top;
+  }
+
+  // Wrapper added by scrollReveal.js so the text can fade without the bar; keeps the parent's layout (e.g. text-container gap)
+  & > .reveal-bar__inner {
+    display: inherit;
+    flex-direction: inherit;
+    gap: inherit;
   }
 }
 

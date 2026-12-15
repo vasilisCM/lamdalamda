@@ -37,9 +37,32 @@
         <div class="block-responsibility block-responsibility--image-<?php echo $side; ?>">
           <?php if ($block['image']) : ?>
             <?php
-            // Width/height from the media library: the browser keeps the space before the photo loads (no jump while scrolling)
+            $image_url = $block['image'];
             $size_attrs = '';
-            $image_id = attachment_url_to_postid($block['image']);
+            $image_id = attachment_url_to_postid($image_url);
+            if ($image_id) {
+              // The first photos of the design were replaced by cleaner versions in the theme (no stray edges,
+              // quality photo without the "Quality POOR -> TOP" graphic): show those while the original is still in place.
+              $source = get_post_meta($image_id, '_lls_seed_source', true);
+            } else {
+              // URL not found in the media library: recognise the original upload by its file name
+              $source = '';
+              if (preg_match('#/uploads/.*/(health|environment|energy|quality|sustainability)(-\d+)?\.webp$#', $image_url, $file_match)) {
+                $source = 'csr/' . $file_match[1] . '.webp';
+              }
+            }
+            if ($source) {
+              if (preg_match('#^csr/(health|environment|energy|quality|sustainability)\.webp$#', $source, $match)) {
+                $clean = '/assets/img/content/csr/' . $match[1] . '-v2.webp';
+                if (file_exists(get_template_directory() . $clean)) {
+                  $image_url = get_template_directory_uri() . $clean;
+                  $image_id = 0;
+                  list($clean_width, $clean_height) = getimagesize(get_template_directory() . $clean);
+                  $size_attrs = ' width="' . (int) $clean_width . '" height="' . (int) $clean_height . '"';
+                }
+              }
+            }
+            // Width/height from the media library: the browser keeps the space before the photo loads (no jump while scrolling)
             if ($image_id) {
               $meta = wp_get_attachment_metadata($image_id);
               if (!empty($meta['width']) && !empty($meta['height'])) {
@@ -48,7 +71,7 @@
             }
             ?>
             <div class="block-responsibility__image">
-              <img src="<?php echo $block['image']; ?>"<?php echo $size_attrs; ?> alt="">
+              <img src="<?php echo $image_url; ?>"<?php echo $size_attrs; ?> alt="">
             </div>
           <?php endif; ?>
 

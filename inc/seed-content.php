@@ -40,6 +40,7 @@ function lls_seed_steps()
     'fixes_nov_2026' => 'lls_seed_fixes_nov_2026',
     'news_nov_2026' => 'lls_seed_news_nov_2026',
     'news_nov_2026_en' => 'lls_seed_news_nov_2026_en',
+    'acrylic_note' => 'lls_seed_acrylic_note',
   );
 }
 
@@ -559,7 +560,7 @@ function lls_seed_products_list()
           array('label' => 'Χρώματα διαγραμμίσεως οδών') + lls_seed_values(array('-', '-', '●', '●', '●', '-', '-'), 2),
           array('label' => 'Χρώματα τοίχου') + lls_seed_values(array('-', '-', '-', '-', '-', '●', '●'), 2),
         ),
-        'note' => '* Περιεκτικότητα αρωματικών στο W.S. = 16–18%.', 'tds' => '', 'sds' => ''),
+        'note' => '*Περιεκτικότης αρωματικών στο W.S. = 16–18%', 'tds' => '', 'sds' => ''),
     )),
     array('title' => 'Γαλακτώματα', 'anchor' => 'galaktomata', 'groups' => array(
     )),
@@ -1329,6 +1330,32 @@ function lls_seed_news_nov_2026_en()
         'language_code'        => 'en',
         'source_language_code' => $source_language,
       ));
+    }
+  }
+}
+
+// Acrylic tables: the aromatics footnote written the same way as under the alkyd tables
+function lls_seed_acrylic_note()
+{
+  $products = get_posts(array(
+    'post_type'        => 'lls_product',
+    'post_status'      => 'any',
+    'posts_per_page'   => -1,
+    'fields'           => 'ids',
+    'suppress_filters' => true,
+  ));
+  if (!$products) {
+    return false;
+  }
+  foreach ($products as $post_id) {
+    foreach (get_post_meta($post_id) as $key => $values) {
+      if (!preg_match('/^groups_\d+_note$/', $key) || !is_string($values[0])) {
+        continue;
+      }
+      $text = trim(wp_strip_all_tags($values[0]));
+      if ($text === '* Περιεκτικότητα αρωματικών στο W.S. = 16–18%.') {
+        update_post_meta($post_id, $key, '*Περιεκτικότης αρωματικών στο W.S. = 16–18%');
+      }
     }
   }
 }

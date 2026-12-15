@@ -31,7 +31,6 @@ const PHOTOS = [
   ".network-company__image",
   ".about-home__image",
   ".about-home__image-2",
-  ".sectors-home__image",
   ".news-home__image",
   ".intro-sectors__image",
   ".sector-item__image",

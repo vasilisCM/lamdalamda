@@ -21,7 +21,15 @@
       </div>
       <?php if ($intro['image']) : ?>
         <div class="intro-responsibility__image">
-          <img src="<?php echo $intro['image']; ?>" alt="">
+          <?php
+          // The first version of this photo (one person without safety glasses) is replaced by the corrected one
+          $intro_image = $intro['image'];
+          $intro_id = attachment_url_to_postid($intro_image);
+          if ($intro_id && get_post_meta($intro_id, '_lls_seed_source', true) === 'csr/intro-lab.webp') {
+            $intro_image = get_template_directory_uri() . '/assets/img/content/sectors/intro-lab.webp';
+          }
+          ?>
+          <img src="<?php echo $intro_image; ?>" alt="">
         </div>
       <?php endif; ?>
     </div>

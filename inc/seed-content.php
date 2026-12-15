@@ -37,6 +37,9 @@ function lls_seed_steps()
     'csr_hero_v3' => 'lls_seed_csr_hero_v3',
     'legal_template' => 'lls_seed_legal',
     'csr_photos_v2' => 'lls_seed_csr_photos_v2',
+    'fixes_nov_2026' => 'lls_seed_fixes_nov_2026',
+    'news_nov_2026' => 'lls_seed_news_nov_2026',
+    'news_nov_2026_en' => 'lls_seed_news_nov_2026_en',
   );
 }
 
@@ -481,14 +484,14 @@ function lls_seed_products_list()
           array('label' => 'Αστάρια ξύλου') + lls_seed_values(array('○', '-', '○', '●', '●', '●', '●'), 2),
           array('label' => 'Αστάρια μετάλλου') + lls_seed_values(array('-', '-', '-', '●', '●', '●', '●'), 2),
           array('label' => 'Οικοδομικά χρώματα στιλπνά') + lls_seed_values(array('●', '-', '●', '●', '●', '●', '●'), 2),
-          array('label' => 'Χρώματα χαμηλών VOC') + lls_seed_values(array('●', '-', '●', '-', '-', '○', '-'), 2),
+          array('label' => 'Χρώματα χαμηλών ΠΟΕ (VOC)') + lls_seed_values(array('●', '-', '●', '-', '-', '○', '-'), 2),
           array('label' => 'Χρώματα αντοχής στο κιτρίνισμα') + lls_seed_values(array('●', '-', '○', '-', '○', '○', '○'), 2),
           array('label' => 'Ναυτιλιακά χρώματα') + lls_seed_values(array('-', '-', '-', '●', '●', '○', '●'), 2),
           array('label' => 'Διαφανή βερνίκια') + lls_seed_values(array('●', '-', '●', '●', '●', '○', '●'), 2),
           array('label' => 'Μελάνια') + lls_seed_values(array('-', '●', '-', '-', '-', '-', '-'), 2),
         ),
-        'note' => 'F.A.: Λιπαρά Οξέα (Fatty Acids). S: Σογιέλαιο (Soybean Oil). SP: Ειδικά Έλαια / Λιπαρά Οξέα (Special Oils / Fatty Acids). W.S.: White Spirit. D40: Shellsol D40. T: Τολουόλη (Toluene). Χ: Ξυλόλη (Xylene).
-*Περιεκτικότης αρωματικών στο W.S. = 16 – 18%', 'tds' => '', 'sds' => ''),
+        'note' => 'F.A.: Λιπαρά Οξέα (Fatty Acids). S: Σογιέλαιο (Soybean Oil). SP: Ειδικά Έλαια / Λιπαρά Οξέα (Special Oils / Fatty Acids). W.S.: White Spirit. D40: Shellsol D40 (Shell). T: Τολουόλη (Toluene). X: Ξυλόλη (Xylene).
+*Περιεκτικότης αρωματικών στο W.S. = 16–18%', 'tds' => '', 'sds' => ''),
       array('subtitle' => 'ΑΛΚΥΔΙΚΕΣ ΡΗΤΙΝΕΣ ΜΕΣΟΥ ΜΗΚΟΥΣ ΛΑΔΙΟΥ', 'name' => 'LAUROKYD®',
         'columns' => lls_seed_labels(array('Προϊόν', 'Μήκος λαδιού', 'Τύπος λαδιού', 'Μη πτητικά', 'Διαλύτης', 'Ιξώδες (25°C)', 'Οξύτητα', 'Χρ. Gardner')),
         'rows' => array(
@@ -496,7 +499,7 @@ function lls_seed_products_list()
           lls_seed_values(array('F-482', '48%', 'F.A.', '55%', 'W.S./X', '50–90 dPa.s', 'max 11', 'max 6'), 1),
           lls_seed_values(array('F-484', '48%', 'F.A.', '55%', 'D40/X', '50–90 dPa.s', 'max 11', 'max 6'), 1),
           lls_seed_values(array('F-1487', '48%', 'F.A.', '75%', 'X/MP', '30–50 dPa.s', 'max 12', 'max 6'), 1),
-          lls_seed_values(array('F-507', '50%', 'F.A.', '70%', 'Τ', '15–25 dPa.s', 'max 18', 'max 6'), 1),
+          lls_seed_values(array('F-507', '50%', 'F.A.', '70%', 'T', '15–25 dPa.s', 'max 18', 'max 6'), 1),
           lls_seed_values(array('S-504', '50%', 'S', '60%', 'W.S.', '70–100 dPa.s', 'max 12', 'max 5'), 1),
         ),
         'applications_columns' => lls_seed_labels(array('Εφαρμογές', 'F-474', 'F-482', 'F-484', 'F-1487', 'F-507', 'S-504')),
@@ -510,31 +513,31 @@ function lls_seed_products_list()
           array('label' => 'Στόκοι') + lls_seed_values(array('-', '-', '-', '-', '-', '○'), 2),
           array('label' => 'Χρώματα διαγραμμίσεως') + lls_seed_values(array('-', '-', '-', '-', '●', '-'), 2),
         ),
-        'note' => 'F.A.: Λιπαρά Οξέα (Fatty Acids). S: Σογιέλαιο (Soybean Oil). SP: Ειδικά Έλαια / Λιπαρά Οξέα. W.S.: White Spirit. X: Ξυλόλη (Xylene). D40: Shellsol D40 (Shell). T: Τολουόλη (Toluene). MP: Methoxy Propanol.
+        'note' => 'F.A.: Λιπαρά Οξέα (Fatty Acids). S: Σογιέλαιο (Soybean Oil). SP: Ειδικά Έλαια / Λιπαρά Οξέα (Special Oils / Fatty Acids). W.S.: White Spirit. D40: Shellsol D40 (Shell). T: Τολουόλη (Toluene). X: Ξυλόλη (Xylene). MP: Methoxy Propanol.
 *Περιεκτικότης αρωματικών στο W.S. = 16–18%', 'tds' => '', 'sds' => ''),
       array('subtitle' => 'ΑΛΚΥΔΙΚΕΣ ΡΗΤΙΝΕΣ ΜΙΚΡΟΥ ΜΗΚΟΥΣ ΛΑΔΙΟΥ', 'name' => 'LAUROKYD®',
         'columns' => lls_seed_labels(array('Προϊόν', 'Μήκος λαδιού', 'Τύπος λαδιού', 'Μη πτητικά', 'Διαλύτης', 'Ιξώδες (25°C)', 'Οξύτητα', 'Χρ. Gardner')),
         'rows' => array(
-          lls_seed_values(array('A-306', '30%', 'SP', '60%', 'Χ', '40–60” D4/40%', 'max 15', 'max 6'), 1),
-          lls_seed_values(array('A-386', '38%', 'F.A./CASTOR', '60%', 'Χ', '25–50” D4/40%', '15–22', 'max 6'), 1),
-          lls_seed_values(array('A-408', '40%', 'DCO', '60%', 'Χ', '20–35 dPa.s', '16–22', 'max 6'), 1),
-          lls_seed_values(array('A-450', '45%', 'CASTOR OIL', '60%', 'Χ', '5–15 dPa.s', '15–25', 'max 4'), 1),
-          lls_seed_values(array('F-320', '32%', 'F.A.', '60%', 'Χ', '45–70 dPa.s', 'max 12', 'max 6'), 1),
-          lls_seed_values(array('F-396', '40%', 'SP', '60%', 'Χ', '50–80 dPa.s', 'max 12', 'max 6'), 1),
+          lls_seed_values(array('A-306', '30%', 'SP', '60%', 'X', '40–60” D4/40%', 'max 15', 'max 6'), 1),
+          lls_seed_values(array('A-386', '38%', 'F.A./CASTOR', '60%', 'X', '25–50” D4/40%', '15–22', 'max 6'), 1),
+          lls_seed_values(array('A-408', '40%', 'DCO', '60%', 'X', '20–35 dPa.s', '16–22', 'max 6'), 1),
+          lls_seed_values(array('A-450', '45%', 'CASTOR OIL', '60%', 'X', '5–15 dPa.s', '15–25', 'max 4'), 1),
+          lls_seed_values(array('F-320', '32%', 'F.A.', '60%', 'X', '45–70 dPa.s', 'max 12', 'max 6'), 1),
+          lls_seed_values(array('F-396', '40%', 'SP', '60%', 'X', '50–80 dPa.s', 'max 12', 'max 6'), 1),
         ),
         'applications_columns' => lls_seed_labels(array('Εφαρμογές', 'A-306', 'A-386', 'A-408', 'A-450', 'F-320', 'F-396')),
         'applications' => array(
-          array('label' => 'Ταχυστεγνωτά βιομηχανικά χρώματα αέρος') + lls_seed_values(array('-', '-', '○', '-', '●', '●'), 2),
+          array('label' => 'Ταχυστέγνωτα βιομηχανικά χρώματα αέρος') + lls_seed_values(array('-', '-', '○', '-', '●', '●'), 2),
           array('label' => 'Χρώματα φούρνου') + lls_seed_values(array('-', '-', '●', '●', '○', '-'), 2),
           array('label' => 'Αντισκωριακά χρώματα και αστάρια') + lls_seed_values(array('-', '-', '-', '-', '●', '●'), 2),
           array('label' => 'Λάκκες και στόκοι νίτρου') + lls_seed_values(array('-', '-', '●', '●', '○', '-'), 2),
           array('label' => 'Σήλερ – Σουρφασέρ 2 συστατικών πολυουρεθάνης') + lls_seed_values(array('●', '●', '○', '-', '-', '-'), 2),
-          array('label' => 'Τελικά 2 συστ. πολυουρεθάνης') + lls_seed_values(array('●', '●', '●', '●', '-', '-'), 2),
+          array('label' => 'Τελικά 2 συστ. πολυουρεθάνης') + lls_seed_values(array('●', '●', '●', '○', '-', '-'), 2),
           array('label' => 'Αστάρια αυτοκινήτου φούρνου') + lls_seed_values(array('-', '-', '●', '●', '-', '-'), 2),
           array('label' => 'Χρώματα επισκ. αυτοκινήτων') + lls_seed_values(array('-', '-', '●', '-', '●', '●'), 2),
           array('label' => 'Ξηραινόμενα με οξέα') + lls_seed_values(array('-', '-', '●', '●', '-', '-'), 2),
         ),
-        'note' => 'F.A.: Λιπαρά Οξέα (Fatty Acids). S: Σογιέλαιο (Soybean Oil). SP: Ειδικά Έλαια / Λιπαρά Οξέα. W.S.: White Spirit. X: Ξυλόλη (Xylene). D40: Shellsol D40 (Shell). T: Τολουόλη (Toluene). MP: Methoxy Propanol.', 'tds' => '', 'sds' => ''),
+        'note' => 'F.A.: Λιπαρά Οξέα (Fatty Acids). S: Σογιέλαιο (Soybean Oil). SP: Ειδικά Έλαια / Λιπαρά Οξέα (Special Oils / Fatty Acids). W.S.: White Spirit. D40: Shellsol D40 (Shell). T: Τολουόλη (Toluene). X: Ξυλόλη (Xylene). MP: Methoxy Propanol.', 'tds' => '', 'sds' => ''),
     )),
     array('title' => 'Ακρυλικές ρητίνες', 'anchor' => 'laurocryl', 'groups' => array(
       array('subtitle' => 'ΑΚΡΥΛΙΚΕΣ ΡΗΤΙΝΕΣ ΔΙΑΛΥΤΟΥ | ΘΕΡΜΟΠΛΑΣΤΙΚΕΣ', 'name' => 'LAUROCRYL®',
@@ -686,7 +689,7 @@ function lls_seed_sectors()
     'heading' => 'Η LAMDA LAMDA SOLUTIONS',
     'list'    => array(
       array('text' => 'Λειτουργεί σύγχρονες μονάδες παραγωγής ρητινών, διασπορών και πρώτων υλών απορρυπαντικών (SLES 70 %, SLES 27 %, LABSA) στην Ελλάδα, καλύπτοντας την εγχώρια και διεθνή αγορά.'),
-      array('text' => 'Με έμφαση στη φροντίδα της ποιότητας, ελέγχουμε κάθε στάδιο, από την παραγωγή έως τη διανομή, διασφαλίζοντας, απόδοση σταθερότητα και βιωσιμότητα.'),
+      array('text' => 'Με έμφαση στη φροντίδα της ποιότητας, ελέγχουμε κάθε στάδιο, από την παραγωγή έως τη διανομή, διασφαλίζοντας σταθερότητα, απόδοση και βιωσιμότητα.'),
       array('text' => 'Αξιοποιώντας το εξειδικευμένο προσωπικό μας και τα πλήρως εξοπλισμένα εργαστήριά μας, οι τεχνικές και εμπορικές ομάδες μας συνεργάζονται στενά για την ανάπτυξη ολοκληρωμένων και προσαρμοσμένων λύσεων.'),
     ),
     'images'  => array(
@@ -725,7 +728,7 @@ function lls_seed_sectors()
         'banner'   => lls_seed_image('sectors/banner-food.webp'),
         'text'     => 'Προσφέρουμε εξειδικευμένες πρώτες ύλες και πρόσθετα που υποστηρίζουν τη σύγχρονη παραγωγή τροφίμων, με έμφαση στην ποιότητα, την ασφάλεια και τη σταθερότητα.',
         'image'    => lls_seed_image('sectors/food.webp'),
-        'products' => array(array('item' => 'Ανθρακικά άλατα'), array('item' => 'Αντιαφριστικά'), array('item' => 'Αντιοξειδωτικά'), array('item' => 'Διαυγαστικοί παράγοντες βοηθήματα φιλτραρίσματος'), array('item' => 'Αρώματα και ενισχυτικά γεύσης'), array('item' => 'Γαλακτικό οξύ'), array('item' => 'Γαλακτωματοποιητές, σταθεροποιητές, πυκνωτικά μέσα'), array('item' => 'Κιτρικά άλατα'), array('item' => 'Παράγοντες οξύνισης')),
+        'products' => array(array('item' => 'Ανθρακικά άλατα'), array('item' => 'Αντιαφριστικά'), array('item' => 'Αντιοξειδωτικά'), array('item' => 'Διαυγαστικοί παράγοντες και βοηθήματα φιλτραρίσματος'), array('item' => 'Αρώματα και ενισχυτικά γεύσης'), array('item' => 'Γαλακτικό οξύ'), array('item' => 'Γαλακτωματοποιητές, σταθεροποιητές, πυκνωτικά μέσα'), array('item' => 'Κιτρικά άλατα'), array('item' => 'Παράγοντες οξύνισης')),
       ),
     ),
   ), $id);
@@ -754,7 +757,7 @@ function lls_seed_responsibility()
     'list' => array(
       array(
         'heading' => 'Υγεία & Ασφάλεια<br>στην Εργασία',
-        'text'    => "<strong>Προτεραιότητά μας η διατήρηση ενός ασφαλούς και σύγχρονου</strong> εργασιακού περιβάλλοντος.",
+        'text'    => "<strong>Προτεραιότητά μας</strong> η διατήρηση ενός ασφαλούς και σύγχρονου εργασιακού περιβάλλοντος.",
         'image'   => lls_seed_image('csr/health-v2.webp'),
         'items'   => array(
           array('icon' => lls_seed_image('csr/icon-health-1.webp'), 'text' => 'Η πρόληψη ατυχημάτων και επαγγελματικών κινδύνων'),
@@ -798,7 +801,7 @@ function lls_seed_responsibility()
       ),
       array(
         'heading' => 'Πιστεύουμε στην Αειφορία',
-        'text'    => "<strong>Δέσμευσή μας είναι να παρακολουθούμε στενά τις εξελίξεις στη</strong> βιωσιμότητα, να προσαρμοζόμαστε στις δυναμικές αλλαγές και τις προκλήσεις της εποχής μας και να συνδέουμε σταθερά την επωνυμία μας με την πρόοδο της Ευρωπαϊκής αγοράς στον κλάδο.",
+        'text'    => "<strong>Δέσμευσή μας</strong> είναι να παρακολουθούμε στενά τις εξελίξεις στη βιωσιμότητα, να προσαρμοζόμαστε στις δυναμικές αλλαγές και τις προκλήσεις της εποχής μας και να συνδέουμε σταθερά την επωνυμία μας με την πρόοδο της Ευρωπαϊκής αγοράς στον κλάδο.",
         'image'   => lls_seed_image('csr/sustainability-v2.webp'),
         'items'   => array(),
         'closing' => '',
@@ -816,7 +819,7 @@ function lls_seed_contact()
 
   lls_seed_fill('hero__contact', array(
     'heading' => 'Επικοινωνία',
-    'text'    => 'Επικοινωνήστε μαζί μας για να συζητήσουμε πώς μπορούμε να υποστηρίξουμε το επόμενο σας project.',
+    'text'    => 'Είμαστε στη διάθεσή σας για οποιαδήποτε πληροφορία ή συνεργασία. Επικοινωνήστε μαζί μας για να βρούμε μαζί τη λύση που σας ταιριάζει.',
     'image'   => lls_seed_image('contact/background.webp'),
   ), $id);
 
@@ -1073,6 +1076,259 @@ function lls_seed_csr_photos_v2()
     if ($new) {
       update_post_meta($page_id, $key, $new);
       update_post_meta($page_id, '_' . $key, 'field_3a15f316c1bd5');
+    }
+  }
+}
+
+/* ---------- Client corrections, November 2026 ---------- */
+
+// Text fixes on content that is already in the database (the seeder only fills empty fields).
+// Each change is a targeted replacement of the old wording, so anything edited by hand is left alone.
+function lls_seed_fixes_nov_2026()
+{
+  $pages = array();
+  foreach (array('etairiki-ypeythynotita', 'tomeis', 'epikoinonia') as $slug) {
+    $id = lls_seed_page_id($slug);
+    if ($id) {
+      $pages[] = $id;
+    }
+  }
+  if (!$pages) {
+    return false;
+  }
+
+  // Substrings: replaced wherever they appear in the pages' fields
+  $replace = array(
+    'διασφαλίζοντας, απόδοση σταθερότητα και βιωσιμότητα' => 'διασφαλίζοντας σταθερότητα, απόδοση και βιωσιμότητα',
+    '<strong>Προτεραιότητά μας η διατήρηση ενός ασφαλούς και σύγχρονου</strong>' => '<strong>Προτεραιότητά μας</strong> η διατήρηση ενός ασφαλούς και σύγχρονου',
+    '<strong>Δέσμευσή μας είναι να παρακολουθούμε στενά τις εξελίξεις στη</strong>' => '<strong>Δέσμευσή μας</strong> είναι να παρακολουθούμε στενά τις εξελίξεις στη',
+    'Επικοινωνήστε μαζί μας για να συζητήσουμε πώς μπορούμε να υποστηρίξουμε το επόμενο σας project.' => 'Είμαστε στη διάθεσή σας για οποιαδήποτε πληροφορία ή συνεργασία. Επικοινωνήστε μαζί μας για να βρούμε μαζί τη λύση που σας ταιριάζει.',
+  );
+  // Whole values: replaced only when the field holds exactly this text
+  $exact = array(
+    'Διαυγαστικοί παράγοντες βοηθήματα φιλτραρίσματος' => 'Διαυγαστικοί παράγοντες και βοηθήματα φιλτραρίσματος',
+    'Ταχυστεγνωτά βιομηχανικά χρώματα αέρος' => 'Ταχυστέγνωτα βιομηχανικά χρώματα αέρος',
+    'Χρώματα χαμηλών VOC' => 'Χρώματα χαμηλών ΠΟΕ (VOC)',
+  );
+
+  $products = get_posts(array(
+    'post_type'        => 'lls_product',
+    'post_status'      => 'any',
+    'posts_per_page'   => -1,
+    'fields'           => 'ids',
+    'suppress_filters' => true,
+  ));
+
+  foreach (array_merge($pages, $products) as $post_id) {
+    foreach (get_post_meta($post_id) as $key => $values) {
+      if (strpos($key, '_') === 0 || count($values) !== 1 || !is_string($values[0])) {
+        continue;
+      }
+      $value = $values[0];
+      if (isset($exact[$value])) {
+        $new = $exact[$value];
+      } else {
+        $new = str_replace(array_keys($replace), array_values($replace), $value);
+      }
+      if ($new !== $value) {
+        update_post_meta($post_id, $key, $new);
+      }
+    }
+  }
+
+  foreach ($products as $post_id) {
+    lls_seed_fix_alkyd_tables($post_id);
+  }
+
+  // CSR intro photo: the version where all four wear safety glasses (same photo as on the Sectors page)
+  $csr = lls_seed_page_id('etairiki-ypeythynotita');
+  if ($csr) {
+    $current = (int) get_post_meta($csr, 'intro__responsibility_image', true);
+    if ($current && get_post_meta($current, '_lls_seed_source', true) === 'csr/intro-lab.webp') {
+      $new = lls_seed_image('sectors/intro-lab.webp');
+      if ($new) {
+        update_post_meta($csr, 'intro__responsibility_image', $new);
+      }
+    }
+  }
+
+  // Menu: "Προϊόντα LLS" as in the footer
+  $items = get_posts(array(
+    'post_type'        => 'nav_menu_item',
+    'post_status'      => 'any',
+    'posts_per_page'   => -1,
+    'title'            => 'Προϊόντα',
+    'suppress_filters' => true,
+  ));
+  foreach ($items as $item) {
+    if ($item->post_title === 'Προϊόντα') {
+      wp_update_post(array('ID' => $item->ID, 'post_title' => 'Προϊόντα LLS'));
+    }
+  }
+
+  // Site title, and keep the demo out of search engines (switch back on when the site moves to lamdalamdasolutions.com)
+  update_option('blogname', 'LAMDA LAMDA SOLUTIONS');
+  update_option('blog_public', '0');
+}
+
+// Alkyd tables: Latin X / T in the solvent column, A-450 "○" for 2K polyurethane finishes, one legend style
+function lls_seed_fix_alkyd_tables($post_id)
+{
+  $base = 'F.A.: Λιπαρά Οξέα (Fatty Acids). S: Σογιέλαιο (Soybean Oil). SP: Ειδικά Έλαια / Λιπαρά Οξέα (Special Oils / Fatty Acids). W.S.: White Spirit. D40: Shellsol D40 (Shell). T: Τολουόλη (Toluene). X: Ξυλόλη (Xylene).';
+  $star = '*Περιεκτικότης αρωματικών στο W.S. = 16–18%';
+
+  foreach (get_post_meta($post_id) as $key => $values) {
+    if (count($values) !== 1 || !is_string($values[0])) {
+      continue;
+    }
+    $value = $values[0];
+
+    // Solvent cells written with Greek capitals (Χ = chi, Τ = tau)
+    if (preg_match('/^groups_\d+_rows_\d+_value_\d+$/', $key)) {
+      $latin = strtr($value, array('Χ' => 'X', 'Τ' => 'T'));
+      if (in_array($value, array('Χ', 'Τ'), true) || preg_match('/^D40\/[ΧΤ]$/u', $value)) {
+        update_post_meta($post_id, $key, $latin);
+      }
+    }
+
+    // Legends under the tables
+    if (preg_match('/^groups_\d+_note$/', $key) && strpos($value, 'F.A.: Λιπαρά Οξέα') !== false) {
+      $new = $base;
+      if (strpos($value, 'MP: Methoxy') !== false) {
+        $new .= ' MP: Methoxy Propanol.';
+      }
+      if (strpos($value, 'Περιεκτικότης') !== false) {
+        $new .= "\n" . $star;
+      }
+      if ($new !== $value) {
+        update_post_meta($post_id, $key, $new);
+      }
+    }
+
+    // Short oil applications: "Τελικά 2 συστ. πολυουρεθάνης", column A-450 (value_5) is ○
+    if (preg_match('/^(groups_\d+_applications_\d+)_label$/', $key, $match) && trim(wp_strip_all_tags($value)) === 'Τελικά 2 συστ. πολυουρεθάνης') {
+      $cell = $match[1] . '_value_5';
+      $group_rows = preg_replace('/_applications_\d+$/', '_rows', $match[1]);
+      // Only in the short oil table: its first product is A-306
+      if (get_post_meta($post_id, $group_rows . '_0_value_1', true) === 'A-306' && get_post_meta($post_id, $cell, true) === '●') {
+        update_post_meta($post_id, $cell, '○');
+      }
+    }
+  }
+}
+
+// The two news items sent by the client (Greek)
+function lls_seed_news_nov_2026_items()
+{
+  return array(
+    array(
+      'slug'    => 'coating-forum-2027',
+      'title'   => 'Η LAMDA LAMDA SOLUTIONS συμμετέχει στο COATING FORUM 27 ως Lead Partner',
+      'content' => '<p>Το <strong>Coating Forum</strong>, το κορυφαίο συνέδριο για τη βιομηχανία χρωμάτων, δομικών υλικών και βιώσιμης κατασκευής στην Ελλάδα, επιστρέφει δυναμικά στις <strong>19 Φεβρουαρίου 2027</strong> στο <strong>Μέγαρο Μουσικής Αθηνών</strong>, υπό τη διοργάνωση του <strong>Institute of Coating Technologies</strong>. Μετά από τρεις διαδοχικές επιτυχημένες διοργανώσεις με υψηλή συμμετοχή και ισχυρή απήχηση στην αγορά, το Coating Forum συνεχίζει να αποτελεί σημείο αναφοράς για τον κλάδο, συγκεντρώνοντας κορυφαία στελέχη επιχειρήσεων, επιστήμονες, μηχανικούς, παραγωγούς, και εκπροσώπους της αγοράς.</p>
+
+<p>Στο <strong>Coating Forum 2027</strong> θα δοθούν απαντήσεις στα κρίσιμα ερωτήματα που διαμορφώνουν το μέλλον του κλάδου, ενώ κορυφαίοι εκπρόσωποι της αγοράς, της επιστημονικής κοινότητας και της βιομηχανίας θα αναλύσουν τις σύγχρονες προκλήσεις, τις τεχνολογικές εξελίξεις και τις νέες στρατηγικές που επηρεάζουν τη βιομηχανία χρωμάτων και τις βιώσιμες κατασκευές.</p>',
+      'en' => array(
+        'slug'    => 'coating-forum-2027-en',
+        'title'   => 'LAMDA LAMDA SOLUTIONS participates in COATING FORUM 2027 as a Lead Partner',
+        'content' => '<p>The <strong>Coating Forum</strong> is the premier conference for paints &amp; coatings, construction materials, and sustainable construction industry in Greece.</p>
+
+<p>Following three consecutive events marked by strong engagement and high-level participation across the coatings, construction materials, and sustainable construction industry, <strong>Coating Forum 2027</strong> returns on <strong>February 19, 2027</strong>, at the <strong>Megaron Athens Concert Hall</strong>, organized by the <strong>Institute of Coating Technologies (IoCT)</strong>.</p>
+
+<p>Under the central theme Navigating Uncertainty and the message Smarter by AI · Greener by Design · Building for Life, the Forum will explore the major challenges and opportunities shaping the future of the coatings, construction materials, and sustainable building industries.</p>',
+      ),
+    ),
+    array(
+      'slug'    => 'european-coatings-show-2027',
+      'title'   => 'Η LAMDA LAMDA SOLUTIONS θα είναι με περίπτερο στην έκθεση EUROPEAN COATINGS SHOW 2027',
+      'content' => '<p>Το <strong>European Coatings Show</strong> είναι η κορυφαία εμπορική έκθεση στον κόσμο για τη διεθνή βιομηχανία χρωμάτων και επιχρισμάτων. Το 2025, περίπου 25.700 εμπορικοί επισκέπτες από 120 χώρες επισκέφθηκαν την έκθεση στη Νυρεμβέργη. Συμμετείχαν 1.215 εκθέτες από 46 χώρες, που παρουσίασαν τις καινοτομίες τους σε έναν εκθεσιακό χώρο άνω των 40.000 m².</p>
+
+<p>Το <strong>EUROPEAN COATINGS SHOW 2027</strong> θα λάβει χώρα στο Εκθεσιακό Κέντρο της Νυρεμβέργης, 27–29 Απριλίου 2027.</p>
+
+<p>Θα βρείτε την <strong>LAMDA LAMDA SOLUTIONS</strong> στο Χωλ 5, <strong>στο περίπτερο 5-424</strong>.</p>',
+      'en' => array(
+        'slug'    => 'european-coatings-show-2027-en',
+        'title'   => 'LAMDA LAMDA SOLUTIONS will be present at the EUROPEAN COATINGS SHOW 2027',
+        'content' => '<p>The <strong>European Coatings Show</strong> is the world’s leading trade fair for the international paints and coatings industry. In 2025, approximately 25,700 trade visitors from 120 countries attended the exhibition in Nuremberg. 1,215 exhibitors from 46 countries showcased their innovations across an exhibition area exceeding 40,000 m².</p>
+
+<p>The <strong>EUROPEAN COATINGS SHOW 2027</strong> will take place at the Nuremberg Exhibition Centre from 27 – 29 April 2027.</p>
+
+<p>You can find <strong>LAMDA LAMDA SOLUTIONS</strong> in Hall 5, at <strong>Stand 5-424</strong>.</p>',
+      ),
+    ),
+  );
+}
+
+// Greek news posts. News 1 gets the later time, so it is listed first.
+function lls_seed_news_nov_2026()
+{
+  $now = current_time('timestamp');
+  foreach (lls_seed_news_nov_2026_items() as $index => $item) {
+    if (get_page_by_path($item['slug'], OBJECT, 'post')) {
+      continue;
+    }
+    $id = wp_insert_post(array(
+      'post_type'    => 'post',
+      'post_status'  => 'publish',
+      'post_title'   => $item['title'],
+      'post_name'    => $item['slug'],
+      'post_content' => $item['content'],
+      'post_date'    => date('Y-m-d H:i:s', $now - $index * 60),
+    ));
+    if ($id && !is_wp_error($id) && has_action('wpml_set_element_language_details')) {
+      $default = apply_filters('wpml_default_language', null);
+      if (!$default) {
+        $default = 'el';
+      }
+      do_action('wpml_set_element_language_details', array(
+        'element_id'    => $id,
+        'element_type'  => 'post_post',
+        'trid'          => false,
+        'language_code' => $default,
+      ));
+    }
+  }
+}
+
+// English versions, linked to the Greek posts as their WPML translations (waits until WPML is active)
+function lls_seed_news_nov_2026_en()
+{
+  if (!has_action('wpml_set_element_language_details')) {
+    return false;
+  }
+  $now = current_time('timestamp');
+  $source_language = apply_filters('wpml_default_language', null);
+  if (!$source_language) {
+    $source_language = 'el';
+  }
+  foreach (lls_seed_news_nov_2026_items() as $index => $item) {
+    $greek = get_page_by_path($item['slug'], OBJECT, 'post');
+    if (!$greek) {
+      return false; // The Greek step has not run yet
+    }
+    $trid = apply_filters('wpml_element_trid', null, $greek->ID, 'post_post');
+    if (!$trid) {
+      continue;
+    }
+    $translations = apply_filters('wpml_get_element_translations', null, $trid, 'post_post');
+    if (is_array($translations) && isset($translations['en'])) {
+      continue;
+    }
+    $id = wp_insert_post(array(
+      'post_type'    => 'post',
+      'post_status'  => 'publish',
+      'post_title'   => $item['en']['title'],
+      'post_name'    => $item['en']['slug'],
+      'post_content' => $item['en']['content'],
+      'post_date'    => date('Y-m-d H:i:s', $now - $index * 60),
+    ));
+    if ($id && !is_wp_error($id)) {
+      do_action('wpml_set_element_language_details', array(
+        'element_id'           => $id,
+        'element_type'         => 'post_post',
+        'trid'                 => $trid,
+        'language_code'        => 'en',
+        'source_language_code' => $source_language,
+      ));
     }
   }
 }

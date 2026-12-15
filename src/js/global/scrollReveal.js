@@ -136,10 +136,31 @@ function pops() {
   return () => starts.forEach((start) => start());
 }
 
+// Home sectors: the 4 cards reveal one after the other (fade in + wipe up)
+function cards() {
+  const items = gsap.utils.toArray(".sectors-home__card");
+  gsap.set(items, { autoAlpha: 0, y: 40, clipPath: "inset(0 0 100% 0)" });
+  return () =>
+    batch(items, (els) =>
+      gsap.to(els, {
+        autoAlpha: 1,
+        y: 0,
+        clipPath: "inset(0 0 0% 0)",
+        duration: 1.1,
+        ease: "power3.out",
+        stagger: 0.18,
+        clearProps: "clipPath,transform",
+      })
+    );
+}
+
 const scrollReveal = () => {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  const starts = [titles(), bars(), photos(), banners(), pops()];
+  const starts = [titles(), bars(), photos(), banners(), pops(), cards()];
+
+  // Images that load late change the page height: recalculate the trigger points
+  window.addEventListener("load", () => ScrollTrigger.refresh());
   document.addEventListener("loaderDone", () => starts.forEach((start) => start()), { once: true });
 };
 

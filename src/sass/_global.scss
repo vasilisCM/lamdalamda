@@ -1,5 +1,8 @@
 .body {
+  // "clip" cuts what sticks out sideways without making the page scrollable sideways
+  // (with "hidden" the browser could still shift the content a few pixels); older browsers keep "hidden"
   overflow-x: hidden;
+  overflow-x: clip;
   background-color: $off-white;
   color: $ink;
   font-family: "Geologica", sans-serif;
@@ -7,6 +10,7 @@
 
 main {
   overflow-x: hidden;
+  overflow-x: clip;
 }
 
 a {

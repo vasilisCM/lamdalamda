@@ -316,6 +316,13 @@
     aspect-ratio: 662 / 575;
     margin-top: cross-media(24px, $box, 58px);
 
+    // Desktop: fills the column down to the bottom of the cards next to it
+    @include view(lg-min) {
+      flex: 1 1 0; // Basis 0: the cards set the height, not the photo's own size
+      min-height: 220px;
+      aspect-ratio: auto;
+    }
+
     @include view(xxl) {
       margin-top: cross-media(58px, $xxl-breakpoint, calc(58px * $xxl-scale));
     }

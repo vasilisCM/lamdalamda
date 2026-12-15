@@ -36,6 +36,7 @@ function lls_seed_steps()
     'csr_hero_v2' => 'lls_seed_csr_hero_v2',
     'csr_hero_v3' => 'lls_seed_csr_hero_v3',
     'legal_template' => 'lls_seed_legal',
+    'csr_photos_v2' => 'lls_seed_csr_photos_v2',
   );
 }
 
@@ -754,7 +755,7 @@ function lls_seed_responsibility()
       array(
         'heading' => 'Υγεία & Ασφάλεια<br>στην Εργασία',
         'text'    => "<strong>Προτεραιότητά μας η διατήρηση ενός ασφαλούς και σύγχρονου</strong> εργασιακού περιβάλλοντος.",
-        'image'   => lls_seed_image('csr/health.webp'),
+        'image'   => lls_seed_image('csr/health-v2.webp'),
         'items'   => array(
           array('icon' => lls_seed_image('csr/icon-health-1.webp'), 'text' => 'Η πρόληψη ατυχημάτων και επαγγελματικών κινδύνων'),
           array('icon' => lls_seed_image('csr/icon-health-2.webp'), 'text' => 'Η διασφάλιση της υγείας και ευημερίας των εργαζομένων'),
@@ -765,7 +766,7 @@ function lls_seed_responsibility()
       array(
         'heading' => 'Περιβαλλοντική Υπευθυνότητα',
         'text'    => "Λειτουργούμε με σεβασμό προς το περιβάλλον, υιοθετώντας πρακτικές που στοχεύουν:",
-        'image'   => lls_seed_image('csr/environment.webp'),
+        'image'   => lls_seed_image('csr/environment-v2.webp'),
         'items'   => array(
           array('icon' => lls_seed_image('csr/icon-environment-1.webp'), 'text' => 'Στη μείωση του περιβαλλοντικού αποτυπώματος'),
           array('icon' => lls_seed_image('csr/icon-environment-2.webp'), 'text' => 'Στην πρόληψη της ρύπανσης'),
@@ -776,7 +777,7 @@ function lls_seed_responsibility()
       array(
         'heading' => 'Διαχείριση Ενέργειας',
         'text'    => "Εστιάζουμε στη βελτιστοποίηση της ενεργειακής απόδοσης, εφαρμόζοντας λύσεις που συμβάλλουν:",
-        'image'   => lls_seed_image('csr/energy.webp'),
+        'image'   => lls_seed_image('csr/energy-v2.webp'),
         'items'   => array(
           array('icon' => lls_seed_image('csr/icon-energy-1.webp'), 'text' => 'Στην εξοικονόμηση ενέργειας'),
           array('icon' => lls_seed_image('csr/icon-energy-2.webp'), 'text' => 'Στη χρήση πιο αποδοτικών μεθόδων παραγωγής'),
@@ -787,7 +788,7 @@ function lls_seed_responsibility()
       array(
         'heading' => 'Ποιότητα & Συμμόρφωση',
         'text'    => "Η ποιότητα αποτελεί αναπόσπαστο μέρος της λειτουργίας της LAMDA LAMDA SOLUTIONS.\n\nΔιασφαλίζουμε ότι οι διαδικασίες και τα προϊόντα μας ανταποκρίνονται στα ισχύοντα πρότυπα και κανονισμούς, με στόχο:",
-        'image'   => lls_seed_image('csr/quality.webp'),
+        'image'   => lls_seed_image('csr/quality-v2.webp'),
         'items'   => array(
           array('icon' => lls_seed_image('csr/icon-quality-1.webp'), 'text' => 'Τη σταθερή ποιότητα'),
           array('icon' => lls_seed_image('csr/icon-quality-2.webp'), 'text' => 'Τη διαφάνεια και ιχνηλασιμότητα'),
@@ -798,7 +799,7 @@ function lls_seed_responsibility()
       array(
         'heading' => 'Πιστεύουμε στην Αειφορία',
         'text'    => "<strong>Δέσμευσή μας είναι να παρακολουθούμε στενά τις εξελίξεις στη</strong> βιωσιμότητα, να προσαρμοζόμαστε στις δυναμικές αλλαγές και τις προκλήσεις της εποχής μας και να συνδέουμε σταθερά την επωνυμία μας με την πρόοδο της Ευρωπαϊκής αγοράς στον κλάδο.",
-        'image'   => lls_seed_image('csr/sustainability.webp'),
+        'image'   => lls_seed_image('csr/sustainability-v2.webp'),
         'items'   => array(),
         'closing' => '',
       ),
@@ -1045,4 +1046,33 @@ function lls_seed_csr_hero_v2()
 function lls_seed_csr_hero_v3()
 {
   return lls_seed_swap_csr_hero(array('csr/hero.webp', 'csr/hero-v2.webp'), 'csr/hero-v3.webp');
+}
+
+// CSR block photos: cleaner edges (no pieces of the neighbouring photos) and
+// the quality photo without the "Quality POOR -> TOP" graphic.
+// Swaps a block photo only if it is still the one the seeder put there.
+function lls_seed_csr_photos_v2()
+{
+  $page_id = lls_seed_page_id('etairiki-ypeythynotita');
+  if (!$page_id) {
+    return false;
+  }
+
+  $rows = (int) get_post_meta($page_id, 'blocks__responsibility_list', true);
+  for ($i = 0; $i < $rows; $i++) {
+    $key = 'blocks__responsibility_list_' . $i . '_image';
+    $current = (int) get_post_meta($page_id, $key, true);
+    if (!$current) {
+      continue;
+    }
+    $source = get_post_meta($current, '_lls_seed_source', true);
+    if (!preg_match('#^csr/(health|environment|energy|quality|sustainability)\.webp$#', $source, $match)) {
+      continue; // Chosen by hand: keep it
+    }
+    $new = lls_seed_image('csr/' . $match[1] . '-v2.webp');
+    if ($new) {
+      update_post_meta($page_id, $key, $new);
+      update_post_meta($page_id, '_' . $key, 'field_3a15f316c1bd5');
+    }
+  }
 }

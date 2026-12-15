@@ -2379,10 +2379,14 @@ h4 {
   flex-direction: column;
   padding: clamp(6px, 0.7731958763vw, 12px) 10.9% clamp(14px, 1.5463917526vw, 24px) 11.2%;
 }
+.sectors-home__card-image {
+  aspect-ratio: 506/550;
+}
 .sectors-home__card-image img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: contain;
 }
 .sectors-home__card-label {
   margin-top: auto;
@@ -2434,10 +2438,14 @@ h4 {
     padding-right: clamp(139px, 6.0233333333vw, 180.7px);
   }
 }
+.news-home__image {
+  aspect-ratio: 2086/1794;
+}
 .news-home__image img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
 }
 .news-home__content {
   display: flex;

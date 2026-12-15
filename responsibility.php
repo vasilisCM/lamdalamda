@@ -36,8 +36,19 @@
         ?>
         <div class="block-responsibility block-responsibility--image-<?php echo $side; ?>">
           <?php if ($block['image']) : ?>
+            <?php
+            // Width/height from the media library: the browser keeps the space before the photo loads (no jump while scrolling)
+            $size_attrs = '';
+            $image_id = attachment_url_to_postid($block['image']);
+            if ($image_id) {
+              $meta = wp_get_attachment_metadata($image_id);
+              if (!empty($meta['width']) && !empty($meta['height'])) {
+                $size_attrs = ' width="' . (int) $meta['width'] . '" height="' . (int) $meta['height'] . '"';
+              }
+            }
+            ?>
             <div class="block-responsibility__image">
-              <img src="<?php echo $block['image']; ?>" alt="">
+              <img src="<?php echo $block['image']; ?>"<?php echo $size_attrs; ?> alt="">
             </div>
           <?php endif; ?>
 

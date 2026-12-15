@@ -341,10 +341,13 @@
   }
 
   &__card-image {
+    aspect-ratio: 506 / 550; // Fixed size before the image loads: no jump while scrolling
+
     & img {
       display: block;
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: contain;
     }
   }
 
@@ -404,10 +407,13 @@
   }
 
   &__image {
+    aspect-ratio: 2086 / 1794; // Fixed size before the (large) image loads: no jump while scrolling
+
     & img {
       display: block;
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: cover;
     }
   }
 

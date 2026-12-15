@@ -36,7 +36,6 @@ const PHOTOS = [
   ".intro-sectors__image",
   ".sector-item__image",
   ".intro-responsibility__image",
-  ".block-responsibility__image",
   ".post-card__image",
 ].join(", ");
 
@@ -158,9 +157,6 @@ const scrollReveal = () => {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const starts = [titles(), bars(), photos(), banners(), pops(), cards()];
-
-  // Images that load late change the page height: recalculate the trigger points
-  window.addEventListener("load", () => ScrollTrigger.refresh());
   document.addEventListener("loaderDone", () => starts.forEach((start) => start()), { once: true });
 };
 

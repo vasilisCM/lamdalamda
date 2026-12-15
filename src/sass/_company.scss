@@ -3,6 +3,19 @@
 // Gradient bar on the left of a text block
 .company-bar {
   @extend %home-bar;
+
+  // Grows downwards on scroll (--bar is animated in src/js/pages/company.js)
+  &:before {
+    transform: scaleY(var(--bar, 1));
+    transform-origin: top;
+  }
+
+  // Wrapper added by the JS so the text can fade without the bar; keeps the parent's layout (e.g. text-container gap)
+  &__inner {
+    display: inherit;
+    flex-direction: inherit;
+    gap: inherit;
+  }
 }
 
 // Framed image with soft shadow

@@ -2514,6 +2514,16 @@ h4 {
   }
 }
 
+.company-bar:before {
+  transform: scaleY(var(--bar, 1));
+  transform-origin: top;
+}
+.company-bar__inner {
+  display: inherit;
+  flex-direction: inherit;
+  gap: inherit;
+}
+
 .company-image {
   background-color: #fff;
 }
@@ -3858,5 +3868,3 @@ h4 {
     font-size: clamp(18px, 0.78vw, 23.4px);
   }
 }
-
-/*# sourceMappingURL=main.css.map */

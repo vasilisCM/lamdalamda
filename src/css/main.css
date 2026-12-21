@@ -803,10 +803,10 @@ h4 {
   }
 }
 .main-menu__list a {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1px;
   width: fit-content;
   text-transform: uppercase;
   font-size: clamp(14px, 1.0309278351vw, 16px);
@@ -826,11 +826,20 @@ h4 {
 }
 .main-menu__list a:after {
   content: "";
+  position: absolute;
+  top: calc(100% + 1px);
+  left: -2px;
   width: calc(100% + 4px);
   height: 2px;
   background-color: #fff;
   clip-path: polygon(0 0, 0 0, 0 100%, 0% 100%);
   transition: clip-path ease 300ms;
+}
+@media only screen and (max-width: 1024px) {
+  .main-menu__list a:after {
+    top: auto;
+    bottom: 16px;
+  }
 }
 .main-menu__list a:hover:after {
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);

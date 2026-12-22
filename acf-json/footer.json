@@ -1,0 +1,46 @@
+{
+    "key": "group_99fb460dfe00",
+    "title": "Footer – Social",
+    "fields": [
+        {
+            "key": "field_393d8ecbec81",
+            "label": "Social: τίτλος",
+            "name": "social_heading",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Το κείμενο πάνω από τα social στο footer (π.χ. «Follow / Our Activity»). Με Enter αλλάζει γραμμή.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Follow\nOur Activity",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 2,
+            "placeholder": "",
+            "new_lines": "br"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "options_page",
+                "operator": "==",
+                "value": "global"
+            }
+        ]
+    ],
+    "menu_order": 10,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "Footer: το κείμενο πάνω από τα social (π.χ. Follow / Our Activity).",
+    "show_in_rest": 0,
+    "modified": 1797949179
+}

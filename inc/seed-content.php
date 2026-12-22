@@ -42,6 +42,7 @@ function lls_seed_steps()
     'news_nov_2026_en' => 'lls_seed_news_nov_2026_en',
     'acrylic_note' => 'lls_seed_acrylic_note',
     'social_heading' => 'lls_seed_social_heading',
+    'typography_spaces' => 'lls_seed_typography_spaces',
   );
 }
 
@@ -697,7 +698,7 @@ function lls_seed_sectors()
   lls_seed_fill('intro__sectors', array(
     'heading' => 'Η LAMDA LAMDA SOLUTIONS',
     'list'    => array(
-      array('text' => 'Λειτουργεί σύγχρονες μονάδες παραγωγής ρητινών, διασπορών και πρώτων υλών απορρυπαντικών (SLES 70 %, SLES 27 %, LABSA) στην Ελλάδα, καλύπτοντας την εγχώρια και διεθνή αγορά.'),
+      array('text' => 'Λειτουργεί σύγχρονες μονάδες παραγωγής ρητινών, διασπορών και πρώτων υλών απορρυπαντικών (SLES 70%, SLES 27%, LABSA) στην Ελλάδα, καλύπτοντας την εγχώρια και διεθνή αγορά.'),
       array('text' => 'Με έμφαση στη φροντίδα της ποιότητας, ελέγχουμε κάθε στάδιο, από την παραγωγή έως τη διανομή, διασφαλίζοντας σταθερότητα, απόδοση και βιωσιμότητα.'),
       array('text' => 'Αξιοποιώντας το εξειδικευμένο προσωπικό μας και τα πλήρως εξοπλισμένα εργαστήριά μας, οι τεχνικές και εμπορικές ομάδες μας συνεργάζονται στενά για την ανάπτυξη ολοκληρωμένων και προσαρμοσμένων λύσεων.'),
     ),
@@ -721,9 +722,9 @@ function lls_seed_sectors()
       array(
         'title'    => 'Απορρυπαντικά & καλλυντικά',
         'banner'   => lls_seed_image('sectors/banner-detergents.webp'),
-        'text'     => "Με βασικούς πυλώνες την παραγωγή LABSA και SLES (70 % & 27 %) η LAMDA LAMDA SOLUTIONS υποστηρίζει τη βιομηχανία απορρυπαντικών και προϊόντων προσωπικής φροντίδας, προσφέροντας προϊόντα υψηλής ποιότητας με σταθερή απόδοση.\n\nΕστιάζουμε στη συνεχή εξέλιξη σε τεχνικό, περιβαλλοντικό και λειτουργικό επίπεδο, ανταποκρινόμενοι στις σύγχρονες απαιτήσεις της αγοράς.\n\nΜε δέσμευση στη βιώσιμη ανάπτυξη και την υπεύθυνη λειτουργία, επενδύουμε διαρκώς στη βελτίωση των διαδικασιών και των προϊόντων μας.",
+        'text'     => "Με βασικούς πυλώνες την παραγωγή LABSA και SLES (70% & 27%) η LAMDA LAMDA SOLUTIONS υποστηρίζει τη βιομηχανία απορρυπαντικών και προϊόντων προσωπικής φροντίδας, προσφέροντας προϊόντα υψηλής ποιότητας με σταθερή απόδοση.\n\nΕστιάζουμε στη συνεχή εξέλιξη σε τεχνικό, περιβαλλοντικό και λειτουργικό επίπεδο, ανταποκρινόμενοι στις σύγχρονες απαιτήσεις της αγοράς.\n\nΜε δέσμευση στη βιώσιμη ανάπτυξη και την υπεύθυνη λειτουργία, επενδύουμε διαρκώς στη βελτίωση των διαδικασιών και των προϊόντων μας.",
         'image'    => lls_seed_image('sectors/detergents.webp'),
-        'products' => array(array('item' => 'LABSA'), array('item' => 'SLES 70 %'), array('item' => 'SLES 27 %'), array('item' => 'Κοκαμίδια'), array('item' => 'Αντιαφριστικά'), array('item' => 'Αρώματα'), array('item' => 'Καυστική σόδα υγρή 50%'), array('item' => 'EDTA'), array('item' => 'Γλυκερίνη'), array('item' => 'Ισοπροπυλική αλκοόλη'), array('item' => 'Τριαιθανολαμίνη'), array('item' => 'Κιτρικό οξύ'), array('item' => 'Υπερκαρβονικό νάτριο'), array('item' => 'Butyl glycol'), array('item' => 'Butyl diglycol'), array('item' => 'Φωσφορικό οξύ'), array('item' => 'Μπεταΐνες')),
+        'products' => array(array('item' => 'LABSA'), array('item' => 'SLES 70%'), array('item' => 'SLES 27%'), array('item' => 'Κοκαμίδια'), array('item' => 'Αντιαφριστικά'), array('item' => 'Αρώματα'), array('item' => 'Καυστική σόδα υγρή 50%'), array('item' => 'EDTA'), array('item' => 'Γλυκερίνη'), array('item' => 'Ισοπροπυλική αλκοόλη'), array('item' => 'Τριαιθανολαμίνη'), array('item' => 'Κιτρικό οξύ'), array('item' => 'Υπερκαρβονικό νάτριο'), array('item' => 'Butyl glycol'), array('item' => 'Butyl diglycol'), array('item' => 'Φωσφορικό οξύ'), array('item' => 'Μπεταΐνες')),
       ),
       array(
         'title'    => 'Πρώτες ύλες Πολυμερών',
@@ -1364,6 +1365,59 @@ function lls_seed_acrylic_note()
       if ($text === '* Περιεκτικότητα αρωματικών στο W.S. = 16–18%.') {
         update_post_meta($post_id, $key, '*Περιεκτικότης αρωματικών στο W.S. = 16–18%');
       }
+    }
+  }
+}
+
+// Typography: no space between a number and "%" ("70 %" -> "70%") and none before ":" ("Κείμενο :" -> "Κείμενο:").
+// Runs over pages, posts, products (all languages) and the Global options.
+function lls_seed_typography_fix($value)
+{
+  $value = preg_replace('/(\d)[ \x{00A0}\x{202F}]+%/u', '$1%', $value);
+  // A colon followed by a space or the end: leaves URLs (https://) and times (10:30) alone
+  $value = preg_replace('/([^\s<>])[ \x{00A0}\x{202F}]+:(?=\s|<|$)/u', '$1:', $value);
+  return $value;
+}
+
+function lls_seed_typography_spaces()
+{
+  $ids = get_posts(array(
+    'post_type'        => array('page', 'post', 'lls_product'),
+    'post_status'      => 'any',
+    'posts_per_page'   => -1,
+    'fields'           => 'ids',
+    'suppress_filters' => true,
+  ));
+
+  foreach ($ids as $post_id) {
+    $post = get_post($post_id);
+    $title = lls_seed_typography_fix($post->post_title);
+    $content = lls_seed_typography_fix($post->post_content);
+    if ($title !== $post->post_title || $content !== $post->post_content) {
+      wp_update_post(array('ID' => $post_id, 'post_title' => $title, 'post_content' => $content));
+    }
+
+    foreach (get_post_meta($post_id) as $key => $values) {
+      if (strpos($key, '_') === 0 || count($values) !== 1 || !is_string($values[0]) || is_serialized($values[0])) {
+        continue;
+      }
+      $new = lls_seed_typography_fix($values[0]);
+      if ($new !== $values[0]) {
+        update_post_meta($post_id, $key, $new);
+      }
+    }
+  }
+
+  // Global options (ACF stores them as options_<field name>, per language with WPML)
+  global $wpdb;
+  $options = $wpdb->get_results("SELECT option_name, option_value FROM {$wpdb->options} WHERE option_name LIKE 'options\\_%' AND option_name NOT LIKE '\\_%'");
+  foreach ($options as $option) {
+    if (is_serialized($option->option_value)) {
+      continue;
+    }
+    $new = lls_seed_typography_fix($option->option_value);
+    if ($new !== $option->option_value) {
+      update_option($option->option_name, $new);
     }
   }
 }

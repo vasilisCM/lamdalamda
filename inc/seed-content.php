@@ -44,6 +44,7 @@ function lls_seed_steps()
     'social_heading' => 'lls_seed_social_heading',
     'typography_spaces' => 'lls_seed_typography_spaces',
     'resins_f487_b505' => 'lls_seed_resins_f487_b505',
+    'product_ydryalos' => 'lls_seed_product_ydryalos',
   );
 }
 
@@ -585,6 +586,8 @@ function lls_seed_products_list()
     array('title' => 'Υγρή αμμωνία 25%', 'anchor' => 'ygri-ammonia', 'groups' => array(
     )),
     array('title' => 'Νιτρικό οξύ 60%', 'anchor' => 'nitriko-oxy', 'groups' => array(
+    )),
+    array('title' => 'Υδρύαλος', 'anchor' => 'ydryalos', 'groups' => array(
     )),
   );
 
@@ -1574,5 +1577,80 @@ function lls_seed_resins_f487_b505()
     if ($new !== null) {
       update_field('field_ee2319dce7f3', $new, $post_id);
     }
+  }
+}
+
+// New product after "Νιτρικό οξύ 60%": Υδρύαλος (EN: Sodium silicate (Water glass))
+function lls_seed_product_ydryalos()
+{
+  $products = get_posts(array(
+    'post_type'        => 'lls_product',
+    'post_status'      => 'any',
+    'posts_per_page'   => -1,
+    'orderby'          => 'menu_order',
+    'order'            => 'ASC',
+    'suppress_filters' => true,
+  ));
+  if (!$products) {
+    return false; // The products have not been created yet
+  }
+
+  $order = 0;
+  foreach ($products as $product) {
+    if ($product->post_title === 'Υδρύαλος') {
+      return; // Already there
+    }
+    $order = max($order, (int) $product->menu_order);
+  }
+  // Right after Νιτρικό οξύ 60% (the last product now)
+  foreach ($products as $product) {
+    if ($product->post_title === 'Νιτρικό οξύ 60%') {
+      $order = max($order, (int) $product->menu_order);
+    }
+  }
+
+  $greek = wp_insert_post(array(
+    'post_type'   => 'lls_product',
+    'post_status' => 'publish',
+    'post_title'  => 'Υδρύαλος',
+    'post_name'   => 'ydryalos',
+    'menu_order'  => $order + 1,
+  ));
+  if (!$greek || is_wp_error($greek)) {
+    return false;
+  }
+  update_field('field_ccb908bf463f', 'ydryalos', $greek);
+
+  if (!has_action('wpml_set_element_language_details')) {
+    return;
+  }
+  $default = apply_filters('wpml_default_language', null);
+  if (!$default) {
+    $default = 'el';
+  }
+  do_action('wpml_set_element_language_details', array(
+    'element_id'    => $greek,
+    'element_type'  => 'post_lls_product',
+    'trid'          => false,
+    'language_code' => $default,
+  ));
+  $trid = apply_filters('wpml_element_trid', null, $greek, 'post_lls_product');
+
+  $english = wp_insert_post(array(
+    'post_type'   => 'lls_product',
+    'post_status' => 'publish',
+    'post_title'  => 'Sodium silicate (Water glass)',
+    'post_name'   => 'sodium-silicate',
+    'menu_order'  => $order + 1,
+  ));
+  if ($english && !is_wp_error($english) && $trid) {
+    update_field('field_ccb908bf463f', 'sodium-silicate', $english);
+    do_action('wpml_set_element_language_details', array(
+      'element_id'           => $english,
+      'element_type'         => 'post_lls_product',
+      'trid'                 => $trid,
+      'language_code'        => 'en',
+      'source_language_code' => $default,
+    ));
   }
 }

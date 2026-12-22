@@ -63,7 +63,15 @@ if ($contact_info) {
 
     <!-- Social -->
     <div class="footer__social">
-      <div class="text"><?php esc_html_e('Follow', 'lamdalamda'); ?><br><?php esc_html_e('Our Activity', 'lamdalamda'); ?></div>
+      <?php
+      // Text above the social icons: Global > "Social: τίτλος" (per language with WPML)
+      $social_heading = get_field('social_heading', 'option');
+      ?>
+      <?php if ($social_heading) : ?>
+        <div class="text"><?php echo $social_heading; ?></div>
+      <?php else : ?>
+        <div class="text"><?php esc_html_e('Follow', 'lamdalamda'); ?><br><?php esc_html_e('Our Activity', 'lamdalamda'); ?></div>
+      <?php endif; ?>
       <?php if ($social) : ?>
         <ul class="footer__social-list">
           <?php foreach ($social as $item) : ?>

@@ -209,6 +209,27 @@
             ]
         },
         {
+            "key": "field_393d8ecbec81",
+            "label": "Social: τίτλος",
+            "name": "social_heading",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Το κείμενο πάνω από τα social στο footer (π.χ. «Follow / Our Activity»). Με Enter αλλάζει γραμμή.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "Follow\nOur Activity",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 2,
+            "placeholder": "",
+            "new_lines": "br"
+        },
+        {
             "key": "field_d193cee32f0c3",
             "label": "Social",
             "name": "social",
@@ -298,5 +319,5 @@
     "display_title": "",
     "allow_ai_access": false,
     "ai_description": "",
-    "modified": 1796817964
+    "modified": 1797945055
 }

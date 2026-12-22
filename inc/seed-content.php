@@ -41,6 +41,7 @@ function lls_seed_steps()
     'news_nov_2026' => 'lls_seed_news_nov_2026',
     'news_nov_2026_en' => 'lls_seed_news_nov_2026_en',
     'acrylic_note' => 'lls_seed_acrylic_note',
+    'social_heading' => 'lls_seed_social_heading',
   );
 }
 
@@ -194,6 +195,13 @@ function lls_seed_global()
   lls_seed_fill('social', array(
     array('label' => 'LinkedIn', 'link' => 'https://www.linkedin.com/'),
   ), 'option');
+  lls_seed_social_heading();
+}
+
+// Footer: text above the social icons, editable in Global
+function lls_seed_social_heading()
+{
+  lls_seed_fill('social_heading', "Follow\nOur Activity", 'option');
 }
 
 function lls_seed_pages()

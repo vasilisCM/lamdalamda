@@ -43,6 +43,7 @@ function lls_seed_steps()
     'acrylic_note' => 'lls_seed_acrylic_note',
     'social_heading' => 'lls_seed_social_heading',
     'typography_spaces' => 'lls_seed_typography_spaces',
+    'resins_f487_b505' => 'lls_seed_resins_f487_b505',
   );
 }
 
@@ -508,20 +509,21 @@ function lls_seed_products_list()
           lls_seed_values(array('F-474', '48%', 'F.A.', '55%', 'D40/X', '50–90 dPa.s', 'max 12', 'max 6'), 1),
           lls_seed_values(array('F-482', '48%', 'F.A.', '55%', 'W.S./X', '50–90 dPa.s', 'max 11', 'max 6'), 1),
           lls_seed_values(array('F-484', '48%', 'F.A.', '55%', 'D40/X', '50–90 dPa.s', 'max 11', 'max 6'), 1),
+          lls_seed_values(array('F-487', '48%', 'F.A.', '70%', 'X', '30–60 dPa.s', 'max 12', 'max 6'), 1),
           lls_seed_values(array('F-1487', '48%', 'F.A.', '75%', 'X/MP', '30–50 dPa.s', 'max 12', 'max 6'), 1),
           lls_seed_values(array('F-507', '50%', 'F.A.', '70%', 'T', '15–25 dPa.s', 'max 18', 'max 6'), 1),
           lls_seed_values(array('S-504', '50%', 'S', '60%', 'W.S.', '70–100 dPa.s', 'max 12', 'max 5'), 1),
         ),
-        'applications_columns' => lls_seed_labels(array('Εφαρμογές', 'F-474', 'F-482', 'F-484', 'F-1487', 'F-507', 'S-504')),
+        'applications_columns' => lls_seed_labels(array('Εφαρμογές', 'F-474', 'F-482', 'F-484', 'F-487', 'F-1487', 'F-507', 'S-504')),
         'applications' => array(
-          array('label' => 'Χρώματα επισκευής αυτοκινήτων') + lls_seed_values(array('●', '●', '●', '●', '-', '-'), 2),
-          array('label' => 'Χρώματα μηχανών') + lls_seed_values(array('●', '●', '●', '●', '-', '○'), 2),
-          array('label' => 'Αστάρια μετάλλου') + lls_seed_values(array('○', '○', '○', '○', '-', '●'), 2),
-          array('label' => 'Βιομηχανικά χρώματα') + lls_seed_values(array('●', '●', '●', '●', '●', '●'), 2),
-          array('label' => 'Βερνίκια θαλάσσης') + lls_seed_values(array('-', '-', '-', '-', '-', '○'), 2),
-          array('label' => 'Χρώματα καλοριφέρ') + lls_seed_values(array('●', '●', '●', '●', '-', '-'), 2),
-          array('label' => 'Στόκοι') + lls_seed_values(array('-', '-', '-', '-', '-', '○'), 2),
-          array('label' => 'Χρώματα διαγραμμίσεως') + lls_seed_values(array('-', '-', '-', '-', '●', '-'), 2),
+          array('label' => 'Χρώματα επισκευής αυτοκινήτων') + lls_seed_values(array('●', '●', '●', '●', '●', '-', '-'), 2),
+          array('label' => 'Χρώματα μηχανών') + lls_seed_values(array('●', '●', '●', '●', '●', '-', '○'), 2),
+          array('label' => 'Αστάρια μετάλλου') + lls_seed_values(array('○', '○', '○', '○', '○', '-', '●'), 2),
+          array('label' => 'Βιομηχανικά χρώματα') + lls_seed_values(array('●', '●', '●', '●', '●', '●', '●'), 2),
+          array('label' => 'Βερνίκια θαλάσσης') + lls_seed_values(array('-', '-', '-', '-', '-', '-', '○'), 2),
+          array('label' => 'Χρώματα καλοριφέρ') + lls_seed_values(array('●', '●', '●', '●', '●', '-', '-'), 2),
+          array('label' => 'Στόκοι') + lls_seed_values(array('-', '-', '-', '-', '-', '-', '○'), 2),
+          array('label' => 'Χρώματα διαγραμμίσεως') + lls_seed_values(array('-', '-', '-', '-', '-', '●', '-'), 2),
         ),
         'note' => 'F.A.: Λιπαρά Οξέα (Fatty Acids). S: Σογιέλαιο (Soybean Oil). SP: Ειδικά Έλαια / Λιπαρά Οξέα (Special Oils / Fatty Acids). W.S.: White Spirit. D40: Shellsol D40 (Shell). T: Τολουόλη (Toluene). X: Ξυλόλη (Xylene). MP: Methoxy Propanol.
 *Περιεκτικότης αρωματικών στο W.S. = 16–18%', 'tds' => '', 'sds' => ''),
@@ -553,7 +555,6 @@ function lls_seed_products_list()
       array('subtitle' => 'ΑΚΡΥΛΙΚΕΣ ΡΗΤΙΝΕΣ ΔΙΑΛΥΤΟΥ | ΘΕΡΜΟΠΛΑΣΤΙΚΕΣ', 'name' => 'LAUROCRYL®',
         'columns' => lls_seed_labels(array('Προϊόν', 'Μη πτητικά', 'Διαλύτης', 'Ιξώδες (25°C)', 'Οξύτητα')),
         'rows' => array(
-          lls_seed_values(array('B-505', '60%', 'Τολουόλη', '30–90 dPa.s', 'max 7'), 1),
           lls_seed_values(array('B-516', '60%', 'Ξυλόλη', '30–90 dPa.s', 'max 7'), 1),
           lls_seed_values(array('B-700', '60%', 'Τολουόλη', '20–50 dPa.s', 'max 18'), 1),
           lls_seed_values(array('B-711', '60%', 'Ξυλόλη', '30–90 dPa.s', 'max 18'), 1),
@@ -561,13 +562,13 @@ function lls_seed_products_list()
           lls_seed_values(array('B-800', '60%', 'White Spirit*', '80–120 dPa.s', 'max 5'), 1),
           lls_seed_values(array('B-900', '60%', 'Shellsol D40', '45–85 dPa.s', 'max 5'), 1),
         ),
-        'applications_columns' => lls_seed_labels(array('Εφαρμογές', 'B-505', 'B-516', 'B-700', 'B-711', 'B-731', 'B-800', 'B-900')),
+        'applications_columns' => lls_seed_labels(array('Εφαρμογές', 'B-516', 'B-700', 'B-711', 'B-731', 'B-800', 'B-900')),
         'applications' => array(
-          array('label' => 'Αστάρια τοίχου') + lls_seed_values(array('●', '●', '-', '-', '-', '●', '●'), 2),
-          array('label' => 'Βερνίκι πέτρας') + lls_seed_values(array('●', '●', '-', '-', '-', '-', '-'), 2),
-          array('label' => 'Χρώματα σπρέι') + lls_seed_values(array('-', '●', '-', '●', '●', '-', '-'), 2),
-          array('label' => 'Χρώματα διαγραμμίσεως οδών') + lls_seed_values(array('-', '-', '●', '●', '●', '-', '-'), 2),
-          array('label' => 'Χρώματα τοίχου') + lls_seed_values(array('-', '-', '-', '-', '-', '●', '●'), 2),
+          array('label' => 'Αστάρια τοίχου') + lls_seed_values(array('●', '-', '-', '-', '●', '●'), 2),
+          array('label' => 'Βερνίκι πέτρας') + lls_seed_values(array('●', '-', '-', '-', '-', '-'), 2),
+          array('label' => 'Χρώματα σπρέι') + lls_seed_values(array('●', '-', '●', '●', '-', '-'), 2),
+          array('label' => 'Χρώματα διαγραμμίσεως οδών') + lls_seed_values(array('-', '●', '●', '●', '-', '-'), 2),
+          array('label' => 'Χρώματα τοίχου') + lls_seed_values(array('-', '-', '-', '-', '●', '●'), 2),
         ),
         'note' => '*Περιεκτικότης αρωματικών στο W.S. = 16–18%', 'tds' => '', 'sds' => ''),
     )),
@@ -1418,6 +1419,160 @@ function lls_seed_typography_spaces()
     $new = lls_seed_typography_fix($option->option_value);
     if ($new !== $option->option_value) {
       update_option($option->option_name, $new);
+    }
+  }
+}
+
+/* ---------- Resin tables: new F-487 (medium oil alkyds), B-505 removed (acrylics) ---------- */
+
+// Application cells of one row as a list (value_2 … value_8), in column order
+function lls_seed_application_cells($row, $count)
+{
+  $cells = array();
+  for ($i = 0; $i < $count; $i++) {
+    $key = 'value_' . ($i + 2);
+    $cells[] = isset($row[$key]) ? $row[$key] : '';
+  }
+  return $cells;
+}
+
+function lls_seed_set_application_cells($row, $cells)
+{
+  for ($i = 0; $i < 7; $i++) {
+    $row['value_' . ($i + 2)] = isset($cells[$i]) ? $cells[$i] : '';
+  }
+  return $row;
+}
+
+function lls_seed_row_index($rows, $product)
+{
+  foreach ((array) $rows as $index => $row) {
+    if (isset($row['value_1']) && trim($row['value_1']) === $product) {
+      return $index;
+    }
+  }
+  return -1;
+}
+
+function lls_seed_column_index($columns, $product)
+{
+  foreach ((array) $columns as $index => $column) {
+    if (isset($column['label']) && trim($column['label']) === $product) {
+      return $index;
+    }
+  }
+  return -1;
+}
+
+// Pure transform on the "groups" repeater of a product; returns null when nothing changes
+function lls_seed_resin_tables_transform($groups)
+{
+  $changed = false;
+  $f487 = array(
+    'Χρώματα επισκευής αυτοκινήτων' => '●',
+    'Χρώματα μηχανών'               => '●',
+    'Αστάρια μετάλλου'              => '○',
+    'Βιομηχανικά χρώματα'           => '●',
+    'Βερνίκια θαλάσσης'             => '-',
+    'Χρώματα καλοριφέρ'             => '●',
+    'Στόκοι'                        => '-',
+    'Χρώματα διαγραμμίσεως'         => '-',
+  );
+
+  foreach ($groups as $g => $group) {
+    $rows = isset($group['rows']) && is_array($group['rows']) ? $group['rows'] : array();
+    $columns = isset($group['applications_columns']) && is_array($group['applications_columns']) ? $group['applications_columns'] : array();
+    $applications = isset($group['applications']) && is_array($group['applications']) ? $group['applications'] : array();
+
+    // F-487 after F-484 (medium oil table: has F-484 and F-1487, no F-487 yet)
+    $after = lls_seed_row_index($rows, 'F-484');
+    if ($after >= 0 && lls_seed_row_index($rows, 'F-1487') >= 0 && lls_seed_row_index($rows, 'F-487') < 0) {
+      $new_row = array('value_1' => 'F-487', 'value_2' => '48%', 'value_3' => 'F.A.', 'value_4' => '70%', 'value_5' => 'X', 'value_6' => '30–60 dPa.s', 'value_7' => 'max 12', 'value_8' => 'max 6');
+      array_splice($rows, $after + 1, 0, array($new_row));
+      $groups[$g]['rows'] = $rows;
+
+      $col = lls_seed_column_index($columns, 'F-484');
+      if ($col > 0 && lls_seed_column_index($columns, 'F-487') < 0 && count($columns) < 8) {
+        $product_count = count($columns) - 1;
+        $f474 = lls_seed_column_index($columns, 'F-474');
+        array_splice($columns, $col + 1, 0, array(array('label' => 'F-487')));
+        foreach ($applications as $a => $row) {
+          $cells = lls_seed_application_cells($row, $product_count);
+          $label = isset($row['label']) ? trim(wp_strip_all_tags($row['label'])) : '';
+          if (isset($f487[$label])) {
+            $symbol = $f487[$label];
+          } elseif ($f474 > 0) {
+            $symbol = $cells[$f474 - 1];
+          } else {
+            $symbol = '-';
+          }
+          array_splice($cells, $col, 0, array($symbol)); // cell list starts at the first product column
+          $applications[$a] = lls_seed_set_application_cells($row, $cells);
+        }
+        $groups[$g]['applications_columns'] = $columns;
+        $groups[$g]['applications'] = $applications;
+      }
+      $changed = true;
+    }
+
+    // B-505 out of the acrylic tables
+    $b505 = lls_seed_row_index($rows, 'B-505');
+    if ($b505 >= 0) {
+      array_splice($rows, $b505, 1);
+      $groups[$g]['rows'] = $rows;
+      $col = lls_seed_column_index($columns, 'B-505');
+      if ($col > 0) {
+        $product_count = count($columns) - 1;
+        array_splice($columns, $col, 1);
+        foreach ($applications as $a => $row) {
+          $cells = lls_seed_application_cells($row, $product_count);
+          array_splice($cells, $col - 1, 1);
+          $applications[$a] = lls_seed_set_application_cells($row, $cells);
+        }
+        $groups[$g]['applications_columns'] = $columns;
+        $groups[$g]['applications'] = $applications;
+      }
+      $changed = true;
+    }
+  }
+
+  if ($changed) {
+    return $groups;
+  }
+  return null;
+}
+
+function lls_seed_resins_f487_b505()
+{
+  if (!function_exists('get_field')) {
+    return false;
+  }
+  $products = get_posts(array(
+    'post_type'        => 'lls_product',
+    'post_status'      => 'any',
+    'posts_per_page'   => -1,
+    'fields'           => 'ids',
+    'suppress_filters' => true,
+  ));
+  if (!$products) {
+    return false;
+  }
+
+  foreach ($products as $post_id) {
+    $groups = get_field('groups', $post_id);
+    if (!is_array($groups)) {
+      continue;
+    }
+    // Save back raw values: notes without the <p> formatting, files as attachment IDs
+    foreach ($groups as $g => $group) {
+      $groups[$g]['note'] = get_post_meta($post_id, 'groups_' . $g . '_note', true);
+      foreach (array('tds', 'sds') as $file) {
+        $groups[$g][$file] = get_post_meta($post_id, 'groups_' . $g . '_' . $file, true);
+      }
+    }
+    $new = lls_seed_resin_tables_transform($groups);
+    if ($new !== null) {
+      update_field('field_ee2319dce7f3', $new, $post_id);
     }
   }
 }

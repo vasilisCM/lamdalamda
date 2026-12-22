@@ -40,16 +40,26 @@
             <img src="<?php echo $map['image']; ?>" alt="">
           </a>
         <?php endif; ?>
-        <div class="text contact-page__info">
+        <ul class="text contact-page__info">
           <?php if ($location['label']) : ?>
-            <a href="<?php echo esc_url($location['link']); ?>" target="_blank" rel="noopener"><?php echo $location['label']; ?></a>
+            <li class="contact-page__info-item">
+              <img src="<?php echo get_template_directory_uri(); ?>/assets/img/icons/location.svg" alt="">
+              <a href="<?php echo esc_url($location['link']); ?>" target="_blank" rel="noopener"><?php echo $location['label']; ?></a>
+            </li>
           <?php endif; ?>
           <?php if ($email) : ?>
-            <a href="mailto:<?php echo $email; ?>">M. <?php echo $email; ?></a>
+            <li class="contact-page__info-item">
+              <img src="<?php echo get_template_directory_uri(); ?>/assets/img/icons/email.svg" alt="">
+              <a href="mailto:<?php echo $email; ?>"><?php echo $email; ?></a>
+            </li>
           <?php endif; ?>
           <?php if ($tel['label']) : ?>
-            <a href="<?php echo esc_url($tel['link']); ?>">T. <?php echo $tel['label']; ?></a>
+            <li class="contact-page__info-item">
+              <img src="<?php echo get_template_directory_uri(); ?>/assets/img/icons/phone.svg" alt="">
+              <a href="<?php echo esc_url($tel['link']); ?>"><?php echo $tel['label']; ?></a>
+            </li>
           <?php endif; ?>
+        </ul>
         </div>
       </div>
     </div>

@@ -99,8 +99,10 @@
   }
 
   &__info {
+    @include clear-styles;
     display: flex;
     flex-direction: column;
+    gap: cross-media(4px, $box, 8px);
     padding: 12px cross-media(16px, $box, 34px) cross-media(32px, $box, 71px);
     font-weight: 300;
     line-height: 1.68;
@@ -113,6 +115,19 @@
       &:hover {
         color: $primary;
       }
+    }
+  }
+
+  // Icon + link, as in the footer
+  &__info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: cross-media(10px, $box, 16px);
+
+    & img {
+      flex-shrink: 0;
+      width: cross-media(18px, $box, 22px);
+      margin-top: 0.3em;
     }
   }
 

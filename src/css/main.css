@@ -3676,8 +3676,16 @@ h4 {
   object-fit: cover;
 }
 .contact-page__info {
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  text-decoration: none;
+  list-style-type: none;
   display: flex;
   flex-direction: column;
+  gap: clamp(4px, 0.5154639175vw, 8px);
   padding: 12px clamp(16px, 2.1907216495vw, 34px) clamp(32px, 4.574742268vw, 71px);
   font-weight: 300;
   line-height: 1.68;
@@ -3689,6 +3697,16 @@ h4 {
 }
 .contact-page__info a:hover {
   color: #008fde;
+}
+.contact-page__info-item {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(10px, 1.0309278351vw, 16px);
+}
+.contact-page__info-item img {
+  flex-shrink: 0;
+  width: clamp(18px, 1.4175257732vw, 22px);
+  margin-top: 0.3em;
 }
 @media only screen and (min-width: 1921px) {
   .contact-page__cards {

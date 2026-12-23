@@ -3052,7 +3052,7 @@ h4 {
 .network-pin__label {
   position: absolute;
   overflow: hidden;
-  font-size: max(10px, var(--pin) * 0.4286);
+  font-size: max(12px, 1.4894cqw);
   line-height: 1.08;
   text-align: left;
   white-space: nowrap;

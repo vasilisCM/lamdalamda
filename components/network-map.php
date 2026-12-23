@@ -30,7 +30,7 @@ $map_pins = array(
       $classes .= ' js-network-hint';
     }
     ?>
-    <button class="<?php echo $classes; ?>" type="button" style="--x: <?php echo $pin['x']; ?>%; --y: <?php echo $pin['y']; ?>%;" aria-label="<?php echo esc_attr(wp_strip_all_tags(str_replace(array('<br />', '<br>'), ' ', (string) $name))); ?>">
+    <button class="<?php echo $classes; ?>" type="button" style="--x: <?php echo $pin['x']; ?>%; --y: <?php echo $pin['y']; ?>%;" aria-label="<?php echo esc_attr(trim(preg_replace('/\s+/u', ' ', wp_strip_all_tags(str_replace(array('<br />', '<br>'), ' ', (string) $name))))); ?>">
       <span class="network-pin__halo" aria-hidden="true"></span>
       <svg class="network-pin__icon" viewBox="0 0 28 28" aria-hidden="true">
         <circle class="network-pin__fill" cx="14" cy="14" r="13.8"/>

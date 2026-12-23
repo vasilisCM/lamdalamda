@@ -533,7 +533,7 @@
   &__label {
     position: absolute;
     overflow: hidden;
-    font-size: max(10px, calc(var(--pin) * 0.4286)); // 12px at 1920
+    font-size: max(12px, 1.4894cqw); // 14px at 1920 (map box 940px), never below 12px; grows with the map on large screens
     line-height: 1.08;
     text-align: left;
     white-space: nowrap;

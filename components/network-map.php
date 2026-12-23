@@ -38,10 +38,7 @@ $map_pins = array(
         <g fill="#fff"><?php echo $pin_glyphs[$pin['glyph']]; ?></g>
       </svg>
       <?php if ($name) : ?>
-        <span class="network-pin__line" aria-hidden="true">
-          <span class="network-pin__line-v"></span>
-          <span class="network-pin__line-h"></span>
-        </span>
+        <svg class="network-pin__line" width="0" height="0" aria-hidden="true"><path pathLength="1" d=""/></svg>
         <span class="network-pin__label" aria-hidden="true"><span class="network-pin__label-text"><?php echo $name; ?></span></span>
       <?php endif; ?>
     </button>

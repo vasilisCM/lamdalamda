@@ -10,6 +10,33 @@ const networkMap = () => {
   const pins = [...map.querySelectorAll(".network-pin")];
   const canHover = window.matchMedia("(hover: hover)").matches;
 
+  // Line path: up/down from the pin, then along the bottom of the name, as long as the name is wide
+  const drawLines = () => {
+    pins.forEach((pin) => {
+      const svg = pin.querySelector(".network-pin__line");
+      const text = pin.querySelector(".network-pin__label-text");
+      if (!svg || !text) return;
+
+      const w = Math.max(Math.ceil(text.offsetWidth), 1);
+      const v = Math.max(pin.offsetWidth * 0.4127, 4); // vertical part: 11.5px for a 28px pin
+      const up = pin.className.includes("--up-");
+      const right = pin.className.includes("-right");
+      const x = right ? 0.5 : w - 0.5; // the vertical part sits on the pin centre
+      const y0 = up ? v : 0; // start at the pin
+      const y1 = up ? 0.5 : v - 0.5; // corner
+      const x1 = right ? w : 0; // end of the horizontal part
+
+      svg.setAttribute("width", w);
+      svg.setAttribute("height", v);
+      svg.setAttribute("viewBox", `0 0 ${w} ${v}`);
+      svg.querySelector("path").setAttribute("d", `M${x} ${y0}L${x} ${y1}L${x1} ${y1}`);
+    });
+  };
+
+  drawLines();
+  if ("ResizeObserver" in window) new ResizeObserver(drawLines).observe(map);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(drawLines);
+
   if (!canHover) {
     const closeAll = (except) => pins.forEach((pin) => pin !== except && pin.classList.remove("is-active"));
 

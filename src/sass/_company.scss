@@ -371,6 +371,11 @@
     align-self: start;
     max-width: 690px;
     margin-top: cross-media(24px, $box, 34px);
+
+    // Desktop: half the width, so on smaller screens it covers less of the map
+    @include view(lg-min) {
+      width: 50%;
+    }
   }
 
   &__text {
@@ -408,7 +413,6 @@
 .network-map {
   --pin: max(14px, 2.902cqw); // 28px at 1920; small screens: the pins around Athens are close together
   --line-v: calc(var(--pin) * 0.4127); // 11.5px
-  --line-h: calc(var(--pin) * 2); // 56px
   --fade: 0.4s;
   position: relative;
   justify-self: end;
@@ -498,35 +502,23 @@
     }
   }
 
-  // Line: short vertical part from the pin, then the horizontal part
+  // Line: one SVG path (vertical part from the pin, then the horizontal part under the name),
+  // drawn with stroke-dashoffset. Its size and shape are set in src/js/global/networkMap.js.
   &__line {
     position: absolute;
-    left: 50%;
-    width: 0;
-    height: 0;
+    overflow: visible;
     opacity: 0;
     transition: opacity var(--fade) ease;
     pointer-events: none;
-  }
 
-  &__line-v,
-  &__line-h {
-    position: absolute;
-    background-color: $white;
-    transition: transform 0s linear var(--fade); // Reset only after the fade-out
-  }
-
-  &__line-v {
-    left: -0.5px;
-    width: 1px;
-    height: var(--line-v);
-    transform: scaleY(0);
-  }
-
-  &__line-h {
-    height: 1px;
-    width: var(--line-h);
-    transform: scaleX(0);
+    & path {
+      fill: none;
+      stroke: $white;
+      stroke-width: 1;
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      transition: stroke-dashoffset 0s linear var(--fade); // Reset only after the fade-out
+    }
   }
 
   // Name above the line, revealed from the bottom up
@@ -555,15 +547,6 @@
       bottom: 100%;
     }
 
-    .network-pin__line-v {
-      bottom: 0;
-      transform-origin: bottom;
-    }
-
-    .network-pin__line-h {
-      bottom: var(--line-v);
-    }
-
     .network-pin__label {
       bottom: calc(100% + var(--line-v) + 2px);
     }
@@ -575,15 +558,6 @@
       top: 100%;
     }
 
-    .network-pin__line-v {
-      top: 0;
-      transform-origin: top;
-    }
-
-    .network-pin__line-h {
-      top: var(--line-v);
-    }
-
     .network-pin__label {
       top: calc(100% + var(--line-v) + 4px);
     }
@@ -591,25 +565,23 @@
 
   &--up-right,
   &--down-right {
-    .network-pin__line-h {
-      left: 0;
-      transform-origin: left;
+    .network-pin__line {
+      left: calc(50% - 0.5px);
     }
 
     .network-pin__label {
-      left: calc(50% - 1px);
+      left: calc(50% - 0.5px);
     }
   }
 
   &--up-left,
   &--down-left {
-    .network-pin__line-h {
-      right: 0;
-      transform-origin: right;
+    .network-pin__line {
+      right: calc(50% - 0.5px);
     }
 
     .network-pin__label {
-      right: calc(50% - 1px);
+      right: calc(50% - 0.5px);
       text-align: right;
     }
   }

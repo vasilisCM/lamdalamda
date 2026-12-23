@@ -51,18 +51,13 @@
     opacity: 1;
   }
 
-  .network-pin__line-v {
-    transform: none;
-    transition: transform 0.2s ease-out 0.1s;
-  }
-
-  .network-pin__line-h {
-    transform: none;
-    transition: transform 0.3s ease-out 0.3s;
+  .network-pin__line path {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.5s ease-out 0.1s;
   }
 
   .network-pin__label-text {
     transform: none;
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.5s;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
   }
 }

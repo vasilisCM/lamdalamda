@@ -2908,6 +2908,11 @@ h4 {
   max-width: 690px;
   margin-top: clamp(24px, 2.1907216495vw, 34px);
 }
+@media only screen and (min-width: 1025px) {
+  .network-company__content {
+    width: 50%;
+  }
+}
 .network-company__text {
   margin-top: clamp(16px, 1.6108247423vw, 25px);
   line-height: 1.45;
@@ -2937,7 +2942,6 @@ h4 {
 .network-map {
   --pin: max(14px, 2.902cqw);
   --line-v: calc(var(--pin) * 0.4127);
-  --line-h: calc(var(--pin) * 2);
   --fade: 0.4s;
   position: relative;
   justify-self: end;
@@ -3026,28 +3030,18 @@ h4 {
 }
 .network-pin__line {
   position: absolute;
-  left: 50%;
-  width: 0;
-  height: 0;
+  overflow: visible;
   opacity: 0;
   transition: opacity var(--fade) ease;
   pointer-events: none;
 }
-.network-pin__line-v, .network-pin__line-h {
-  position: absolute;
-  background-color: #fff;
-  transition: transform 0s linear var(--fade);
-}
-.network-pin__line-v {
-  left: -0.5px;
-  width: 1px;
-  height: var(--line-v);
-  transform: scaleY(0);
-}
-.network-pin__line-h {
-  height: 1px;
-  width: var(--line-h);
-  transform: scaleX(0);
+.network-pin__line path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0s linear var(--fade);
 }
 .network-pin__label {
   position: absolute;
@@ -3068,42 +3062,26 @@ h4 {
 .network-pin--up-right .network-pin__line, .network-pin--up-left .network-pin__line {
   bottom: 100%;
 }
-.network-pin--up-right .network-pin__line-v, .network-pin--up-left .network-pin__line-v {
-  bottom: 0;
-  transform-origin: bottom;
-}
-.network-pin--up-right .network-pin__line-h, .network-pin--up-left .network-pin__line-h {
-  bottom: var(--line-v);
-}
 .network-pin--up-right .network-pin__label, .network-pin--up-left .network-pin__label {
   bottom: calc(100% + var(--line-v) + 2px);
 }
 .network-pin--down-right .network-pin__line, .network-pin--down-left .network-pin__line {
   top: 100%;
 }
-.network-pin--down-right .network-pin__line-v, .network-pin--down-left .network-pin__line-v {
-  top: 0;
-  transform-origin: top;
-}
-.network-pin--down-right .network-pin__line-h, .network-pin--down-left .network-pin__line-h {
-  top: var(--line-v);
-}
 .network-pin--down-right .network-pin__label, .network-pin--down-left .network-pin__label {
   top: calc(100% + var(--line-v) + 4px);
 }
-.network-pin--up-right .network-pin__line-h, .network-pin--down-right .network-pin__line-h {
-  left: 0;
-  transform-origin: left;
+.network-pin--up-right .network-pin__line, .network-pin--down-right .network-pin__line {
+  left: calc(50% - 0.5px);
 }
 .network-pin--up-right .network-pin__label, .network-pin--down-right .network-pin__label {
-  left: calc(50% - 1px);
+  left: calc(50% - 0.5px);
 }
-.network-pin--up-left .network-pin__line-h, .network-pin--down-left .network-pin__line-h {
-  right: 0;
-  transform-origin: right;
+.network-pin--up-left .network-pin__line, .network-pin--down-left .network-pin__line {
+  right: calc(50% - 0.5px);
 }
 .network-pin--up-left .network-pin__label, .network-pin--down-left .network-pin__label {
-  right: calc(50% - 1px);
+  right: calc(50% - 0.5px);
   text-align: right;
 }
 @media (hover: hover) {
@@ -3124,17 +3102,13 @@ h4 {
   .network-pin:hover .network-pin__label {
     opacity: 1;
   }
-  .network-pin:hover .network-pin__line-v {
-    transform: none;
-    transition: transform 0.2s ease-out 0.1s;
-  }
-  .network-pin:hover .network-pin__line-h {
-    transform: none;
-    transition: transform 0.3s ease-out 0.3s;
+  .network-pin:hover .network-pin__line path {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 0.5s ease-out 0.1s;
   }
   .network-pin:hover .network-pin__label-text {
     transform: none;
-    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.5s;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
   }
 }
 .network-pin:focus-visible, .network-pin.is-active {
@@ -3155,17 +3129,13 @@ h4 {
 .network-pin.is-active .network-pin__label {
   opacity: 1;
 }
-.network-pin:focus-visible .network-pin__line-v, .network-pin.is-active .network-pin__line-v {
-  transform: none;
-  transition: transform 0.2s ease-out 0.1s;
-}
-.network-pin:focus-visible .network-pin__line-h, .network-pin.is-active .network-pin__line-h {
-  transform: none;
-  transition: transform 0.3s ease-out 0.3s;
+.network-pin:focus-visible .network-pin__line path, .network-pin.is-active .network-pin__line path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.5s ease-out 0.1s;
 }
 .network-pin:focus-visible .network-pin__label-text, .network-pin.is-active .network-pin__label-text {
   transform: none;
-  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.5s;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
 }
 .network-pin.is-hint .network-pin__halo {
   animation: network-hint 1.6s ease-in-out 1;

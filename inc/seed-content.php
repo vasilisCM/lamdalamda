@@ -49,6 +49,8 @@ function lls_seed_steps()
     'home_hero_intro_nobreaks' => 'lls_seed_home_hero_intro_nobreaks',
     'product_files' => 'lls_seed_product_files',
     'company_map' => 'lls_seed_company_map',
+    'products_cta' => 'lls_seed_products_cta',
+    'network_text_pipes' => 'lls_seed_network_text_pipes',
   );
 }
 
@@ -454,7 +456,7 @@ function lls_seed_company()
 
   lls_seed_fill('network__company', array(
     'heading'   => 'Δίκτυο αποθηκών',
-    'text'      => 'Το δίκτυο αποθηκών μας σε στρατηγικά σημεία της Ελλάδας (Αποθήκη Ασπρόπυργος, Οινόφυτα, Θεσσαλονίκη, Εργοστάσια Αυλίδα, Αταλάντη, Γραφεία Αθήνα), σε συνδυασμό με ευέλικτες λύσεις logistics, εξασφαλίζει άμεση και αξιόπιστη διανομή στην Ελλάδα, τα Βαλκάνια και άλλες χώρες.',
+    'text'      => 'Το δίκτυο αποθηκών μας σε στρατηγικά σημεία της Ελλάδας (Αποθήκες: Ασπρόπυργος, Οινόφυτα, Θεσσαλονίκη | Εργοστάσια: Αυλίδα, Αταλάντη | Γραφεία: Αθήνα), σε συνδυασμό με ευέλικτες λύσεις logistics, εξασφαλίζει άμεση και αξιόπιστη διανομή στην Ελλάδα, τα Βαλκάνια και άλλες χώρες.',
     'heading_2' => 'Συνεργασίες',
     'text_2'    => 'Συνεργαζόμαστε με αξιόπιστους παραγωγούς και προμηθευτές, εξασφαλίζοντας υψηλή ποιότητα, συμμόρφωση και σταθερότητα.',
     'image'     => lls_seed_image('company/network.webp'),
@@ -1792,5 +1794,39 @@ function lls_seed_company_map()
   );
   foreach ($names as $key => $name) {
     lls_seed_fill('map_' . $key . '__company', $name, $id);
+  }
+}
+
+// Products: closing text after the list, linking to Contact
+function lls_seed_products_cta()
+{
+  $id = lls_seed_page_id('proionta');
+  $contact = lls_seed_page_id('epikoinonia');
+  if (!$id || !$contact) {
+    return false;
+  }
+  lls_seed_fill('cta__products', '<p>Για τεχνικά δελτία (TDS/SDS) και προσφορές για τα υπόλοιπα προϊόντα μας, <a href="' . esc_url(get_permalink($contact)) . '">επικοινωνήστε μαζί μας</a>.</p>', $id);
+}
+
+// Company > Δίκτυο αποθηκών: "|" between the categories in the brackets
+function lls_seed_network_text_pipes()
+{
+  $id = lls_seed_page_id('etaireia');
+  if (!$id) {
+    return false;
+  }
+  $new = '(Αποθήκες: Ασπρόπυργος, Οινόφυτα, Θεσσαλονίκη | Εργοστάσια: Αυλίδα, Αταλάντη | Γραφεία: Αθήνα)';
+  $old = array(
+    '(Αποθήκες: Ασπρόπυργος, Οινόφυτα, Θεσσαλονίκη, Εργοστάσια: Αυλίδα, Αταλάντη, Γραφεία: Αθήνα)',
+    '(Αποθήκη Ασπρόπυργος, Οινόφυτα, Θεσσαλονίκη, Εργοστάσια Αυλίδα, Αταλάντη, Γραφεία Αθήνα)',
+  );
+  foreach (get_post_meta($id) as $key => $values) {
+    if (strpos($key, '_') === 0 || count($values) !== 1 || !is_string($values[0])) {
+      continue;
+    }
+    $value = str_replace($old, $new, $values[0]);
+    if ($value !== $values[0]) {
+      update_post_meta($id, $key, $value);
+    }
   }
 }

@@ -23,6 +23,32 @@ $products-green: #1ada81;
     margin-top: cross-media(20px, $box, 38px);
   }
 
+  // Closing text after the list, with a link to Contact
+  &__cta {
+    margin-top: cross-media(32px, $box, 56px);
+    padding-left: cross-media(0px, $box, 42px);
+    line-height: 1.4;
+
+    & p {
+      margin: 0;
+    }
+
+    & a {
+      color: $primary;
+      text-decoration: underline;
+      text-underline-offset: 0.15em;
+      transition: color 0.3s ease;
+
+      &:hover {
+        color: $accent;
+      }
+    }
+
+    @include view(xxl) {
+      margin-top: cross-media(56px, $xxl-breakpoint, calc(56px * $xxl-scale));
+    }
+  }
+
   &__toggle {
     display: flex;
     align-items: center;

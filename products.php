@@ -172,6 +172,11 @@
         <?php endforeach;
         endif; ?>
       </div>
+
+      <?php $cta = get_field('cta__products'); ?>
+      <?php if ($cta) : ?>
+        <div class="text-l black text-container list-products__cta"><?php echo $cta; ?></div>
+      <?php endif; ?>
     </div>
   </section>
 

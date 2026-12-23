@@ -3183,6 +3183,28 @@ h4 {
   gap: 11px;
   margin-top: clamp(20px, 2.4484536082vw, 38px);
 }
+.list-products__cta {
+  margin-top: clamp(32px, 3.6082474227vw, 56px);
+  padding-left: clamp(0px, 2.706185567vw, 42px);
+  line-height: 1.4;
+}
+.list-products__cta p {
+  margin: 0;
+}
+.list-products__cta a {
+  color: #008fde;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  transition: color 0.3s ease;
+}
+.list-products__cta a:hover {
+  color: #00c86b;
+}
+@media only screen and (min-width: 1921px) {
+  .list-products__cta {
+    margin-top: clamp(56px, 2.4266666667vw, 72.8px);
+  }
+}
 .list-products__toggle {
   display: flex;
   align-items: center;

@@ -1,0 +1,46 @@
+{
+    "key": "group_6bd9c137ce95",
+    "title": "Προϊόντα – κείμενο στο τέλος",
+    "fields": [
+        {
+            "key": "field_ccc19667b44e",
+            "label": "Κείμενο μετά τη λίστα προϊόντων",
+            "name": "cta__products",
+            "aria-label": "",
+            "type": "wysiwyg",
+            "instructions": "Εμφανίζεται κάτω από τη λίστα των προϊόντων. Το link (π.χ. «επικοινωνήστε μαζί μας») μπαίνει από το κουμπί link του editor.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "allow_in_bindings": 0,
+            "tabs": "visual",
+            "toolbar": "basic",
+            "media_upload": 0,
+            "delay": 0
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_template",
+                "operator": "==",
+                "value": "products.php"
+            }
+        ]
+    ],
+    "menu_order": 20,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1798034604
+}

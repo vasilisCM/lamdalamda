@@ -28,3 +28,41 @@
     @return clamp($min, $viewport-width * 1vw, $max);
   }
 }
+
+// Company map: active state of a pin (hover / focus / tap)
+@mixin network-pin-active {
+  z-index: 2;
+
+  .network-pin__fill {
+    fill: $accent;
+  }
+
+  .network-pin__halo {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+
+    &:after {
+      animation: network-pulse 1.2s ease-out 1;
+    }
+  }
+
+  .network-pin__line,
+  .network-pin__label {
+    opacity: 1;
+  }
+
+  .network-pin__line-v {
+    transform: none;
+    transition: transform 0.2s ease-out 0.1s;
+  }
+
+  .network-pin__line-h {
+    transform: none;
+    transition: transform 0.3s ease-out 0.3s;
+  }
+
+  .network-pin__label-text {
+    transform: none;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.5s;
+  }
+}

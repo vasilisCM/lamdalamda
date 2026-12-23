@@ -2899,21 +2899,6 @@ h4 {
     grid-area: 1/1;
   }
 }
-.network-company__image {
-  justify-self: end;
-  width: 72.9%;
-  aspect-ratio: 1102/766;
-}
-@media only screen and (max-width: 1024px) {
-  .network-company__image {
-    width: 100%;
-  }
-}
-.network-company__image img {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
 .network-company__content {
   position: relative;
   display: flex;
@@ -2922,14 +2907,6 @@ h4 {
   align-self: start;
   max-width: 690px;
   margin-top: clamp(24px, 2.1907216495vw, 34px);
-}
-@media only screen and (min-width: 1025px) {
-  .network-company__block:first-child {
-    margin-left: calc(clamp(40px, 5.7989690722vw, 90px) * -1);
-    padding: clamp(16px, 2.1262886598vw, 33px) clamp(24px, 2.8994845361vw, 45px) 0 clamp(40px, 5.7989690722vw, 90px);
-    border-radius: 115px;
-    background-color: #008fde;
-  }
 }
 .network-company__text {
   margin-top: clamp(16px, 1.6108247423vw, 25px);
@@ -2952,15 +2929,281 @@ h4 {
     gap: clamp(66px, 2.86vw, 85.8px);
     margin-top: clamp(34px, 1.4733333333vw, 44.2px);
   }
-  .network-company__block:first-child {
-    margin-left: calc(clamp(90px, 3.9vw, 117px) * -1);
-    padding: clamp(33px, 1.43vw, 42.9px) clamp(45px, 1.95vw, 58.5px) 0 clamp(90px, 3.9vw, 117px);
-  }
   .network-company__text {
     margin-top: clamp(25px, 1.0833333333vw, 32.5px);
   }
 }
 
+.network-map {
+  --pin: max(14px, 2.902cqw);
+  --line-v: calc(var(--pin) * 0.4127);
+  --line-h: calc(var(--pin) * 2);
+  --fade: 0.4s;
+  position: relative;
+  justify-self: end;
+  width: 62.18%;
+  margin-right: 1.64%;
+  aspect-ratio: 965/764.6;
+  container-type: inline-size;
+}
+@media only screen and (max-width: 1024px) {
+  .network-map {
+    width: calc(100% + 40px);
+    margin-inline: -20px;
+  }
+}
+.network-map__map {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 84.27%;
+  height: 100%;
+}
+.network-map__badges {
+  position: absolute;
+  top: 2.42%;
+  left: 74.09%;
+  width: 25.9%;
+  height: auto;
+}
+
+.network-pin {
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  text-decoration: none;
+  list-style-type: none;
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: 1;
+  width: var(--pin);
+  height: var(--pin);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #fff;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.network-pin:focus {
+  outline: none;
+}
+.network-pin__icon {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.network-pin__fill {
+  fill: #008fde;
+  transition: fill var(--fade) ease;
+}
+.network-pin__halo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 135.7%;
+  height: 135.7%;
+  border-radius: 50%;
+  background-color: rgba(0, 200, 107, 0.5);
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0.4);
+  transition: opacity var(--fade) ease, transform var(--fade) ease;
+  pointer-events: none;
+}
+.network-pin__halo:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background-color: rgba(0, 200, 107, 0.45);
+  opacity: 0;
+}
+.network-pin__line {
+  position: absolute;
+  left: 50%;
+  width: 0;
+  height: 0;
+  opacity: 0;
+  transition: opacity var(--fade) ease;
+  pointer-events: none;
+}
+.network-pin__line-v, .network-pin__line-h {
+  position: absolute;
+  background-color: #fff;
+  transition: transform 0s linear var(--fade);
+}
+.network-pin__line-v {
+  left: -0.5px;
+  width: 1px;
+  height: var(--line-v);
+  transform: scaleY(0);
+}
+.network-pin__line-h {
+  height: 1px;
+  width: var(--line-h);
+  transform: scaleX(0);
+}
+.network-pin__label {
+  position: absolute;
+  overflow: hidden;
+  font-size: max(10px, var(--pin) * 0.4286);
+  line-height: 1.08;
+  text-align: left;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity var(--fade) ease;
+  pointer-events: none;
+}
+.network-pin__label-text {
+  display: block;
+  transform: translateY(105%);
+  transition: transform 0s linear var(--fade);
+}
+.network-pin--up-right .network-pin__line, .network-pin--up-left .network-pin__line {
+  bottom: 100%;
+}
+.network-pin--up-right .network-pin__line-v, .network-pin--up-left .network-pin__line-v {
+  bottom: 0;
+  transform-origin: bottom;
+}
+.network-pin--up-right .network-pin__line-h, .network-pin--up-left .network-pin__line-h {
+  bottom: var(--line-v);
+}
+.network-pin--up-right .network-pin__label, .network-pin--up-left .network-pin__label {
+  bottom: calc(100% + var(--line-v) + 2px);
+}
+.network-pin--down-right .network-pin__line, .network-pin--down-left .network-pin__line {
+  top: 100%;
+}
+.network-pin--down-right .network-pin__line-v, .network-pin--down-left .network-pin__line-v {
+  top: 0;
+  transform-origin: top;
+}
+.network-pin--down-right .network-pin__line-h, .network-pin--down-left .network-pin__line-h {
+  top: var(--line-v);
+}
+.network-pin--down-right .network-pin__label, .network-pin--down-left .network-pin__label {
+  top: calc(100% + var(--line-v) + 4px);
+}
+.network-pin--up-right .network-pin__line-h, .network-pin--down-right .network-pin__line-h {
+  left: 0;
+  transform-origin: left;
+}
+.network-pin--up-right .network-pin__label, .network-pin--down-right .network-pin__label {
+  left: calc(50% - 1px);
+}
+.network-pin--up-left .network-pin__line-h, .network-pin--down-left .network-pin__line-h {
+  right: 0;
+  transform-origin: right;
+}
+.network-pin--up-left .network-pin__label, .network-pin--down-left .network-pin__label {
+  right: calc(50% - 1px);
+  text-align: right;
+}
+@media (hover: hover) {
+  .network-pin:hover {
+    z-index: 2;
+  }
+  .network-pin:hover .network-pin__fill {
+    fill: #00c86b;
+  }
+  .network-pin:hover .network-pin__halo {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  .network-pin:hover .network-pin__halo:after {
+    animation: network-pulse 1.2s ease-out 1;
+  }
+  .network-pin:hover .network-pin__line,
+  .network-pin:hover .network-pin__label {
+    opacity: 1;
+  }
+  .network-pin:hover .network-pin__line-v {
+    transform: none;
+    transition: transform 0.2s ease-out 0.1s;
+  }
+  .network-pin:hover .network-pin__line-h {
+    transform: none;
+    transition: transform 0.3s ease-out 0.3s;
+  }
+  .network-pin:hover .network-pin__label-text {
+    transform: none;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.5s;
+  }
+}
+.network-pin:focus-visible, .network-pin.is-active {
+  z-index: 2;
+}
+.network-pin:focus-visible .network-pin__fill, .network-pin.is-active .network-pin__fill {
+  fill: #00c86b;
+}
+.network-pin:focus-visible .network-pin__halo, .network-pin.is-active .network-pin__halo {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+.network-pin:focus-visible .network-pin__halo:after, .network-pin.is-active .network-pin__halo:after {
+  animation: network-pulse 1.2s ease-out 1;
+}
+.network-pin:focus-visible .network-pin__line,
+.network-pin:focus-visible .network-pin__label, .network-pin.is-active .network-pin__line,
+.network-pin.is-active .network-pin__label {
+  opacity: 1;
+}
+.network-pin:focus-visible .network-pin__line-v, .network-pin.is-active .network-pin__line-v {
+  transform: none;
+  transition: transform 0.2s ease-out 0.1s;
+}
+.network-pin:focus-visible .network-pin__line-h, .network-pin.is-active .network-pin__line-h {
+  transform: none;
+  transition: transform 0.3s ease-out 0.3s;
+}
+.network-pin:focus-visible .network-pin__label-text, .network-pin.is-active .network-pin__label-text {
+  transform: none;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.5s;
+}
+.network-pin.is-hint .network-pin__halo {
+  animation: network-hint 1.6s ease-in-out 1;
+}
+
+@keyframes network-pulse {
+  0% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+@keyframes network-hint {
+  0%, 100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  40% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+  70% {
+    opacity: 0.8;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .network-pin {
+    --fade: 0.01s;
+  }
+  .network-pin__halo:after,
+  .network-pin.is-hint .network-pin__halo {
+    animation: none !important;
+  }
+}
 .list-products__heading {
   padding-left: clamp(0px, 2.706185567vw, 42px);
 }

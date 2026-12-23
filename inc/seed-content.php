@@ -48,6 +48,7 @@ function lls_seed_steps()
     'home_hero_intro' => 'lls_seed_home_hero_intro',
     'home_hero_intro_nobreaks' => 'lls_seed_home_hero_intro_nobreaks',
     'product_files' => 'lls_seed_product_files',
+    'company_map' => 'lls_seed_company_map',
   );
 }
 
@@ -1771,5 +1772,25 @@ function lls_seed_product_files()
         }
       }
     }
+  }
+}
+
+// Company map: names of the six points (shown on hover)
+function lls_seed_company_map()
+{
+  $id = lls_seed_page_id('etaireia');
+  if (!$id) {
+    return false;
+  }
+  $names = array(
+    'thessaloniki' => "Αποθήκη\nΘεσσαλονίκη",
+    'atalanti'     => "Εργοστάσιο\nΑταλάντη",
+    'avlida'       => "Εργοστάσιο\nΑυλίδα",
+    'oinofyta'     => "Αποθήκη\nΟινόφυτα",
+    'aspropyrgos'  => "Αποθήκη\nΑσπρόπυργος",
+    'athina'       => "Γραφείο\nΑθήνα",
+  );
+  foreach ($names as $key => $name) {
+    lls_seed_fill('map_' . $key . '__company', $name, $id);
   }
 }

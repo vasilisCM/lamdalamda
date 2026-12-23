@@ -363,22 +363,6 @@
     }
   }
 
-  &__image {
-    justify-self: end;
-    width: 72.9%;
-    aspect-ratio: 1102 / 766;
-
-    @include view(md-max) {
-      width: 100%;
-    }
-
-    & img {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-  }
-
   &__content {
     position: relative;
     display: flex;
@@ -387,18 +371,6 @@
     align-self: start;
     max-width: 690px;
     margin-top: cross-media(24px, $box, 34px);
-  }
-
-  &__block {
-    &:first-child {
-      @include view(lg-min) {
-        margin-left: cross-media(40px, $box, 90px, -1);
-        padding: cross-media(16px, $box, 33px) cross-media(24px, $box, 45px) 0
-          cross-media(40px, $box, 90px);
-        border-radius: 115px;
-        background-color: $primary;
-      }
-    }
   }
 
   &__text {
@@ -424,20 +396,279 @@
       margin-top: cross-media(34px, $xxl-breakpoint, calc(34px * $xxl-scale));
     }
 
-    &__block:first-child {
-      margin-left: cross-media(
-        90px,
-        $xxl-breakpoint,
-        calc(90px * $xxl-scale),
-        -1
-      );
-      padding: cross-media(33px, $xxl-breakpoint, calc(33px * $xxl-scale))
-        cross-media(45px, $xxl-breakpoint, calc(45px * $xxl-scale)) 0
-        cross-media(90px, $xxl-breakpoint, calc(90px * $xxl-scale));
-    }
 
     &__text {
       margin-top: cross-media(25px, $xxl-breakpoint, calc(25px * $xxl-scale));
     }
+  }
+}
+
+// Interactive map (components/network-map.php): map + badges + pins.
+// Box = Figma map + badges area (965 × 764.6 at 1920); everything inside is in % of it.
+.network-map {
+  --pin: max(14px, 2.902cqw); // 28px at 1920; small screens: the pins around Athens are close together
+  --line-v: calc(var(--pin) * 0.4127); // 11.5px
+  --line-h: calc(var(--pin) * 2); // 56px
+  --fade: 0.4s;
+  position: relative;
+  justify-self: end;
+  width: 62.18%;
+  margin-right: 1.64%;
+  aspect-ratio: 965 / 764.6;
+  container-type: inline-size;
+
+  // Mobile: edge to edge, so the pins have as much room as possible
+  @include view(md-max) {
+    width: calc(100% + #{$padding-inline-mob * 2});
+    margin-inline: -$padding-inline-mob;
+  }
+
+  &__map {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 84.27%;
+    height: 100%;
+  }
+
+  &__badges {
+    position: absolute;
+    top: 2.42%;
+    left: 74.09%;
+    width: 25.9%;
+    height: auto;
+  }
+}
+
+.network-pin {
+  @include clear-styles;
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: 1;
+  width: var(--pin);
+  height: var(--pin);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: $white;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus {
+    outline: none;
+  }
+
+  &__icon {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  &__fill {
+    fill: $primary;
+    transition: fill var(--fade) ease;
+  }
+
+  // Green glow behind the pin (38px at 1920)
+  &__halo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 135.7%;
+    height: 135.7%;
+    border-radius: 50%;
+    background-color: rgba($accent, 0.5);
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+    transition: opacity var(--fade) ease, transform var(--fade) ease;
+    pointer-events: none;
+
+    // The pulse: a ring that grows and fades
+    &:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background-color: rgba($accent, 0.45);
+      opacity: 0;
+    }
+  }
+
+  // Line: short vertical part from the pin, then the horizontal part
+  &__line {
+    position: absolute;
+    left: 50%;
+    width: 0;
+    height: 0;
+    opacity: 0;
+    transition: opacity var(--fade) ease;
+    pointer-events: none;
+  }
+
+  &__line-v,
+  &__line-h {
+    position: absolute;
+    background-color: $white;
+    transition: transform 0s linear var(--fade); // Reset only after the fade-out
+  }
+
+  &__line-v {
+    left: -0.5px;
+    width: 1px;
+    height: var(--line-v);
+    transform: scaleY(0);
+  }
+
+  &__line-h {
+    height: 1px;
+    width: var(--line-h);
+    transform: scaleX(0);
+  }
+
+  // Name above the line, revealed from the bottom up
+  &__label {
+    position: absolute;
+    overflow: hidden;
+    font-size: max(10px, calc(var(--pin) * 0.4286)); // 12px at 1920
+    line-height: 1.08;
+    text-align: left;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity var(--fade) ease;
+    pointer-events: none;
+  }
+
+  &__label-text {
+    display: block;
+    transform: translateY(105%);
+    transition: transform 0s linear var(--fade);
+  }
+
+  // Directions
+  &--up-right,
+  &--up-left {
+    .network-pin__line {
+      bottom: 100%;
+    }
+
+    .network-pin__line-v {
+      bottom: 0;
+      transform-origin: bottom;
+    }
+
+    .network-pin__line-h {
+      bottom: var(--line-v);
+    }
+
+    .network-pin__label {
+      bottom: calc(100% + var(--line-v) + 2px);
+    }
+  }
+
+  &--down-right,
+  &--down-left {
+    .network-pin__line {
+      top: 100%;
+    }
+
+    .network-pin__line-v {
+      top: 0;
+      transform-origin: top;
+    }
+
+    .network-pin__line-h {
+      top: var(--line-v);
+    }
+
+    .network-pin__label {
+      top: calc(100% + var(--line-v) + 4px);
+    }
+  }
+
+  &--up-right,
+  &--down-right {
+    .network-pin__line-h {
+      left: 0;
+      transform-origin: left;
+    }
+
+    .network-pin__label {
+      left: calc(50% - 1px);
+    }
+  }
+
+  &--up-left,
+  &--down-left {
+    .network-pin__line-h {
+      right: 0;
+      transform-origin: right;
+    }
+
+    .network-pin__label {
+      right: calc(50% - 1px);
+      text-align: right;
+    }
+  }
+
+  // Active: hover (desktop), focus (keyboard), tap (mobile, .is-active)
+  @media (hover: hover) {
+    &:hover {
+      @include network-pin-active;
+    }
+  }
+
+  &:focus-visible,
+  &.is-active {
+    @include network-pin-active;
+  }
+
+  // Hint when the map comes into view: one pulse of the glow
+  &.is-hint &__halo {
+    animation: network-hint 1.6s ease-in-out 1;
+  }
+}
+
+@keyframes network-pulse {
+  0% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@keyframes network-hint {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+
+  40% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+
+  70% {
+    opacity: 0.8;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .network-pin {
+    --fade: 0.01s;
+  }
+
+  .network-pin__halo:after,
+  .network-pin.is-hint .network-pin__halo {
+    animation: none !important;
   }
 }

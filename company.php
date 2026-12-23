@@ -136,9 +136,7 @@
     $image = $network['image'];
     ?>
     <div class="boxed centered network-company__container">
-      <div class="network-company__image">
-        <img src="<?php echo $image; ?>" alt="">
-      </div>
+      <?php include(locate_template('components/network-map.php')); ?>
       <div class="network-company__content">
         <div class="network-company__block">
           <h2 class="heading-ml light"><?php echo $heading; ?></h2>

@@ -28,7 +28,6 @@ const BARS = [
 const PHOTOS = [
   ".company-image",
   ".strategy-company__image",
-  ".network-company__image",
   ".about-home__image",
   ".about-home__image-2",
   ".news-home__image",

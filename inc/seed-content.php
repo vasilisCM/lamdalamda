@@ -46,6 +46,7 @@ function lls_seed_steps()
     'resins_f487_b505' => 'lls_seed_resins_f487_b505',
     'product_ydryalos' => 'lls_seed_product_ydryalos',
     'home_hero_intro' => 'lls_seed_home_hero_intro',
+    'home_hero_intro_nobreaks' => 'lls_seed_home_hero_intro_nobreaks',
   );
 }
 
@@ -1663,5 +1664,19 @@ function lls_seed_home_hero_intro()
   if (!$home) {
     return false;
   }
-  lls_seed_fill('hero_intro__home', "Παραγωγή Ρητινών\n& Πρώτων Υλών\nΑπορρυπαντικών.\nΒιομηχανικά Χημικά\n& Λύσεις Πολυμερών", $home);
+  lls_seed_fill('hero_intro__home', 'Παραγωγή Ρητινών & Πρώτων Υλών Απορρυπαντικών. Βιομηχανικά Χημικά & Λύσεις Πολυμερών', $home);
+}
+
+// Home hero: the left text wraps by width now (max-width on desktop), so drop the line breaks of the first version
+function lls_seed_home_hero_intro_nobreaks()
+{
+  $home = (int) get_option('page_on_front');
+  if (!$home) {
+    return false;
+  }
+  $value = get_post_meta($home, 'hero_intro__home', true);
+  $old = "Παραγωγή Ρητινών\n& Πρώτων Υλών\nΑπορρυπαντικών.\nΒιομηχανικά Χημικά\n& Λύσεις Πολυμερών";
+  if (is_string($value) && str_replace("\r", '', $value) === $old) {
+    update_post_meta($home, 'hero_intro__home', 'Παραγωγή Ρητινών & Πρώτων Υλών Απορρυπαντικών. Βιομηχανικά Χημικά & Λύσεις Πολυμερών');
+  }
 }

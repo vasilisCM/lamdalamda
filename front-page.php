@@ -9,6 +9,10 @@
     $text = $hero['text'];
     $image = $hero['image'];
     $intro = get_field('hero_intro__home');
+    if ($intro) {
+      // Keep "&" on the same line as the next word ("& Πρώτων Υλών")
+      $intro = preg_replace('/&(amp;)?\s+/u', '&amp;&nbsp;', $intro);
+    }
     ?>
     <div class="boxed centered hero-home__container">
       <?php if ($intro) : ?>

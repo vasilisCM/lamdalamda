@@ -2156,13 +2156,13 @@ h4 {
   overflow: hidden;
   display: flex;
   align-items: center;
-  min-height: clamp(600px, 47.9166666667vw, 920px);
+  min-height: clamp(600px, 51.0416666667vw, 980px);
   padding-bottom: 0;
   background-image: linear-gradient(13deg, #00c86b -45%, #008fde 72%);
 }
 @media only screen and (min-width: 1921px) {
   .hero-home {
-    min-height: clamp(920px, 47.9166666667vw, 1840px);
+    min-height: clamp(980px, 51.0416666667vw, 1960px);
   }
 }
 @media only screen and (max-width: 1024px) {
@@ -2229,7 +2229,24 @@ h4 {
 @media only screen and (max-width: 1024px) {
   .hero-home__title {
     order: 1;
-    margin-left: 0;
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: 0.25em;
+    width: fit-content;
+    margin-inline: auto;
+    font-size: clamp(28px, 8.6vw, 40px);
+    text-align: left;
+  }
+  .hero-home__title .hero-home__heading, .hero-home__title .hero-home__text {
+    font-size: inherit;
+  }
+  .hero-home__title .hero-home__heading {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .hero-home__title .hero-home__text {
+    grid-column: 2;
+    grid-row: 2;
     text-align: left;
   }
 }

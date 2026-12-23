@@ -138,28 +138,16 @@
       margin-bottom: cross-media(40px, $xxl-breakpoint, calc(40px * $xxl-scale));
     }
 
-    // Mobile: centered, "Delivered" starts right after "Perfection" ends (staggered);
-    // on very small screens the first column gives way, so "Delivered" slides under the end of "Perfection"
+    // Mobile: centered block with "Perfection" left and "Delivered" right
     @include view(md-max) {
       order: 1;
-      display: grid;
-      grid-template-columns: minmax(0, max-content) max-content;
-      column-gap: 0.4em;
-      width: fit-content;
-      max-width: 100%;
+      width: 100%;
+      max-width: cross-media(350px, 1024px, 400px);
       margin-inline: auto;
       text-align: left;
 
-      & .hero-home__heading {
-        grid-column: 1;
-        grid-row: 1;
-        white-space: nowrap;
-      }
-
       & .hero-home__text {
-        grid-column: 2;
-        grid-row: 2;
-        text-align: left;
+        text-align: right;
         white-space: nowrap;
       }
     }

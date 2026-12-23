@@ -2229,23 +2229,13 @@ h4 {
 @media only screen and (max-width: 1024px) {
   .hero-home__title {
     order: 1;
-    display: grid;
-    grid-template-columns: minmax(0, max-content) max-content;
-    column-gap: 0.4em;
-    width: fit-content;
-    max-width: 100%;
+    width: 100%;
+    max-width: clamp(350px, 39.0625vw, 400px);
     margin-inline: auto;
     text-align: left;
   }
-  .hero-home__title .hero-home__heading {
-    grid-column: 1;
-    grid-row: 1;
-    white-space: nowrap;
-  }
   .hero-home__title .hero-home__text {
-    grid-column: 2;
-    grid-row: 2;
-    text-align: left;
+    text-align: right;
     white-space: nowrap;
   }
 }

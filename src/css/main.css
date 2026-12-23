@@ -3138,7 +3138,7 @@ h4 {
   transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
 }
 .network-pin.is-hint .network-pin__halo {
-  animation: network-hint 1.6s ease-in-out 1;
+  animation: network-hint 2s ease-in-out infinite;
 }
 
 @keyframes network-pulse {

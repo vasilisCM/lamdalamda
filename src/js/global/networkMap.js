@@ -1,7 +1,7 @@
 // Company page map (components/network-map.php)
 // - Touch screens: a tap opens a point, a tap elsewhere (or on it again) closes it; one open at a time.
 //   (Mouse: the hover state is pure CSS.)
-// - When the map comes into view: one pulse behind "Εργοστάσιο Αυλίδα", once per page visit.
+// - When the map comes into view: the glow behind "Εργοστάσιο Αυλίδα" pulses until the first hover / tap on a point.
 
 const networkMap = () => {
   const map = document.querySelector(".js-network-map");
@@ -51,16 +51,38 @@ const networkMap = () => {
     document.addEventListener("click", () => closeAll(null));
   }
 
+  // Hint: the glow behind "Εργοστάσιο Αυλίδα" pulses from the moment the map comes into view
+  // until the first hover / tap / focus on any point
   const hint = map.querySelector(".js-network-hint");
-  if (!hint || !("IntersectionObserver" in window)) return;
+  if (!hint) return;
 
-  const observer = new IntersectionObserver(
+  let interacted = false;
+  let observer = null;
+
+  const stopHint = () => {
+    interacted = true;
+    hint.classList.remove("is-hint");
+    if (observer) observer.disconnect();
+    pins.forEach((pin) => {
+      pin.removeEventListener("pointerenter", stopHint);
+      pin.removeEventListener("focus", stopHint);
+      pin.removeEventListener("click", stopHint);
+    });
+  };
+
+  pins.forEach((pin) => {
+    pin.addEventListener("pointerenter", stopHint);
+    pin.addEventListener("focus", stopHint);
+    pin.addEventListener("click", stopHint);
+  });
+
+  if (!("IntersectionObserver" in window)) return;
+  observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
+        if (!entry.isIntersecting || interacted) return;
         observer.disconnect();
         hint.classList.add("is-hint");
-        hint.addEventListener("animationend", () => hint.classList.remove("is-hint"), { once: true });
       });
     },
     { threshold: 0.6 }

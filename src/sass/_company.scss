@@ -598,9 +598,9 @@
     @include network-pin-active;
   }
 
-  // Hint when the map comes into view: one pulse of the glow
+  // Hint when the map comes into view: the glow keeps pulsing until the first hover / tap
   &.is-hint &__halo {
-    animation: network-hint 1.6s ease-in-out 1;
+    animation: network-hint 2s ease-in-out infinite;
   }
 }
 

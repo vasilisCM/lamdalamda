@@ -2230,24 +2230,23 @@ h4 {
   .hero-home__title {
     order: 1;
     display: grid;
-    grid-template-columns: auto auto;
-    column-gap: 0.25em;
+    grid-template-columns: minmax(0, max-content) max-content;
+    column-gap: 0.4em;
     width: fit-content;
+    max-width: 100%;
     margin-inline: auto;
-    font-size: clamp(28px, 8.6vw, 40px);
     text-align: left;
-  }
-  .hero-home__title .hero-home__heading, .hero-home__title .hero-home__text {
-    font-size: inherit;
   }
   .hero-home__title .hero-home__heading {
     grid-column: 1;
     grid-row: 1;
+    white-space: nowrap;
   }
   .hero-home__title .hero-home__text {
     grid-column: 2;
     grid-row: 2;
     text-align: left;
+    white-space: nowrap;
   }
 }
 .hero-home__heading, .hero-home__text {

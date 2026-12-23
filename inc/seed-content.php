@@ -45,6 +45,7 @@ function lls_seed_steps()
     'typography_spaces' => 'lls_seed_typography_spaces',
     'resins_f487_b505' => 'lls_seed_resins_f487_b505',
     'product_ydryalos' => 'lls_seed_product_ydryalos',
+    'home_hero_intro' => 'lls_seed_home_hero_intro',
   );
 }
 
@@ -1653,4 +1654,14 @@ function lls_seed_product_ydryalos()
       'source_language_code' => $default,
     ));
   }
+}
+
+// Home hero: text on the left
+function lls_seed_home_hero_intro()
+{
+  $home = (int) get_option('page_on_front');
+  if (!$home) {
+    return false;
+  }
+  lls_seed_fill('hero_intro__home', "Παραγωγή Ρητινών\n& Πρώτων Υλών\nΑπορρυπαντικών.\nΒιομηχανικά Χημικά\n& Λύσεις Πολυμερών", $home);
 }

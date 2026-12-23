@@ -2173,10 +2173,54 @@ h4 {
   align-items: center;
   width: 100%;
 }
+@media only screen and (min-width: 1025px) {
+  .hero-home__container {
+    margin-bottom: clamp(0px, 14.175257732vw, 220px);
+  }
+}
+@media only screen and (min-width: 1921px) {
+  .hero-home__container {
+    margin-bottom: clamp(220px, 9.5333333333vw, 286px);
+  }
+}
 @media only screen and (max-width: 1024px) {
   .hero-home__container {
     flex-direction: column;
     align-items: stretch;
+  }
+}
+.hero-home__intro {
+  position: relative;
+  z-index: 2;
+}
+@media only screen and (max-width: 1024px) {
+  .hero-home__intro {
+    order: 2;
+    margin-top: clamp(24px, 2.5773195876vw, 40px);
+    text-align: center;
+  }
+}
+.hero-home__title {
+  position: relative;
+  z-index: 2;
+  margin-left: auto;
+  text-align: right;
+}
+@media only screen and (min-width: 1025px) {
+  .hero-home__title {
+    margin-bottom: clamp(0px, 2.5773195876vw, 40px);
+  }
+}
+@media only screen and (min-width: 1921px) {
+  .hero-home__title {
+    margin-bottom: clamp(40px, 1.7333333333vw, 52px);
+  }
+}
+@media only screen and (max-width: 1024px) {
+  .hero-home__title {
+    order: 1;
+    margin-left: 0;
+    text-align: left;
   }
 }
 .hero-home__heading, .hero-home__text {
@@ -2201,6 +2245,7 @@ h4 {
 }
 @media only screen and (max-width: 1024px) {
   .hero-home__image {
+    order: 3;
     position: relative;
     left: auto;
     width: calc(100% + clamp(40px, 5.1546391753vw, 80px));

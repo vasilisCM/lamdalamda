@@ -1,0 +1,46 @@
+{
+    "key": "group_219cd5b89c59",
+    "title": "Αρχική – Hero: κείμενο αριστερά",
+    "fields": [
+        {
+            "key": "field_050a8c86486c",
+            "label": "Κείμενο αριστερά",
+            "name": "hero_intro__home",
+            "aria-label": "",
+            "type": "textarea",
+            "instructions": "Το κείμενο στα αριστερά του hero (στο κινητό, κάτω από το «Perfection Delivered»). Με Enter αλλάζει γραμμή.",
+            "required": 0,
+            "conditional_logic": 0,
+            "wrapper": {
+                "width": "",
+                "class": "",
+                "id": ""
+            },
+            "default_value": "",
+            "maxlength": "",
+            "allow_in_bindings": 0,
+            "rows": 5,
+            "placeholder": "",
+            "new_lines": "br"
+        }
+    ],
+    "location": [
+        [
+            {
+                "param": "page_type",
+                "operator": "==",
+                "value": "front_page"
+            }
+        ]
+    ],
+    "menu_order": -1,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "hide_on_screen": "",
+    "active": true,
+    "description": "",
+    "show_in_rest": 0,
+    "modified": 1798011912
+}

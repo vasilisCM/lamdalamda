@@ -8,10 +8,16 @@
     $heading = $hero['heading'];
     $text = $hero['text'];
     $image = $hero['image'];
+    $intro = get_field('hero_intro__home');
     ?>
     <div class="boxed centered hero-home__container">
-      <h1 class="heading-l bold hero-home__heading text-reveal"><?php echo $heading; ?></h1>
-      <div class="heading-l bold hero-home__text text-reveal"><?php echo $text; ?></div>
+      <?php if ($intro) : ?>
+        <div class="heading medium line-height-s hero-home__intro text-reveal"><?php echo $intro; ?></div>
+      <?php endif; ?>
+      <div class="hero-home__title">
+        <h1 class="heading-l bold hero-home__heading text-reveal"><?php echo $heading; ?></h1>
+        <div class="heading-l bold hero-home__text text-reveal"><?php echo $text; ?></div>
+      </div>
       <div class="hero-home__image">
         <img src="<?php echo $image; ?>" alt="">
       </div>

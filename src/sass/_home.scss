@@ -86,9 +86,52 @@
     align-items: center;
     width: 100%;
 
+    // Texts a bit above the middle of the screen, as in the design
+    @include view(lg-min) {
+      margin-bottom: cross-media(0px, $box, 220px);
+    }
+
+    @include view(xxl) {
+      margin-bottom: cross-media(220px, $xxl-breakpoint, calc(220px * $xxl-scale));
+    }
+
     @include view(md-max) {
       flex-direction: column;
       align-items: stretch;
+    }
+  }
+
+  // Left: short description (mobile: centered, below "Perfection Delivered")
+  &__intro {
+    position: relative;
+    z-index: 2;
+
+    @include view(md-max) {
+      order: 2;
+      margin-top: cross-media(24px, $box, 40px);
+      text-align: center;
+    }
+  }
+
+  // Right: "Perfection Delivered", right aligned and a bit higher than the middle
+  &__title {
+    position: relative;
+    z-index: 2;
+    margin-left: auto;
+    text-align: right;
+
+    @include view(lg-min) {
+      margin-bottom: cross-media(0px, $box, 40px);
+    }
+
+    @include view(xxl) {
+      margin-bottom: cross-media(40px, $xxl-breakpoint, calc(40px * $xxl-scale));
+    }
+
+    @include view(md-max) {
+      order: 1;
+      margin-left: 0;
+      text-align: left;
     }
   }
 
@@ -116,6 +159,7 @@
     pointer-events: none;
 
     @include view(md-max) {
+      order: 3;
       position: relative;
       left: auto;
       width: calc(100% + cross-media(40px, $box, 80px));

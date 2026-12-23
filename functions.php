@@ -211,3 +211,32 @@ add_filter('login_headerurl', function () {
 add_filter('login_headertext', function () {
   return get_bloginfo('name');
 });
+
+// Products: PDF (TDS / SDS) of one row of a properties table.
+// Read straight from the post meta (attachment ID), so it works even before the field group is synced.
+function lls_product_row_file($post_id, $group_index, $row_index, $type)
+{
+  $value = get_post_meta($post_id, 'groups_' . $group_index . '_rows_' . $row_index . '_' . $type, true);
+  if (!$value) {
+    return '';
+  }
+  if (is_numeric($value)) {
+    $url = wp_get_attachment_url((int) $value);
+    if ($url) {
+      return $url;
+    }
+    return '';
+  }
+  return $value;
+}
+
+// Download icon (inline, takes the text colour)
+function lls_download_icon()
+{
+  static $svg = null;
+  if ($svg === null) {
+    $svg = file_get_contents(get_template_directory() . '/assets/img/icons/download.svg');
+    $svg = preg_replace('/<svg /', '<svg class="product-file__icon" fill="currentColor" aria-hidden="true" ', $svg, 1);
+  }
+  return $svg;
+}

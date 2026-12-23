@@ -265,6 +265,44 @@ $products-green: #1ada81;
     }
   }
 
+  // TDS / SDS columns: download icon linking to the PDF
+  & .product-file {
+    width: 1%; // As narrow as the icon / title allows
+    padding-inline: cross-media(8px, $box, 16px);
+    text-align: center;
+  }
+
+  // Properties tables with TDS / SDS: a little less padding so they fit without scrolling on laptops
+  &--specs th:not(.product-file),
+  &--specs td:not(.product-file) {
+    @include view(lg-min) {
+      padding-inline: cross-media(6px, 2600px, 20px);
+    }
+  }
+
+  &--specs th:first-child,
+  &--specs td:first-child {
+    @include view(lg-min) {
+      padding-left: cross-media(16px, 2200px, 53px);
+    }
+  }
+
+  & .product-file__link {
+    display: inline-flex;
+    color: $black;
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: $primary;
+    }
+  }
+
+  & .product-file__icon {
+    display: block;
+    width: cross-media(20px, $box, 25px);
+    height: auto;
+  }
+
   &--applications {
     & th {
       @extend %product-step;

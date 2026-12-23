@@ -30,6 +30,7 @@
         $anchor = urldecode($product_post->post_name);
       }
       $list[] = array(
+        'id'     => $product_post->ID,
         'title'  => get_the_title($product_post),
         'anchor' => $anchor,
         'groups' => get_field('groups', $product_post->ID),
@@ -53,7 +54,7 @@
                 </button>
 
                 <div class="list-products__panel js-accordion-panel">
-                  <?php foreach ($groups as $group) : ?>
+                  <?php foreach ($groups as $group_index => $group) : ?>
                     <div class="product-group">
                       <div class="product-group__subtitle"><?php echo $group['subtitle']; ?></div>
                       <h3 class="heading-ml light black product-group__name"><?php echo $group['name']; ?></h3>
@@ -61,6 +62,20 @@
                       <?php
                       $columns = $group['columns'];
                       $rows = $group['rows'];
+
+                      // TDS / SDS per row; a column shows only if at least one row has a file
+                      $files = array();
+                      $file_columns = array('tds' => false, 'sds' => false);
+                      if ($rows) {
+                        foreach ($rows as $row_index => $row) {
+                          foreach (array('tds', 'sds') as $type) {
+                            $files[$row_index][$type] = lls_product_row_file($category['id'], $group_index, $row_index, $type);
+                            if ($files[$row_index][$type]) {
+                              $file_columns[$type] = true;
+                            }
+                          }
+                        }
+                      }
                       ?>
                       <?php if ($columns && $rows) : ?>
                         <div class="product-group__scroll">
@@ -70,6 +85,11 @@
                                 <?php foreach ($columns as $column) : ?>
                                   <th><?php echo $column['label']; ?></th>
                                 <?php endforeach; ?>
+                                <?php foreach ($file_columns as $type => $show) : ?>
+                                  <?php if ($show) : ?>
+                                    <th class="product-file"><?php echo strtoupper($type); ?></th>
+                                  <?php endif; ?>
+                                <?php endforeach; ?>
                               </tr>
                             </thead>
                             <tbody>
@@ -77,6 +97,15 @@
                                 <tr style="--step: <?php echo $row_index; ?>; --steps: <?php echo max(count($rows) - 1, 1); ?>;">
                                   <?php foreach ($columns as $column_index => $column) : ?>
                                     <td><?php echo $row['value_' . ($column_index + 1)]; ?></td>
+                                  <?php endforeach; ?>
+                                  <?php foreach ($file_columns as $type => $show) : ?>
+                                    <?php if ($show) : ?>
+                                      <td class="product-file">
+                                        <?php if ($files[$row_index][$type]) : ?>
+                                          <a class="product-file__link" href="<?php echo esc_url($files[$row_index][$type]); ?>" target="_blank" rel="noopener" aria-label="<?php echo esc_attr(strtoupper($type) . ' ' . wp_strip_all_tags($row['value_1'])); ?>"><?php echo lls_download_icon(); ?></a>
+                                        <?php endif; ?>
+                                      </td>
+                                    <?php endif; ?>
                                   <?php endforeach; ?>
                                 </tr>
                               <?php endforeach; ?>

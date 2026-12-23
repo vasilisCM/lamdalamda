@@ -47,6 +47,7 @@ function lls_seed_steps()
     'product_ydryalos' => 'lls_seed_product_ydryalos',
     'home_hero_intro' => 'lls_seed_home_hero_intro',
     'home_hero_intro_nobreaks' => 'lls_seed_home_hero_intro_nobreaks',
+    'product_files' => 'lls_seed_product_files',
   );
 }
 
@@ -1678,5 +1679,97 @@ function lls_seed_home_hero_intro_nobreaks()
   $old = "Παραγωγή Ρητινών\n& Πρώτων Υλών\nΑπορρυπαντικών.\nΒιομηχανικά Χημικά\n& Λύσεις Πολυμερών";
   if (is_string($value) && str_replace("\r", '', $value) === $old) {
     update_post_meta($home, 'hero_intro__home', 'Παραγωγή Ρητινών & Πρώτων Υλών Απορρυπαντικών. Βιομηχανικά Χημικά & Λύσεις Πολυμερών');
+  }
+}
+
+/* ---------- Products: TDS / SDS PDFs per row, matched from the media library by file name ---------- */
+
+// "TDS_Laurocryl-B-900_v2-gr.pdf" -> array('type' => 'tds', 'lang' => 'el'); "A-688D_01-gr-LLS-sds.pdf" -> sds
+function lls_seed_pdf_info($filename)
+{
+  $name = strtolower(pathinfo($filename, PATHINFO_FILENAME));
+  $type = '';
+  if (strpos($name, 'tds_') === 0 || strpos($name, 'tds-') === 0) {
+    $type = 'tds';
+  } elseif (preg_match('/[-_]sds$|[-_]sds[-_]/', $name)) {
+    $type = 'sds';
+  }
+  $lang = '';
+  if (preg_match('/(^|[-_.])gr($|[-_.])/', $name)) {
+    $lang = 'el';
+  } elseif (preg_match('/(^|[-_.])en($|[-_.])/', $name)) {
+    $lang = 'en';
+  }
+  return array('type' => $type, 'lang' => $lang, 'name' => $name);
+}
+
+// Does the file name contain this product code as a whole word? ("F-487" must not match "F-1487")
+function lls_seed_pdf_matches($name, $code)
+{
+  $code = strtolower(trim(wp_strip_all_tags($code)));
+  if ($code === '') {
+    return false;
+  }
+  return (bool) preg_match('/(^|[^a-z0-9])' . preg_quote($code, '/') . '($|[^a-z0-9])/', $name);
+}
+
+function lls_seed_product_files()
+{
+  $pdfs = get_posts(array(
+    'post_type'        => 'attachment',
+    'post_status'      => 'inherit',
+    'post_mime_type'   => 'application/pdf',
+    'posts_per_page'   => -1,
+    'orderby'          => 'date',
+    'order'            => 'DESC', // newest first: the latest version wins
+    'suppress_filters' => true,
+  ));
+  if (!$pdfs) {
+    return false; // Nothing uploaded yet: try again on a later admin load
+  }
+
+  $files = array();
+  foreach ($pdfs as $pdf) {
+    $file = get_attached_file($pdf->ID);
+    $info = lls_seed_pdf_info($file ? basename($file) : $pdf->post_title);
+    if ($info['type'] && $info['lang']) {
+      $info['id'] = $pdf->ID;
+      $files[] = $info;
+    }
+  }
+
+  $products = get_posts(array(
+    'post_type'        => 'lls_product',
+    'post_status'      => 'any',
+    'posts_per_page'   => -1,
+    'fields'           => 'ids',
+    'suppress_filters' => true,
+  ));
+
+  foreach ($products as $post_id) {
+    $lang = apply_filters('wpml_element_language_code', null, array('element_id' => $post_id, 'element_type' => 'lls_product'));
+    if (!$lang) {
+      $lang = 'el';
+    }
+    $groups = (int) get_post_meta($post_id, 'groups', true);
+    for ($g = 0; $g < $groups; $g++) {
+      $rows = (int) get_post_meta($post_id, 'groups_' . $g . '_rows', true);
+      for ($r = 0; $r < $rows; $r++) {
+        $code = get_post_meta($post_id, 'groups_' . $g . '_rows_' . $r . '_value_1', true);
+        foreach (array('tds' => 'field_f3d265c239f7', 'sds' => 'field_e4338f1c5bc4') as $type => $field_key) {
+          $key = 'groups_' . $g . '_rows_' . $r . '_' . $type;
+          if (get_post_meta($post_id, $key, true)) {
+            continue; // Already set (by hand or earlier): keep it
+          }
+          foreach ($files as $file) {
+            if ($file['type'] === $type && $file['lang'] === $lang && lls_seed_pdf_matches($file['name'], $code)) {
+              update_post_meta($post_id, $key, $file['id']);
+              update_post_meta($post_id, '_' . $key, $field_key);
+              break;
+            }
+          }
+        }
+      }
+    }
   }
 }

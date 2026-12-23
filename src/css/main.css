@@ -3144,6 +3144,34 @@ h4 {
   background-size: 100% calc(100% - 6px);
   font-size: clamp(16px, 1.4175257732vw, 22px);
 }
+.product-table .product-file {
+  width: 1%;
+  padding-inline: clamp(8px, 1.0309278351vw, 16px);
+  text-align: center;
+}
+@media only screen and (min-width: 1025px) {
+  .product-table--specs th:not(.product-file), .product-table--specs td:not(.product-file) {
+    padding-inline: clamp(6px, 0.7692307692vw, 20px);
+  }
+}
+@media only screen and (min-width: 1025px) {
+  .product-table--specs th:first-child, .product-table--specs td:first-child {
+    padding-left: clamp(16px, 2.4090909091vw, 53px);
+  }
+}
+.product-table .product-file__link {
+  display: inline-flex;
+  color: #000;
+  transition: color 0.3s ease;
+}
+.product-table .product-file__link:hover {
+  color: #008fde;
+}
+.product-table .product-file__icon {
+  display: block;
+  width: clamp(20px, 1.6108247423vw, 25px);
+  height: auto;
+}
 .product-table--applications th {
   background-size: calc(100% - 5px) 100%;
   text-align: center;

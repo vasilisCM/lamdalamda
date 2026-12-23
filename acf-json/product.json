@@ -333,6 +333,50 @@
                             "prepend": "",
                             "append": "",
                             "parent_repeater": "field_cbd3f7b099e1"
+                        },
+                        {
+                            "key": "field_f3d265c239f7",
+                            "label": "TDS (PDF)",
+                            "name": "tds",
+                            "aria-label": "",
+                            "type": "file",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "url",
+                            "library": "all",
+                            "min_size": "",
+                            "max_size": "",
+                            "mime_types": "pdf",
+                            "allow_in_bindings": 0,
+                            "parent_repeater": "field_cbd3f7b099e1"
+                        },
+                        {
+                            "key": "field_e4338f1c5bc4",
+                            "label": "SDS (PDF)",
+                            "name": "sds",
+                            "aria-label": "",
+                            "type": "file",
+                            "instructions": "",
+                            "required": 0,
+                            "conditional_logic": 0,
+                            "wrapper": {
+                                "width": "",
+                                "class": "",
+                                "id": ""
+                            },
+                            "return_format": "url",
+                            "library": "all",
+                            "min_size": "",
+                            "max_size": "",
+                            "mime_types": "pdf",
+                            "allow_in_bindings": 0,
+                            "parent_repeater": "field_cbd3f7b099e1"
                         }
                     ],
                     "parent_repeater": "field_ee2319dce7f3"
@@ -732,5 +776,5 @@
     "active": true,
     "description": "",
     "show_in_rest": 0,
-    "modified": 1796828439
+    "modified": 1798021148
 }

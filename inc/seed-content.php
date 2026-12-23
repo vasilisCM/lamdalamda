@@ -53,6 +53,7 @@ function lls_seed_steps()
     'network_text_pipes' => 'lls_seed_network_text_pipes',
     'text_export_v1' => 'lls_seed_text_export',
     'text_export_v2' => 'lls_seed_text_export',
+    'text_export_v3' => 'lls_seed_text_export',
   );
 }
 
@@ -1902,20 +1903,49 @@ function lls_export_walk_fields($fields, $prefix, $labels, $get, $key_base, &$ou
   }
 }
 
-function lls_export_post_fields($post_id, &$out, $skip = array())
+// Label for a stored key: the ACF field label (from the "_<key>" reference) plus the row numbers, e.g. "Item #2"
+function lls_export_label($key, $field_key)
 {
-  if (!function_exists('acf_get_field_groups')) {
-    return;
-  }
-  $all = get_post_meta($post_id);
-  $get = function ($key) use ($post_id, $all) {
-    if (strpos($key, '__rows__') === 0) {
-      return lls_export_count_rows(array_keys($all), substr($key, 8));
+  $labels = array();
+  $section = preg_replace('/__.*$/', '', $key);
+  $labels[] = ucfirst(str_replace('_', ' ', $section));
+  if ($field_key && function_exists('acf_get_field')) {
+    $field = acf_get_field($field_key);
+    if ($field && !empty($field['label'])) {
+      $label = $field['label'];
+      if (preg_match_all('/_(\d+)_/', $key, $rows)) {
+        foreach ($rows[1] as $row) {
+          $label .= ' #' . ((int) $row + 1);
+        }
+      }
+      $labels[] = $label;
     }
-    return get_post_meta($post_id, $key, true);
-  };
-  foreach (acf_get_field_groups(array('post_id' => $post_id)) as $group) {
-    lls_export_walk_fields(acf_get_fields($group), '', array($group['title']), $get, 'post:' . $post_id, $out, $skip);
+  }
+  return $labels;
+}
+
+// Every Greek text stored in the post's fields, in stored order (works whatever the field group setup)
+function lls_export_post_fields($post_id, &$out, $skip_prefixes = array())
+{
+  foreach (get_post_meta($post_id) as $key => $values) {
+    if (strpos($key, '_') === 0 || count($values) !== 1) {
+      continue;
+    }
+    foreach ($skip_prefixes as $prefix) {
+      if (strpos($key, $prefix) === 0) {
+        continue 2;
+      }
+    }
+    $value = $values[0];
+    if (!is_string($value) || is_serialized($value) || !lls_export_has_greek($value)) {
+      continue;
+    }
+    $field_key = get_post_meta($post_id, '_' . $key, true);
+    $type = 'text';
+    if (preg_match('/<(p|br|strong|a)\b/i', $value) || strpos($value, "\n") !== false) {
+      $type = 'textarea';
+    }
+    $out[] = array('key' => 'post:' . $post_id . ':meta:' . $key, 'labels' => lls_export_label($key, $field_key), 'type' => $type, 'el' => $value);
   }
 }
 
@@ -1939,7 +1969,7 @@ function lls_seed_text_export()
     if (lls_export_has_greek($page->post_content)) {
       $entries[] = array('key' => 'post:' . $page->ID . ':content', 'labels' => array('Κείμενο σελίδας'), 'type' => 'wysiwyg', 'el' => $page->post_content);
     }
-    lls_export_post_fields($page->ID, $entries, array('list')); // "list": old product list, hidden
+    lls_export_post_fields($page->ID, $entries, array('list__products_list')); // old product list (hidden)
     if ($entries) {
       $items[] = array('group' => 'Σελίδα: ' . $page->post_title, 'object' => 'page', 'id' => $page->ID, 'slug' => $page->post_name, 'entries' => $entries);
     }
@@ -1991,21 +2021,18 @@ function lls_seed_text_export()
     }
   }
 
-  // Global (options page)
-  $option_entries = array();
+  // Global (options page): every Greek option value stored by ACF
   global $wpdb;
-  $option_keys = $wpdb->get_col("SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE 'options\\_%'");
-  $option_keys = array_map(function ($key) {
-    return substr($key, 8);
-  }, $option_keys);
-  $get = function ($key) use ($option_keys) {
-    if (strpos($key, '__rows__') === 0) {
-      return lls_export_count_rows($option_keys, substr($key, 8));
+  $option_entries = array();
+  $rows = $wpdb->get_results("SELECT option_name, option_value FROM {$wpdb->options} WHERE option_name LIKE 'options\\_%' ORDER BY option_id");
+  foreach ($rows as $row) {
+    $value = $row->option_value;
+    if (is_serialized($value) || !lls_export_has_greek($value)) {
+      continue;
     }
-    return get_option('options_' . $key);
-  };
-  foreach (acf_get_field_groups(array('options_page' => 'global')) as $group) {
-    lls_export_walk_fields(acf_get_fields($group), '', array($group['title']), $get, 'option', $option_entries);
+    $key = substr($row->option_name, 8);
+    $field_key = get_option('_options_' . $key);
+    $option_entries[] = array('key' => 'option:' . $row->option_name, 'labels' => lls_export_label($key, $field_key), 'type' => 'text', 'el' => $value);
   }
   if ($option_entries) {
     $items[] = array('group' => 'Global (header / footer)', 'object' => 'options', 'entries' => $option_entries);

@@ -51,6 +51,7 @@ function lls_seed_steps()
     'company_map' => 'lls_seed_company_map',
     'products_cta' => 'lls_seed_products_cta',
     'network_text_pipes' => 'lls_seed_network_text_pipes',
+    'text_export_v1' => 'lls_seed_text_export',
   );
 }
 
@@ -1829,4 +1830,204 @@ function lls_seed_network_text_pipes()
       update_post_meta($id, $key, $value);
     }
   }
+}
+
+/* ---------- Text export for the English translation ---------- */
+// Writes every Greek text of the site (pages, posts, products without their tables, Global, menus, form)
+// with a stable key to uploads/lls-texts-<token>.json, so it can be turned into a translation sheet.
+// Each key says exactly where the text lives, so the English can be written back in the same place.
+
+function lls_export_has_greek($value)
+{
+  return is_string($value) && preg_match('/[\x{0370}-\x{03FF}\x{1F00}-\x{1FFF}]/u', $value);
+}
+
+function lls_export_is_greek_post($post_id, $type)
+{
+  $lang = apply_filters('wpml_element_language_code', null, array('element_id' => $post_id, 'element_type' => $type));
+  return !$lang || $lang === 'el';
+}
+
+// Walk ACF fields; $get returns the stored value for a meta/option key
+function lls_export_walk_fields($fields, $prefix, $labels, $get, $key_base, &$out, $skip = array())
+{
+  foreach ($fields as $field) {
+    if (empty($field['name']) || in_array($field['name'], $skip, true)) {
+      continue;
+    }
+    $name = $prefix . $field['name'];
+    $label_path = array_merge($labels, array($field['label']));
+    switch ($field['type']) {
+      case 'text':
+      case 'textarea':
+      case 'wysiwyg':
+        $value = $get($name);
+        if (lls_export_has_greek($value)) {
+          $out[] = array('key' => $key_base . ':meta:' . $name, 'labels' => $label_path, 'type' => $field['type'], 'el' => $value);
+        }
+        break;
+      case 'link':
+        $value = $get($name);
+        if (is_array($value) && lls_export_has_greek(isset($value['title']) ? $value['title'] : '')) {
+          $out[] = array('key' => $key_base . ':link:' . $name, 'labels' => $label_path, 'type' => 'link', 'el' => $value['title']);
+        }
+        break;
+      case 'group':
+        lls_export_walk_fields($field['sub_fields'], $name . '_', $label_path, $get, $key_base, $out, $skip);
+        break;
+      case 'repeater':
+        $count = (int) $get($name);
+        for ($i = 0; $i < $count; $i++) {
+          lls_export_walk_fields($field['sub_fields'], $name . '_' . $i . '_', array_merge($label_path, array('#' . ($i + 1))), $get, $key_base, $out, $skip);
+        }
+        break;
+    }
+  }
+}
+
+function lls_export_post_fields($post_id, &$out, $skip = array())
+{
+  if (!function_exists('acf_get_field_groups')) {
+    return;
+  }
+  $get = function ($key) use ($post_id) {
+    return get_post_meta($post_id, $key, true);
+  };
+  foreach (acf_get_field_groups(array('post_id' => $post_id)) as $group) {
+    $before = count($out);
+    lls_export_walk_fields(acf_get_fields($group), '', array($group['title']), $get, 'post:' . $post_id, $out, $skip);
+  }
+}
+
+function lls_seed_text_export()
+{
+  if (!function_exists('acf_get_field_groups')) {
+    return false;
+  }
+  $items = array();
+
+  // Pages, in menu order
+  $pages = get_posts(array('post_type' => 'page', 'post_status' => 'publish', 'posts_per_page' => -1, 'orderby' => 'menu_order title', 'order' => 'ASC', 'suppress_filters' => true));
+  foreach ($pages as $page) {
+    if (!lls_export_is_greek_post($page->ID, 'page')) {
+      continue;
+    }
+    $entries = array();
+    if (lls_export_has_greek($page->post_title)) {
+      $entries[] = array('key' => 'post:' . $page->ID . ':title', 'labels' => array('Τίτλος σελίδας'), 'type' => 'text', 'el' => $page->post_title);
+    }
+    if (lls_export_has_greek($page->post_content)) {
+      $entries[] = array('key' => 'post:' . $page->ID . ':content', 'labels' => array('Κείμενο σελίδας'), 'type' => 'wysiwyg', 'el' => $page->post_content);
+    }
+    lls_export_post_fields($page->ID, $entries, array('list')); // "list": old product list, hidden
+    if ($entries) {
+      $items[] = array('group' => 'Σελίδα: ' . $page->post_title, 'object' => 'page', 'id' => $page->ID, 'slug' => $page->post_name, 'entries' => $entries);
+    }
+  }
+
+  // Products: names and table titles only (the tables themselves are not translated here)
+  $products = get_posts(array('post_type' => 'lls_product', 'post_status' => 'publish', 'posts_per_page' => -1, 'orderby' => 'menu_order title', 'order' => 'ASC', 'suppress_filters' => true));
+  $product_entries = array();
+  foreach ($products as $product) {
+    if (!lls_export_is_greek_post($product->ID, 'lls_product')) {
+      continue;
+    }
+    if (lls_export_has_greek($product->post_title)) {
+      $product_entries[] = array('key' => 'post:' . $product->ID . ':title', 'labels' => array('Προϊόν', $product->post_title), 'type' => 'text', 'el' => $product->post_title);
+    }
+    $groups = (int) get_post_meta($product->ID, 'groups', true);
+    for ($g = 0; $g < $groups; $g++) {
+      $subtitle = get_post_meta($product->ID, 'groups_' . $g . '_subtitle', true);
+      if (lls_export_has_greek($subtitle)) {
+        $product_entries[] = array('key' => 'post:' . $product->ID . ':meta:groups_' . $g . '_subtitle', 'labels' => array('Προϊόν', $product->post_title, 'Τίτλος πίνακα #' . ($g + 1)), 'type' => 'text', 'el' => $subtitle);
+      }
+    }
+  }
+  if ($product_entries) {
+    $items[] = array('group' => 'Προϊόντα (ονόματα και τίτλοι πινάκων)', 'object' => 'lls_product', 'entries' => $product_entries);
+  }
+
+  // News
+  $posts = get_posts(array('post_type' => 'post', 'post_status' => 'publish', 'posts_per_page' => -1, 'orderby' => 'date', 'order' => 'DESC', 'suppress_filters' => true));
+  foreach ($posts as $post) {
+    if (!lls_export_is_greek_post($post->ID, 'post')) {
+      continue;
+    }
+    $trid = apply_filters('wpml_element_trid', null, $post->ID, 'post_post');
+    $translations = $trid ? apply_filters('wpml_get_element_translations', null, $trid, 'post_post') : array();
+    $has_en = is_array($translations) && isset($translations['en']);
+    $entries = array();
+    if (lls_export_has_greek($post->post_title)) {
+      $entries[] = array('key' => 'post:' . $post->ID . ':title', 'labels' => array('Τίτλος'), 'type' => 'text', 'el' => $post->post_title);
+    }
+    if (lls_export_has_greek($post->post_content)) {
+      $entries[] = array('key' => 'post:' . $post->ID . ':content', 'labels' => array('Κείμενο'), 'type' => 'wysiwyg', 'el' => $post->post_content);
+    }
+    if ($post->post_excerpt && lls_export_has_greek($post->post_excerpt)) {
+      $entries[] = array('key' => 'post:' . $post->ID . ':excerpt', 'labels' => array('Περίληψη'), 'type' => 'textarea', 'el' => $post->post_excerpt);
+    }
+    if ($entries) {
+      $items[] = array('group' => 'Νέο: ' . $post->post_title, 'object' => 'post', 'id' => $post->ID, 'slug' => $post->post_name, 'has_en' => $has_en, 'date' => $post->post_date, 'entries' => $entries);
+    }
+  }
+
+  // Global (options page)
+  $option_entries = array();
+  $get = function ($key) {
+    return get_option('options_' . $key);
+  };
+  foreach (acf_get_field_groups(array('options_page' => 'global')) as $group) {
+    lls_export_walk_fields(acf_get_fields($group), '', array($group['title']), $get, 'option', $option_entries);
+  }
+  if ($option_entries) {
+    $items[] = array('group' => 'Global (header / footer)', 'object' => 'options', 'entries' => $option_entries);
+  }
+
+  // Menus (Greek ones)
+  $menu_entries = array();
+  foreach (wp_get_nav_menus() as $menu) {
+    $lang = apply_filters('wpml_element_language_code', null, array('element_id' => $menu->term_id, 'element_type' => 'nav_menu'));
+    if ($lang && $lang !== 'el') {
+      continue;
+    }
+    foreach ((array) wp_get_nav_menu_items($menu->term_id) as $item) {
+      if (lls_export_has_greek($item->title)) {
+        $menu_entries[] = array('key' => 'menu:' . $menu->term_id . ':item:' . $item->ID, 'labels' => array('Μενού: ' . $menu->name), 'type' => 'text', 'el' => $item->title);
+      }
+    }
+  }
+  if ($menu_entries) {
+    $items[] = array('group' => 'Μενού', 'object' => 'menu', 'entries' => $menu_entries);
+  }
+
+  // Contact form (Ninja Forms)
+  if (function_exists('Ninja_Forms')) {
+    $form_entries = array();
+    foreach (Ninja_Forms()->form()->get_forms() as $form) {
+      $form_id = $form->get_id();
+      foreach (Ninja_Forms()->form($form_id)->get_fields() as $field) {
+        foreach (array('label', 'placeholder', 'help_text', 'desc_text', 'default') as $setting) {
+          $value = $field->get_setting($setting);
+          if (lls_export_has_greek($value)) {
+            $form_entries[] = array('key' => 'nf:' . $form_id . ':field:' . $field->get_id() . ':' . $setting, 'labels' => array('Φόρμα: ' . $form->get_setting('title'), $setting), 'type' => 'text', 'el' => $value);
+          }
+        }
+      }
+      foreach (Ninja_Forms()->form($form_id)->get_actions() as $action) {
+        foreach (array('success_msg', 'email_subject', 'email_message') as $setting) {
+          $value = $action->get_setting($setting);
+          if (lls_export_has_greek($value)) {
+            $form_entries[] = array('key' => 'nf:' . $form_id . ':action:' . $action->get_id() . ':' . $setting, 'labels' => array('Φόρμα: ' . $form->get_setting('title'), $setting), 'type' => 'text', 'el' => $value);
+          }
+        }
+      }
+    }
+    if ($form_entries) {
+      $items[] = array('group' => 'Φόρμα επικοινωνίας', 'object' => 'ninja_forms', 'entries' => $form_entries);
+    }
+  }
+
+  $upload = wp_upload_dir();
+  $data = array('generated' => current_time('mysql'), 'site' => home_url('/'), 'items' => $items);
+  file_put_contents($upload['basedir'] . '/lls-texts-a7f3c9e2b41d.json', wp_json_encode($data, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
 }

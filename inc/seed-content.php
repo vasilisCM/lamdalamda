@@ -1894,7 +1894,6 @@ function lls_export_post_fields($post_id, &$out, $skip = array())
     return get_post_meta($post_id, $key, true);
   };
   foreach (acf_get_field_groups(array('post_id' => $post_id)) as $group) {
-    $before = count($out);
     lls_export_walk_fields(acf_get_fields($group), '', array($group['title']), $get, 'post:' . $post_id, $out, $skip);
   }
 }
@@ -2002,6 +2001,7 @@ function lls_seed_text_export()
 
   // Contact form (Ninja Forms)
   if (function_exists('Ninja_Forms')) {
+    try {
     $form_entries = array();
     foreach (Ninja_Forms()->form()->get_forms() as $form) {
       $form_id = $form->get_id();
@@ -2024,6 +2024,9 @@ function lls_seed_text_export()
     }
     if ($form_entries) {
       $items[] = array('group' => 'Φόρμα επικοινωνίας', 'object' => 'ninja_forms', 'entries' => $form_entries);
+    }
+    } catch (Throwable $error) {
+      // Form texts are optional in the export
     }
   }
 

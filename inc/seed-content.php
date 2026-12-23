@@ -52,6 +52,7 @@ function lls_seed_steps()
     'products_cta' => 'lls_seed_products_cta',
     'network_text_pipes' => 'lls_seed_network_text_pipes',
     'text_export_v1' => 'lls_seed_text_export',
+    'text_export_v2' => 'lls_seed_text_export',
   );
 }
 
@@ -1848,6 +1849,19 @@ function lls_export_is_greek_post($post_id, $type)
   return !$lang || $lang === 'el';
 }
 
+// Number of rows of a repeater, from keys like "<name>_3_<sub field>"
+function lls_export_count_rows($keys, $name)
+{
+  $max = -1;
+  $pattern = '/^' . preg_quote($name, '/') . '_(\d+)_/';
+  foreach ($keys as $key) {
+    if (preg_match($pattern, $key, $match)) {
+      $max = max($max, (int) $match[1]);
+    }
+  }
+  return $max + 1;
+}
+
 // Walk ACF fields; $get returns the stored value for a meta/option key
 function lls_export_walk_fields($fields, $prefix, $labels, $get, $key_base, &$out, $skip = array())
 {
@@ -1877,6 +1891,9 @@ function lls_export_walk_fields($fields, $prefix, $labels, $get, $key_base, &$ou
         break;
       case 'repeater':
         $count = (int) $get($name);
+        if (!$count) {
+          $count = (int) $get('__rows__' . $name); // Fallback: count the rows from the stored keys
+        }
         for ($i = 0; $i < $count; $i++) {
           lls_export_walk_fields($field['sub_fields'], $name . '_' . $i . '_', array_merge($label_path, array('#' . ($i + 1))), $get, $key_base, $out, $skip);
         }
@@ -1890,7 +1907,11 @@ function lls_export_post_fields($post_id, &$out, $skip = array())
   if (!function_exists('acf_get_field_groups')) {
     return;
   }
-  $get = function ($key) use ($post_id) {
+  $all = get_post_meta($post_id);
+  $get = function ($key) use ($post_id, $all) {
+    if (strpos($key, '__rows__') === 0) {
+      return lls_export_count_rows(array_keys($all), substr($key, 8));
+    }
     return get_post_meta($post_id, $key, true);
   };
   foreach (acf_get_field_groups(array('post_id' => $post_id)) as $group) {
@@ -1972,7 +1993,15 @@ function lls_seed_text_export()
 
   // Global (options page)
   $option_entries = array();
-  $get = function ($key) {
+  global $wpdb;
+  $option_keys = $wpdb->get_col("SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE 'options\\_%'");
+  $option_keys = array_map(function ($key) {
+    return substr($key, 8);
+  }, $option_keys);
+  $get = function ($key) use ($option_keys) {
+    if (strpos($key, '__rows__') === 0) {
+      return lls_export_count_rows($option_keys, substr($key, 8));
+    }
     return get_option('options_' . $key);
   };
   foreach (acf_get_field_groups(array('options_page' => 'global')) as $group) {
